@@ -1,0 +1,6 @@
+@PID_Junior_Le_Terrible.API_HostAddress = http://localhost:5037
+
+GET {{PID_Junior_Le_Terrible.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
