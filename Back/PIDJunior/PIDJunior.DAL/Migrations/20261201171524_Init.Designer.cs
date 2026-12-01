@@ -11,7 +11,7 @@ using PIDJunior.DAL.Database;
 namespace PIDJunior.DAL.Migrations
 {
     [DbContext(typeof(PIDJuniorContext))]
-    [Migration("20261201134636_Init")]
+    [Migration("20261201171524_Init")]
     partial class Init
     {
         /// <inheritdoc />

@@ -1,5 +1,6 @@
 
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi;
 using PIDJunior.DAL.Database;
 
 namespace PIDJunior.API
@@ -16,6 +17,24 @@ namespace PIDJunior.API
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 
+            builder.Services.AddSwaggerGen(c =>
+            {
+                c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme()
+                {
+                    Name = "Authorization",
+                    Type = SecuritySchemeType.ApiKey,
+                    Scheme = "Bearer",
+                    BearerFormat = "JWT",
+                    In = ParameterLocation.Header,
+                    Description = "JWT Authorization : Enter : 'Bearer <token>'"
+                });
+                c.AddSecurityRequirement(c => new OpenApiSecurityRequirement
+                {
+                    [new OpenApiSecuritySchemeReference("Bearer", c)] = new List<string>()
+                });
+                
+            });
+
             builder.Services.AddDbContext<PIDJuniorContext>(o => o.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
             var app = builder.Build();
@@ -24,6 +43,8 @@ namespace PIDJunior.API
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+                app.UseSwagger();
+                app.UseSwaggerUI();
             }
 
             app.UseHttpsRedirection();
