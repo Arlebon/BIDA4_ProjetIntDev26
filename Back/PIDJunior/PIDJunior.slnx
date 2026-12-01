@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="PIDJunior.API/PIDJunior.API.csproj" />
+  <Project Path="PIDJunior.BLL/PIDJunior.BLL.csproj" />
+  <Project Path="PIDJunior.DAL/PIDJunior.DAL.csproj" />
+  <Project Path="PIDJunior.DL/PIDJunior.DL.csproj" />
+</Solution>

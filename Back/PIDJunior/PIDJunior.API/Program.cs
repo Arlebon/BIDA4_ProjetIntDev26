@@ -1,5 +1,8 @@
 
-namespace PID_Junior_Le_Terrible.API
+using Microsoft.EntityFrameworkCore;
+using PIDJunior.DAL.Database;
+
+namespace PIDJunior.API
 {
     public class Program
     {
@@ -12,6 +15,8 @@ namespace PID_Junior_Le_Terrible.API
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+
+            builder.Services.AddDbContext<PIDJuniorContext>(o => o.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
             var app = builder.Build();
 
