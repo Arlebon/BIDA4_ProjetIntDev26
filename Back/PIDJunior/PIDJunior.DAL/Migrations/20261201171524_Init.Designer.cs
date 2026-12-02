@@ -11,7 +11,11 @@ using PIDJunior.DAL.Database;
 namespace PIDJunior.DAL.Migrations
 {
     [DbContext(typeof(PIDJuniorContext))]
+<<<<<<<< HEAD:Back/PIDJunior/PIDJunior.DAL/Migrations/20261201171524_Init.Designer.cs
     [Migration("20261201171524_Init")]
+========
+    [Migration("20261201174824_Init")]
+>>>>>>>> ninoAddressEntity:Back/PIDJunior/PIDJunior.DAL/Migrations/20261201174824_Init.Designer.cs
     partial class Init
     {
         /// <inheritdoc />
@@ -23,6 +27,43 @@ namespace PIDJunior.DAL.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.Address", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Number")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<bool>("PickupPoint")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("PostalCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<string>("Street")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.HasKey("Id")
+                        .HasName("PK_Address");
+
+                    b.ToTable("Address", (string)null);
+                });
 
             modelBuilder.Entity("PIDJunior.DL.Entities.User", b =>
                 {

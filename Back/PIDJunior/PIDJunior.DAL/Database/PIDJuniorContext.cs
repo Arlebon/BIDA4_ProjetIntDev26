@@ -12,6 +12,8 @@ namespace PIDJunior.DAL.Database
 
         public DbSet<User> Users { get; set; }
 
+        public DbSet<Address> Addresses { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(PIDJuniorContext).Assembly);
