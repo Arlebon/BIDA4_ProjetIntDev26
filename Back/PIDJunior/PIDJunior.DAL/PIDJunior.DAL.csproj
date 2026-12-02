@@ -20,6 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\EntityToolbox\EntityToolbox.csproj" />
     <ProjectReference Include="..\PIDJunior.DL\PIDJunior.DL.csproj" />
   </ItemGroup>
 

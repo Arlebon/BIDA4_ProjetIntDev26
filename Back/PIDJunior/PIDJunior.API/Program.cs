@@ -1,7 +1,13 @@
 
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using PIDJunior.API.Services;
+using PIDJunior.BLL.Services;
 using PIDJunior.DAL.Database;
+using PIDJunior.DAL.Repositories;
+using System.Text;
 
 namespace PIDJunior.API
 {
@@ -35,6 +41,36 @@ namespace PIDJunior.API
                 
             });
 
+            #region Repositories
+            builder.Services.AddScoped<UserRepository>();
+            #endregion
+
+            #region Services
+            builder.Services.AddScoped<AuthService>();
+            builder.Services.AddScoped<UserService>();
+            #endregion
+
+            builder.Services.AddAuthentication(option =>
+            {
+                option.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                option.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+            }).AddJwtBearer(option =>
+            {
+                option.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!)),
+
+                    ValidateIssuer = true,
+                    ValidIssuer = builder.Configuration["Jwt:Issuer"],
+
+                    ValidateAudience = true,
+                    ValidAudience = builder.Configuration["Jwt:Audience"],
+
+                    ValidateLifetime = true,
+                };
+            });
+
             builder.Services.AddDbContext<PIDJuniorContext>(o => o.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
             var app = builder.Build();
@@ -49,6 +85,7 @@ namespace PIDJunior.API
 
             app.UseHttpsRedirection();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
 

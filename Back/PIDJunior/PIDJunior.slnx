@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="EntityToolbox/EntityToolbox.csproj" Id="a41bec18-55e5-473b-9e0a-a7681bc755e9" />
   <Project Path="PIDJunior.API/PIDJunior.API.csproj" />
   <Project Path="PIDJunior.BLL/PIDJunior.BLL.csproj" />
   <Project Path="PIDJunior.DAL/PIDJunior.DAL.csproj" />

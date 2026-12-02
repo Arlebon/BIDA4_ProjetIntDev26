@@ -22,10 +22,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\PIDJunior.BLL\PIDJunior.BLL.csproj" />
     <ProjectReference Include="..\PIDJunior.DL\PIDJunior.DL.csproj" />
   </ItemGroup>
