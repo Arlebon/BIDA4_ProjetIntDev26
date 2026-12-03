@@ -45,5 +45,12 @@ namespace PIDJunior.API.Controllers
 
             return Ok(new { token });
         }
+
+        [HttpGet("test")]
+        [Authorize(Roles = "Admin")]
+        public ActionResult Test()
+        {
+            return Ok("Test");
+        }
     }
 }

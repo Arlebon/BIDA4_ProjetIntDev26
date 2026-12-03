@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using PIDJunior.API.Middlewares;
 using PIDJunior.API.Services;
 using PIDJunior.BLL.Services;
 using PIDJunior.DAL.Database;
@@ -84,6 +85,8 @@ namespace PIDJunior.API
             }
 
             app.UseHttpsRedirection();
+
+            app.UseMiddleware<ExceptionMiddleware>();
 
             app.UseAuthentication();
             app.UseAuthorization();

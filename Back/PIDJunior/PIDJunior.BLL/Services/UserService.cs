@@ -1,4 +1,5 @@
 ﻿using Isopoh.Cryptography.Argon2;
+using PIDJunior.BLL.Exceptions.User;
 using PIDJunior.DAL.Repositories;
 using PIDJunior.DL.Entities;
 using System;
@@ -17,8 +18,8 @@ namespace PIDJunior.BLL.Services
 
         public void Register(User user)
         {
-            if(_userRepository.ExistByEmailOrUsername(user))
-                throw new NotImplementedException();
+            if (_userRepository.ExistByEmailOrUsername(user))
+                throw new UserAlreadyExistsException();
 
             user.Password = Argon2.Hash(user.Password);
 
@@ -30,10 +31,10 @@ namespace PIDJunior.BLL.Services
             User? user = _userRepository.GetOneByEmailOrUsername(login);
 
             if (user == null)
-                throw new NotImplementedException();
+                throw new UserBadRequestException("Login failed");
 
             if (!Argon2.Verify(user.Password, password))
-                throw new NotImplementedException();
+                throw new UserBadRequestException("Login failed");
 
             return user;
         }

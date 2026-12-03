@@ -11,11 +11,7 @@ using PIDJunior.DAL.Database;
 namespace PIDJunior.DAL.Migrations
 {
     [DbContext(typeof(PIDJuniorContext))]
-<<<<<<<< HEAD:Back/PIDJunior/PIDJunior.DAL/Migrations/20261201171524_Init.Designer.cs
-    [Migration("20261201171524_Init")]
-========
-    [Migration("20261201174824_Init")]
->>>>>>>> ninoAddressEntity:Back/PIDJunior/PIDJunior.DAL/Migrations/20261201174824_Init.Designer.cs
+    [Migration("20261202195719_Init")]
     partial class Init
     {
         /// <inheritdoc />
