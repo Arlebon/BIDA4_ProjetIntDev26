@@ -16,7 +16,7 @@ namespace PIDJunior.DL.Entities
 
         public string PostalCode   { get; set; } = null!;
 
-        public Boolean PickupPoint  { get; set; }
+        public bool PickupPoint  { get; set; }
 
     }
 }

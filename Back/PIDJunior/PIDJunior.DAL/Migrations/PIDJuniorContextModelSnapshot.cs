@@ -21,6 +21,40 @@ namespace PIDJunior.DAL.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("AuthorManga", b =>
+                {
+                    b.Property<int>("AuthorsId")
+                        .HasColumnType("integer")
+                        .HasColumnName("AuthorId");
+
+                    b.Property<int>("MangaId")
+                        .HasColumnType("integer")
+                        .HasColumnName("MangaId");
+
+                    b.HasKey("AuthorsId", "MangaId");
+
+                    b.HasIndex("MangaId");
+
+                    b.ToTable("Manga_Author", (string)null);
+                });
+
+            modelBuilder.Entity("GenreManga", b =>
+                {
+                    b.Property<int>("GenresId")
+                        .HasColumnType("integer")
+                        .HasColumnName("GenreId");
+
+                    b.Property<int>("MangaId")
+                        .HasColumnType("integer")
+                        .HasColumnName("MangaId");
+
+                    b.HasKey("GenresId", "MangaId");
+
+                    b.HasIndex("MangaId");
+
+                    b.ToTable("Manga_Genre", (string)null);
+                });
+
             modelBuilder.Entity("PIDJunior.DL.Entities.Address", b =>
                 {
                     b.Property<int>("Id")
@@ -58,6 +92,139 @@ namespace PIDJunior.DAL.Migrations
                     b.ToTable("Address", (string)null);
                 });
 
+            modelBuilder.Entity("PIDJunior.DL.Entities.Author", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id")
+                        .HasName("PK_Author");
+
+                    b.ToTable("Author", (string)null);
+                });
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.Genre", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id")
+                        .HasName("PK_Genre");
+
+                    b.ToTable("Genre", (string)null);
+                });
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.Manga", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ISBN")
+                        .IsRequired()
+                        .HasMaxLength(13)
+                        .HasColumnType("character varying(13)");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("SeriesFinished")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("SeriesId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Volume")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)");
+
+                    b.HasKey("Id")
+                        .HasName("PK_Manga");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("SeriesId");
+
+                    b.ToTable("Manga", (string)null);
+                });
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Active")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<int?>("DiscountValue")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ImagePath")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<decimal>("PriceExVAT")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("PriceVAT")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("StockAlert")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id")
+                        .HasName("PK_Product");
+
+                    b.ToTable("Product", (string)null);
+                });
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.Series", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id")
+                        .HasName("PK_Series");
+
+                    b.ToTable("Series", (string)null);
+                });
+
             modelBuilder.Entity("PIDJunior.DL.Entities.User", b =>
                 {
                     b.Property<int>("Id")
@@ -92,6 +259,55 @@ namespace PIDJunior.DAL.Migrations
                         .IsUnique();
 
                     b.ToTable("User_", (string)null);
+                });
+
+            modelBuilder.Entity("AuthorManga", b =>
+                {
+                    b.HasOne("PIDJunior.DL.Entities.Author", null)
+                        .WithMany()
+                        .HasForeignKey("AuthorsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PIDJunior.DL.Entities.Manga", null)
+                        .WithMany()
+                        .HasForeignKey("MangaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("GenreManga", b =>
+                {
+                    b.HasOne("PIDJunior.DL.Entities.Genre", null)
+                        .WithMany()
+                        .HasForeignKey("GenresId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PIDJunior.DL.Entities.Manga", null)
+                        .WithMany()
+                        .HasForeignKey("MangaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.Manga", b =>
+                {
+                    b.HasOne("PIDJunior.DL.Entities.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PIDJunior.DL.Entities.Series", "Series")
+                        .WithMany()
+                        .HasForeignKey("SeriesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("Series");
                 });
 #pragma warning restore 612, 618
         }

@@ -14,6 +14,16 @@ namespace PIDJunior.DAL.Database
 
         public DbSet<Address> Addresses { get; set; }
 
+        public DbSet<Product> Products { get; set; }
+
+        public DbSet<Author> Authors { get; set; }
+
+        public DbSet<Genre> Genres { get; set; }
+
+        public DbSet<Series> Series { get; set; }
+
+        public DbSet<Manga> Mangas { get; set; }   
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(PIDJuniorContext).Assembly);

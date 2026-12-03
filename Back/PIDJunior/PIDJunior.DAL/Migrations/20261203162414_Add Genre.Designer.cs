@@ -11,8 +11,8 @@ using PIDJunior.DAL.Database;
 namespace PIDJunior.DAL.Migrations
 {
     [DbContext(typeof(PIDJuniorContext))]
-    [Migration("20261202195719_Init")]
-    partial class Init
+    [Migration("20261203162414_Add Genre")]
+    partial class AddGenre
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -59,6 +59,83 @@ namespace PIDJunior.DAL.Migrations
                         .HasName("PK_Address");
 
                     b.ToTable("Address", (string)null);
+                });
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.Author", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id")
+                        .HasName("PK_Author");
+
+                    b.ToTable("Author", (string)null);
+                });
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.Genre", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id")
+                        .HasName("PK_Genre");
+
+                    b.ToTable("Genre", (string)null);
+                });
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Active")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<int?>("DiscountValue")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ImagePath")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<decimal>("PriceExVAT")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal>("PriceVAT")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("StockAlert")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id")
+                        .HasName("PK_Product");
+
+                    b.ToTable("Product", (string)null);
                 });
 
             modelBuilder.Entity("PIDJunior.DL.Entities.User", b =>

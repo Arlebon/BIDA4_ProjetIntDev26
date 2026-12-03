@@ -1,11 +1,19 @@
-﻿namespace PIDJunior.API.DTOs.User
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace PIDJunior.API.DTOs.User
 {
     public class UserRegisterFormDTO
     {
+        [Required]
+        [MaxLength(50)]
         public string Username { get; set; } = null!;
 
+        [Required]
+        [MaxLength(255)]
         public string Email { get; set; } = null!;
 
+        [Required]
+        [MaxLength(255)]
         public string Password { get; set; } = null!;
     }
 }
