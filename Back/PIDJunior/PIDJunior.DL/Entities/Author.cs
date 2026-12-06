@@ -10,5 +10,7 @@ namespace PIDJunior.DL.Entities
 
         public string Name { get; set; } = null!;
 
+        public List<Manga> Mangas { get; set; } = null!;
+
     }
 }

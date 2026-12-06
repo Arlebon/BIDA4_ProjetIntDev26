@@ -11,8 +11,8 @@ using PIDJunior.DAL.Database;
 namespace PIDJunior.DAL.Migrations
 {
     [DbContext(typeof(PIDJuniorContext))]
-    [Migration("20261203162414_Add Genre")]
-    partial class AddGenre
+    [Migration("20261206035109_Migration-Init")]
+    partial class MigrationInit
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -23,6 +23,40 @@ namespace PIDJunior.DAL.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+            modelBuilder.Entity("AuthorManga", b =>
+                {
+                    b.Property<int>("AuthorsId")
+                        .HasColumnType("integer")
+                        .HasColumnName("AuthorId");
+
+                    b.Property<int>("MangasId")
+                        .HasColumnType("integer")
+                        .HasColumnName("MangaId");
+
+                    b.HasKey("AuthorsId", "MangasId");
+
+                    b.HasIndex("MangasId");
+
+                    b.ToTable("Manga_Author", (string)null);
+                });
+
+            modelBuilder.Entity("GenreManga", b =>
+                {
+                    b.Property<int>("GenresId")
+                        .HasColumnType("integer")
+                        .HasColumnName("GenreId");
+
+                    b.Property<int>("MangasId")
+                        .HasColumnType("integer")
+                        .HasColumnName("MangaId");
+
+                    b.HasKey("GenresId", "MangasId");
+
+                    b.HasIndex("MangasId");
+
+                    b.ToTable("Manga_Genre", (string)null);
+                });
 
             modelBuilder.Entity("PIDJunior.DL.Entities.Address", b =>
                 {
@@ -103,7 +137,8 @@ namespace PIDJunior.DAL.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("PK_Product");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
@@ -132,10 +167,30 @@ namespace PIDJunior.DAL.Migrations
                     b.Property<int?>("StockAlert")
                         .HasColumnType("integer");
 
-                    b.HasKey("Id")
-                        .HasName("PK_Product");
+                    b.HasKey("Id");
 
                     b.ToTable("Product", (string)null);
+
+                    b.UseTptMappingStrategy();
+                });
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.Series", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id")
+                        .HasName("PK_Series");
+
+                    b.ToTable("Series", (string)null);
                 });
 
             modelBuilder.Entity("PIDJunior.DL.Entities.User", b =>
@@ -172,6 +227,82 @@ namespace PIDJunior.DAL.Migrations
                         .IsUnique();
 
                     b.ToTable("User_", (string)null);
+                });
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.Manga", b =>
+                {
+                    b.HasBaseType("PIDJunior.DL.Entities.Product");
+
+                    b.Property<string>("ISBN")
+                        .IsRequired()
+                        .HasMaxLength(13)
+                        .HasColumnType("character varying(13)");
+
+                    b.Property<bool>("SeriesFinished")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("SeriesId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Volume")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)");
+
+                    b.HasIndex("SeriesId");
+
+                    b.ToTable("Manga", null, t =>
+                        {
+                            t.Property("Id")
+                                .HasColumnName("PK_Manga");
+                        });
+                });
+
+            modelBuilder.Entity("AuthorManga", b =>
+                {
+                    b.HasOne("PIDJunior.DL.Entities.Author", null)
+                        .WithMany()
+                        .HasForeignKey("AuthorsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PIDJunior.DL.Entities.Manga", null)
+                        .WithMany()
+                        .HasForeignKey("MangasId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("GenreManga", b =>
+                {
+                    b.HasOne("PIDJunior.DL.Entities.Genre", null)
+                        .WithMany()
+                        .HasForeignKey("GenresId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PIDJunior.DL.Entities.Manga", null)
+                        .WithMany()
+                        .HasForeignKey("MangasId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.Manga", b =>
+                {
+                    b.HasOne("PIDJunior.DL.Entities.Product", null)
+                        .WithOne()
+                        .HasForeignKey("PIDJunior.DL.Entities.Manga", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PIDJunior.DL.Entities.Series", "Series")
+                        .WithMany()
+                        .HasForeignKey("SeriesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Series");
                 });
 #pragma warning restore 612, 618
         }
