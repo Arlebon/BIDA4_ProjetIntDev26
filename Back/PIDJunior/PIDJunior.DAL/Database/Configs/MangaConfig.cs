@@ -8,12 +8,11 @@ namespace PIDJunior.DAL.Database.Configs
     {
         public void Configure(EntityTypeBuilder<Manga> builder)
         {
-            builder.ToTable("Manga");
-
-            builder.HasKey(m => m.Id)
-                .HasName("PK_Manga");
-            builder.Property(m => m.Id)
-                .ValueGeneratedOnAdd();
+            builder.ToTable("Manga", table =>
+            {
+                table.Property(mbox => mbox.Id)
+                .HasColumnName("PK_Manga");
+            });
 
             builder.Property(m => m.ISBN)
                 .IsRequired()
@@ -32,21 +31,21 @@ namespace PIDJunior.DAL.Database.Configs
                 .IsRequired();
 
             builder.HasMany(m => m.Authors)
-                .WithMany()
-                .UsingEntity(m_a =>
+                .WithMany(a => a.Mangas)
+                .UsingEntity(j =>
                 {
-                    m_a.ToTable("Manga_Author");
-                    m_a.Property("AuthorsId").HasColumnName("AuthorId");
-                    m_a.Property("MangaId").HasColumnName("MangaId");
+                    j.ToTable("Manga_Author");
+                    j.Property("AuthorsId").HasColumnName("AuthorId");
+                    j.Property("MangasId").HasColumnName("MangaId");
                 });
 
             builder.HasMany(m => m.Genres)
-                .WithMany()
-                .UsingEntity(m_g => 
+                .WithMany(g => g.Mangas)
+                .UsingEntity(j => 
                 {
-                    m_g.ToTable("Manga_Genre");
-                    m_g.Property("GenresId").HasColumnName("GenreId");
-                    m_g.Property("MangaId").HasColumnName("MangaId");
+                    j.ToTable("Manga_Genre");
+                    j.Property("GenresId").HasColumnName("GenreId");
+                    j.Property("MangasId").HasColumnName("MangaId");
                 });
         }
     }

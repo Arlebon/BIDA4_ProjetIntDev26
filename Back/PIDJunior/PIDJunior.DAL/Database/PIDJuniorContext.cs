@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using PIDJunior.DAL.Database.Configs;
 using PIDJunior.DL.Entities;
 using System;
 using System.Collections.Generic;
@@ -31,6 +32,7 @@ namespace PIDJunior.DAL.Database
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(PIDJuniorContext).Assembly);
+
         }
     }
 }

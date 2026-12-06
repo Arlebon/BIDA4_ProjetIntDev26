@@ -4,9 +4,8 @@ using System.Text;
 
 namespace PIDJunior.DL.Entities
 {
-    public class Manga    
+    public class Manga : Product
     {
-        public int Id { get; set; }
 
         public string ISBN { get; set; } = null!;
 
@@ -19,8 +18,6 @@ namespace PIDJunior.DL.Entities
         public List<Genre> Genres { get; set; } = null!;
 
         public Series Series { get; set; } = null!;
-
-        public Product Product { get; set; } = null!;
 
     }
 }

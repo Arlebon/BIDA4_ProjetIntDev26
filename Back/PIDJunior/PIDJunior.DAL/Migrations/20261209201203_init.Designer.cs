@@ -11,8 +11,13 @@ using PIDJunior.DAL.Database;
 namespace PIDJunior.DAL.Migrations
 {
     [DbContext(typeof(PIDJuniorContext))]
+<<<<<<<< HEAD:Back/PIDJunior/PIDJunior.DAL/Migrations/20261209201203_init.Designer.cs
     [Migration("20261209201203_init")]
     partial class init
+========
+    [Migration("20261206035109_Migration-Init")]
+    partial class MigrationInit
+>>>>>>>> 361a1d3 (Modify class manga to support TPT inheritance):Back/PIDJunior/PIDJunior.DAL/Migrations/20261206035109_Migration-Init.Designer.cs
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -30,13 +35,13 @@ namespace PIDJunior.DAL.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("AuthorId");
 
-                    b.Property<int>("MangaId")
+                    b.Property<int>("MangasId")
                         .HasColumnType("integer")
                         .HasColumnName("MangaId");
 
-                    b.HasKey("AuthorsId", "MangaId");
+                    b.HasKey("AuthorsId", "MangasId");
 
-                    b.HasIndex("MangaId");
+                    b.HasIndex("MangasId");
 
                     b.ToTable("Manga_Author", (string)null);
                 });
@@ -47,13 +52,13 @@ namespace PIDJunior.DAL.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("GenreId");
 
-                    b.Property<int>("MangaId")
+                    b.Property<int>("MangasId")
                         .HasColumnType("integer")
                         .HasColumnName("MangaId");
 
-                    b.HasKey("GenresId", "MangaId");
+                    b.HasKey("GenresId", "MangasId");
 
-                    b.HasIndex("MangaId");
+                    b.HasIndex("MangasId");
 
                     b.ToTable("Manga_Genre", (string)null);
                 });
@@ -133,6 +138,7 @@ namespace PIDJunior.DAL.Migrations
                     b.ToTable("Genre", (string)null);
                 });
 
+<<<<<<<< HEAD:Back/PIDJunior/PIDJunior.DAL/Migrations/20261209201203_init.Designer.cs
             modelBuilder.Entity("PIDJunior.DL.Entities.GoodieType", b =>
                 {
                     b.Property<int>("Id")
@@ -192,11 +198,14 @@ namespace PIDJunior.DAL.Migrations
                     b.ToTable("Manga", (string)null);
                 });
 
+========
+>>>>>>>> 361a1d3 (Modify class manga to support TPT inheritance):Back/PIDJunior/PIDJunior.DAL/Migrations/20261206035109_Migration-Init.Designer.cs
             modelBuilder.Entity("PIDJunior.DL.Entities.Product", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("PK_Product");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
@@ -287,6 +296,7 @@ namespace PIDJunior.DAL.Migrations
                     b.ToTable("User_", (string)null);
                 });
 
+<<<<<<<< HEAD:Back/PIDJunior/PIDJunior.DAL/Migrations/20261209201203_init.Designer.cs
             modelBuilder.Entity("PIDJunior.DL.Entities.Goodie", b =>
                 {
                     b.HasBaseType("PIDJunior.DL.Entities.Product");
@@ -316,6 +326,35 @@ namespace PIDJunior.DAL.Migrations
                     b.HasIndex("GoodieTypeId");
 
                     b.ToTable("Goodie", (string)null);
+========
+            modelBuilder.Entity("PIDJunior.DL.Entities.Manga", b =>
+                {
+                    b.HasBaseType("PIDJunior.DL.Entities.Product");
+
+                    b.Property<string>("ISBN")
+                        .IsRequired()
+                        .HasMaxLength(13)
+                        .HasColumnType("character varying(13)");
+
+                    b.Property<bool>("SeriesFinished")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("SeriesId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Volume")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)");
+
+                    b.HasIndex("SeriesId");
+
+                    b.ToTable("Manga", null, t =>
+                        {
+                            t.Property("Id")
+                                .HasColumnName("PK_Manga");
+                        });
+>>>>>>>> 361a1d3 (Modify class manga to support TPT inheritance):Back/PIDJunior/PIDJunior.DAL/Migrations/20261206035109_Migration-Init.Designer.cs
                 });
 
             modelBuilder.Entity("AuthorManga", b =>
@@ -328,7 +367,7 @@ namespace PIDJunior.DAL.Migrations
 
                     b.HasOne("PIDJunior.DL.Entities.Manga", null)
                         .WithMany()
-                        .HasForeignKey("MangaId")
+                        .HasForeignKey("MangasId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -343,16 +382,16 @@ namespace PIDJunior.DAL.Migrations
 
                     b.HasOne("PIDJunior.DL.Entities.Manga", null)
                         .WithMany()
-                        .HasForeignKey("MangaId")
+                        .HasForeignKey("MangasId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
             modelBuilder.Entity("PIDJunior.DL.Entities.Manga", b =>
                 {
-                    b.HasOne("PIDJunior.DL.Entities.Product", "Product")
-                        .WithMany()
-                        .HasForeignKey("ProductId")
+                    b.HasOne("PIDJunior.DL.Entities.Product", null)
+                        .WithOne()
+                        .HasForeignKey("PIDJunior.DL.Entities.Manga", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -361,8 +400,6 @@ namespace PIDJunior.DAL.Migrations
                         .HasForeignKey("SeriesId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Product");
 
                     b.Navigation("Series");
                 });
