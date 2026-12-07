@@ -11,8 +11,8 @@ using PIDJunior.DAL.Database;
 namespace PIDJunior.DAL.Migrations
 {
     [DbContext(typeof(PIDJuniorContext))]
-    [Migration("20261203175335_Change_ColumnName")]
-    partial class Change_ColumnName
+    [Migration("20261207153148_init")]
+    partial class init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -133,6 +133,28 @@ namespace PIDJunior.DAL.Migrations
                     b.ToTable("Genre", (string)null);
                 });
 
+            modelBuilder.Entity("PIDJunior.DL.Entities.GoodieType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id")
+                        .HasName("PK_GoodieType");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("GoodieType", (string)null);
+                });
+
             modelBuilder.Entity("PIDJunior.DL.Entities.Manga", b =>
                 {
                     b.Property<int>("Id")
@@ -203,10 +225,11 @@ namespace PIDJunior.DAL.Migrations
                     b.Property<int?>("StockAlert")
                         .HasColumnType("integer");
 
-                    b.HasKey("Id")
-                        .HasName("PK_Product");
+                    b.HasKey("Id");
 
                     b.ToTable("Product", (string)null);
+
+                    b.UseTptMappingStrategy();
                 });
 
             modelBuilder.Entity("PIDJunior.DL.Entities.Series", b =>
@@ -264,6 +287,33 @@ namespace PIDJunior.DAL.Migrations
                     b.ToTable("User_", (string)null);
                 });
 
+            modelBuilder.Entity("PIDJunior.DL.Entities.Goodie", b =>
+                {
+                    b.HasBaseType("PIDJunior.DL.Entities.Product");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("EAN")
+                        .IsRequired()
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)");
+
+                    b.Property<int>("GoodieTypeId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.HasIndex("GoodieTypeId");
+
+                    b.ToTable("Goodie", (string)null);
+                });
+
             modelBuilder.Entity("AuthorManga", b =>
                 {
                     b.HasOne("PIDJunior.DL.Entities.Author", null)
@@ -311,6 +361,23 @@ namespace PIDJunior.DAL.Migrations
                     b.Navigation("Product");
 
                     b.Navigation("Series");
+                });
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.Goodie", b =>
+                {
+                    b.HasOne("PIDJunior.DL.Entities.GoodieType", "Type")
+                        .WithMany()
+                        .HasForeignKey("GoodieTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PIDJunior.DL.Entities.Product", null)
+                        .WithOne()
+                        .HasForeignKey("PIDJunior.DL.Entities.Goodie", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Type");
                 });
 #pragma warning restore 612, 618
         }

@@ -4,7 +4,7 @@ using System.Text;
 
 namespace PIDJunior.DL.Entities
 {
-    public class Manga
+    public class Manga    
     {
         public int Id { get; set; }
 

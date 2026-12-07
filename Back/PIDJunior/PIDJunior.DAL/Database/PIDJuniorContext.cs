@@ -24,6 +24,10 @@ namespace PIDJunior.DAL.Database
 
         public DbSet<Manga> Mangas { get; set; }   
 
+        public DbSet<GoodieType> GoodieTypes { get; set; }
+
+        public DbSet<Goodie> Goodies { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(PIDJuniorContext).Assembly);

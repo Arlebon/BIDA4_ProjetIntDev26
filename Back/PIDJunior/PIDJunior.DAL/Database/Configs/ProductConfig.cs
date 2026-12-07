@@ -13,8 +13,7 @@ namespace PIDJunior.DAL.Database.Configs
         {
             builder.ToTable("Product");
 
-            builder.HasKey(u => u.Id)
-                .HasName("PK_Product");
+            builder.HasKey(u => u.Id);
             builder.Property(u => u.Id)
                 .ValueGeneratedOnAdd();
 
