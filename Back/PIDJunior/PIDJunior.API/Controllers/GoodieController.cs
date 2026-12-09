@@ -1,0 +1,74 @@
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using PIDJunior.API.DTOs.Generic;
+using PIDJunior.API.DTOs.Goodie;
+using PIDJunior.API.Mappers;
+using PIDJunior.BLL.Services;
+using PIDJunior.DL.Entities;
+
+namespace PIDJunior.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class GoodieController : ControllerBase
+    {
+        private readonly GoodieService _goodieService;
+
+        public GoodieController(GoodieService goodieService)
+        {
+            _goodieService = goodieService;
+        }
+
+        [HttpPost("Add")]
+        public ActionResult Add([FromBody] GoodieAddDTO form)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest();
+
+            _goodieService.Add(form.ToGoodie(), form.IdType);
+
+            return Created();
+        }
+
+        [HttpGet("Details/Admin/{id}")]
+        public ActionResult GetOneForAdmin([FromRoute] int id)
+        {
+            GoodieDetailsAdminDTO goodie = _goodieService.GetOneForAdmin(id).ToGoodieDetailsAdmin();
+
+            return Ok(goodie);
+        }
+
+        [HttpGet("Details/{id}")]
+        public ActionResult GetOne([FromRoute] int id)
+        {
+            GoodieDetailsDTO goodie = _goodieService.GetOne(id).ToGoodieDetails();
+
+            return Ok(goodie);
+        }
+
+        [HttpGet("List-Goodies")]
+        public ActionResult GetAll([FromQuery] int page = 1, string? filter = null)
+        {
+            List<GoodieListDTO> goodies = _goodieService.GetAll(page, filter).Select(g => g.ToGoodieList()).ToList();
+            int totalItems = _goodieService.GetCount();
+
+            PaginatedListDTO<GoodieListDTO> list = new PaginatedListDTO<GoodieListDTO>
+            {
+                Items = goodies,
+                CurrentPage = page,
+                TotalItems = totalItems,
+                TotalPages = (int)Math.Ceiling((double) totalItems / 20),
+            };
+
+            return Ok(list);
+        }
+
+        [HttpPut("Change-Active-Status/{id}")]
+        public ActionResult ChangeActiveStatus([FromRoute] int id)
+        {
+            _goodieService.ChangeActiveStatus(id);
+
+            return Ok();
+        }
+    }
+}

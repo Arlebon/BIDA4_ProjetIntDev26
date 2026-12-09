@@ -49,5 +49,10 @@ namespace EntityToolbox
             _set.Remove(entity);
             _context.SaveChanges();
         }
+
+        public int GetCount()
+        {
+            return _set.Count();
+        }
     }
 }

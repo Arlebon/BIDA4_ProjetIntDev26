@@ -1,10 +1,81 @@
-﻿using System;
+﻿using PIDJunior.BLL.Exceptions.Goodie;
+using PIDJunior.BLL.Exceptions.GoodieType;
+using PIDJunior.DAL.Repositories;
+using PIDJunior.DL.Entities;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace PIDJunior.BLL.Services
 {
-    internal class GoodieService
+    public class GoodieService
     {
+        private readonly GoodieRepository _goodieRepository;
+        private readonly GoodieTypeRepository _goodieTypeRepository;
+
+        public GoodieService(GoodieRepository goodieRepository, GoodieTypeRepository goodieTypeRepository)
+        {
+            _goodieRepository = goodieRepository;
+            _goodieTypeRepository = goodieTypeRepository;
+        }
+
+        public void Add(Goodie goodie, int idType)
+        {
+            GoodieType? type = _goodieTypeRepository.GetOne(idType);
+
+            if (type == null)
+                throw new GoodieTypeNotFoundException();
+
+            goodie.Type = type;
+
+            _goodieRepository.Add(goodie);
+        }
+
+        public Goodie GetOneForAdmin(int id)
+        {
+            Goodie? goodie = _goodieRepository.GetOneForAdmin(id);
+
+            if (goodie == null)
+                throw new GoodieNotFoundException();
+
+            return goodie;
+        }
+
+        public Goodie GetOne(int id)
+        {
+            Goodie? goodie = _goodieRepository.GetOne(id);
+
+            if (goodie == null)
+                throw new GoodieNotFoundException();
+
+            return goodie;
+        }
+
+        public List<Goodie> GetAllForAdmin()
+        {
+            return _goodieRepository.GetAllForAdmin();
+        }
+
+        public List<Goodie> GetAll(int page, string? filter)
+        {
+            return _goodieRepository.GetAll(page, filter);
+        }
+
+        public int GetCount()
+        {
+            return _goodieRepository.GetCount();
+        }
+
+        public void ChangeActiveStatus(int id)
+        {
+            Goodie? goodie = _goodieRepository.GetOne(id);
+
+            if (goodie == null)
+                throw new GoodieNotFoundException();
+
+            goodie.Active = !goodie.Active;
+
+            _goodieRepository.Update(goodie);
+        }
     }
 }

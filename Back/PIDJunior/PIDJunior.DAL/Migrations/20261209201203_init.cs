@@ -122,7 +122,7 @@ namespace PIDJunior.DAL.Migrations
                     Id = table.Column<int>(type: "integer", nullable: false),
                     Name = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
                     Description = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
-                    EAN = table.Column<string>(type: "character varying(8)", maxLength: 8, nullable: false),
+                    EAN = table.Column<string>(type: "character(8)", fixedLength: true, maxLength: 8, nullable: false),
                     GoodieTypeId = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
@@ -218,6 +218,12 @@ namespace PIDJunior.DAL.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Goodie_EAN",
+                table: "Goodie",
+                column: "EAN",
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_Goodie_GoodieTypeId",

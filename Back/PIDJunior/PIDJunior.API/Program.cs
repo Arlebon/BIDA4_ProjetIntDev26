@@ -44,11 +44,14 @@ namespace PIDJunior.API
 
             #region Repositories
             builder.Services.AddScoped<UserRepository>();
+            builder.Services.AddScoped<GoodieRepository>();
+            builder.Services.AddScoped<GoodieTypeRepository>();
             #endregion
 
             #region Services
             builder.Services.AddScoped<AuthService>();
             builder.Services.AddScoped<UserService>();
+            builder.Services.AddScoped<GoodieService>();
             #endregion
 
             builder.Services.AddAuthentication(option =>

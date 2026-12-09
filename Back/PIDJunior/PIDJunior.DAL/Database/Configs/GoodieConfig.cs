@@ -20,9 +20,12 @@ namespace PIDJunior.DAL.Database.Configs
             builder.Property(g => g.Description)
                 .HasMaxLength(255);
 
+            builder.HasIndex(g => g.EAN)
+                .IsUnique();
             builder.Property(g => g.EAN)
                 .IsRequired()
-                .HasMaxLength(8);
+                .HasMaxLength(8)
+                .IsFixedLength();
 
             builder.HasOne(g => g.Type)
                 .WithMany()

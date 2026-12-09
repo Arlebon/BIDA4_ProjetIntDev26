@@ -296,7 +296,8 @@ namespace PIDJunior.DAL.Migrations
                     b.Property<string>("EAN")
                         .IsRequired()
                         .HasMaxLength(8)
-                        .HasColumnType("character varying(8)");
+                        .HasColumnType("character(8)")
+                        .IsFixedLength();
 
                     b.Property<int>("GoodieTypeId")
                         .HasColumnType("integer");
@@ -305,6 +306,9 @@ namespace PIDJunior.DAL.Migrations
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("character varying(255)");
+
+                    b.HasIndex("EAN")
+                        .IsUnique();
 
                     b.HasIndex("GoodieTypeId");
 
