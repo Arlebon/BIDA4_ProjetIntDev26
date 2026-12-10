@@ -24,7 +24,7 @@ namespace PIDJunior.DAL.Database.Configs
                 .IsUnique();
             builder.Property(g => g.EAN)
                 .IsRequired()
-                .HasMaxLength(8)
+                .HasMaxLength(13)
                 .IsFixedLength();
 
             builder.HasOne(g => g.Type)

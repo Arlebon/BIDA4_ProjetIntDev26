@@ -11,7 +11,7 @@ using PIDJunior.DAL.Database;
 namespace PIDJunior.DAL.Migrations
 {
     [DbContext(typeof(PIDJuniorContext))]
-    [Migration("20261209201203_init")]
+    [Migration("20261210153708_init")]
     partial class init
     {
         /// <inheritdoc />
@@ -298,8 +298,8 @@ namespace PIDJunior.DAL.Migrations
 
                     b.Property<string>("EAN")
                         .IsRequired()
-                        .HasMaxLength(8)
-                        .HasColumnType("character(8)")
+                        .HasMaxLength(13)
+                        .HasColumnType("character(13)")
                         .IsFixedLength();
 
                     b.Property<int>("GoodieTypeId")

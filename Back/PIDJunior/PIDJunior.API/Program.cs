@@ -7,6 +7,7 @@ using PIDJunior.API.Middlewares;
 using PIDJunior.API.Services;
 using PIDJunior.BLL.Services;
 using PIDJunior.DAL.Database;
+using PIDJunior.DAL.Database.Seeders;
 using PIDJunior.DAL.Repositories;
 using System.Text;
 
@@ -54,6 +55,12 @@ namespace PIDJunior.API
             builder.Services.AddScoped<GoodieService>();
             #endregion
 
+            #region Seeders
+            builder.Services.AddScoped<UserSeeder>();
+            builder.Services.AddScoped<GoodieTypeSeeder>();
+            builder.Services.AddScoped<GoodieSeeder>();
+            #endregion
+
             builder.Services.AddAuthentication(option =>
             {
                 option.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -78,6 +85,18 @@ namespace PIDJunior.API
             builder.Services.AddDbContext<PIDJuniorContext>(o => o.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var userSeeder = scope.ServiceProvider.GetService<UserSeeder>();
+                userSeeder!.Seed();
+
+                var goodieTypeSeeder = scope.ServiceProvider.GetService<GoodieTypeSeeder>();
+                goodieTypeSeeder!.Seed();
+
+                var goodieSeeder = scope.ServiceProvider.GetService<GoodieSeeder>();
+                goodieSeeder!.Seed();
+            }
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())

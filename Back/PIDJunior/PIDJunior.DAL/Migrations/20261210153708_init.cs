@@ -122,7 +122,7 @@ namespace PIDJunior.DAL.Migrations
                     Id = table.Column<int>(type: "integer", nullable: false),
                     Name = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
                     Description = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
-                    EAN = table.Column<string>(type: "character(8)", fixedLength: true, maxLength: 8, nullable: false),
+                    EAN = table.Column<string>(type: "character(13)", fixedLength: true, maxLength: 13, nullable: false),
                     GoodieTypeId = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
