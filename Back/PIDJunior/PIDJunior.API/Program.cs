@@ -44,6 +44,10 @@ namespace PIDJunior.API
 
             #region Repositories
             builder.Services.AddScoped<UserRepository>();
+            builder.Services.AddScoped<GenreRepository>();
+            builder.Services.AddScoped<AuthorRepository>();
+            builder.Services.AddScoped<SeriesRepository>();
+            builder.Services.AddScoped<MangaRepository>();
             builder.Services.AddScoped<GoodieRepository>();
             builder.Services.AddScoped<GoodieTypeRepository>();
             #endregion
@@ -51,6 +55,10 @@ namespace PIDJunior.API
             #region Services
             builder.Services.AddScoped<AuthService>();
             builder.Services.AddScoped<UserService>();
+            builder.Services.AddScoped<GenreService>();
+            builder.Services.AddScoped<AuthorService>();
+            builder.Services.AddScoped<SeriesService>();
+            builder.Services.AddScoped<MangaService>();
             builder.Services.AddScoped<GoodieService>();
             #endregion
 

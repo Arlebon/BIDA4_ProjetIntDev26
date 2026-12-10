@@ -1,0 +1,39 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using PIDJunior.API.DTOs.Author;
+using PIDJunior.API.DTOs.Genre;
+using PIDJunior.BLL.Services;
+using PIDJunior.API.Mappers;
+namespace PIDJunior.API.Controllers
+{
+
+    [Route("api/[controller]")]
+    [ApiController]
+    public class AuthorController : ControllerBase
+    {
+        private readonly AuthorService _authorService;
+        public AuthorController(AuthorService authorservice)
+        {
+            _authorService = authorservice;
+        }
+
+        [HttpPost("Add")]
+
+        public ActionResult Add([FromBody] AuthorAddFormDTO form)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest();
+            }
+            _authorService.Add(form.ToAuthor());
+            return Created();
+        }
+
+
+        [HttpGet("List-Authors")]
+
+        public ActionResult GetAll()
+        {
+            return Ok(_authorService.GetAll().Select(x => x.ToAuthorListDTO()));
+        }
+    }
+}

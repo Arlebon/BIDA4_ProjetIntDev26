@@ -8,15 +8,15 @@ namespace PIDJunior.DAL.Database.Configs
     {
         public void Configure(EntityTypeBuilder<Manga> builder)
         {
-            builder.ToTable("Manga", table =>
-            {
-                table.Property(mbox => mbox.Id)
-                .HasColumnName("PK_Manga");
-            });
+            builder.ToTable("Manga");
+
+            builder.HasIndex(m => m.ISBN)
+                .IsUnique();
 
             builder.Property(m => m.ISBN)
                 .IsRequired()
-                .HasMaxLength(13);
+                .HasMaxLength(13)
+                .IsFixedLength();
 
             builder.Property(m => m.Volume)
                 .IsRequired()
@@ -24,6 +24,10 @@ namespace PIDJunior.DAL.Database.Configs
 
             builder.Property(m => m.SeriesFinished)
                 .IsRequired();
+
+            builder.Property(m => m.Summary)
+                .IsRequired()
+                .HasMaxLength(255);
 
             builder.HasOne(m => m.Series)
                 .WithMany()
