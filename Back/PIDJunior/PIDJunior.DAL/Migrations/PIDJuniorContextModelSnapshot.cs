@@ -130,33 +130,12 @@ namespace PIDJunior.DAL.Migrations
                     b.ToTable("Genre", (string)null);
                 });
 
-            modelBuilder.Entity("PIDJunior.DL.Entities.GoodieType", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
-
-                    b.HasKey("Id")
-                        .HasName("PK_GoodieType");
-
-                    b.HasIndex("Name")
-                        .IsUnique();
-
-                    b.ToTable("GoodieType", (string)null);
-                });
-
             modelBuilder.Entity("PIDJunior.DL.Entities.Product", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("PK_Product");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
@@ -247,37 +226,6 @@ namespace PIDJunior.DAL.Migrations
                     b.ToTable("User_", (string)null);
                 });
 
-            modelBuilder.Entity("PIDJunior.DL.Entities.Goodie", b =>
-                {
-                    b.HasBaseType("PIDJunior.DL.Entities.Product");
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.Property<string>("EAN")
-                        .IsRequired()
-                        .HasMaxLength(8)
-                        .HasColumnType("character(8)")
-                        .IsFixedLength();
-
-                    b.Property<int>("GoodieTypeId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
-                    b.HasIndex("EAN")
-                        .IsUnique();
-
-                    b.HasIndex("GoodieTypeId");
-
-                    b.ToTable("Goodie", (string)null);
-                });
-
             modelBuilder.Entity("PIDJunior.DL.Entities.Manga", b =>
                 {
                     b.HasBaseType("PIDJunior.DL.Entities.Product");
@@ -285,8 +233,7 @@ namespace PIDJunior.DAL.Migrations
                     b.Property<string>("ISBN")
                         .IsRequired()
                         .HasMaxLength(13)
-                        .HasColumnType("character(13)")
-                        .IsFixedLength();
+                        .HasColumnType("character varying(13)");
 
                     b.Property<bool>("SeriesFinished")
                         .HasColumnType("boolean");
@@ -294,22 +241,18 @@ namespace PIDJunior.DAL.Migrations
                     b.Property<int>("SeriesId")
                         .HasColumnType("integer");
 
-                    b.Property<string>("Summary")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)");
-
                     b.Property<string>("Volume")
                         .IsRequired()
                         .HasMaxLength(3)
                         .HasColumnType("character varying(3)");
 
-                    b.HasIndex("ISBN")
-                        .IsUnique();
-
                     b.HasIndex("SeriesId");
 
-                    b.ToTable("Manga", (string)null);
+                    b.ToTable("Manga", null, t =>
+                        {
+                            t.Property("Id")
+                                .HasColumnName("PK_Manga");
+                        });
                 });
 
             modelBuilder.Entity("AuthorManga", b =>
@@ -340,23 +283,6 @@ namespace PIDJunior.DAL.Migrations
                         .HasForeignKey("MangasId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-                });
-
-            modelBuilder.Entity("PIDJunior.DL.Entities.Goodie", b =>
-                {
-                    b.HasOne("PIDJunior.DL.Entities.GoodieType", "Type")
-                        .WithMany()
-                        .HasForeignKey("GoodieTypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("PIDJunior.DL.Entities.Product", null)
-                        .WithOne()
-                        .HasForeignKey("PIDJunior.DL.Entities.Goodie", "Id")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Type");
                 });
 
             modelBuilder.Entity("PIDJunior.DL.Entities.Manga", b =>
