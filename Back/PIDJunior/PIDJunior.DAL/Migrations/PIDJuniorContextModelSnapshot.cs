@@ -69,13 +69,13 @@ namespace PIDJunior.DAL.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("character varying(255)");
 
+                    b.Property<bool>("IsPickupPoint")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("Number")
                         .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)");
-
-                    b.Property<bool>("PickupPoint")
-                        .HasColumnType("boolean");
 
                     b.Property<string>("PostalCode")
                         .IsRequired()
@@ -109,6 +109,9 @@ namespace PIDJunior.DAL.Migrations
                     b.HasKey("Id")
                         .HasName("PK_Author");
 
+                    b.HasIndex("Name")
+                        .IsUnique();
+
                     b.ToTable("Author", (string)null);
                 });
 
@@ -127,6 +130,9 @@ namespace PIDJunior.DAL.Migrations
 
                     b.HasKey("Id")
                         .HasName("PK_Genre");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("Genre", (string)null);
                 });
@@ -166,11 +172,6 @@ namespace PIDJunior.DAL.Migrations
                         .HasColumnType("boolean")
                         .HasDefaultValue(true);
 
-                    b.Property<DateTime>("CreationDate")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("timestamp with time zone")
-                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
-
                     b.Property<int?>("DiscountValue")
                         .HasColumnType("integer");
 
@@ -187,6 +188,11 @@ namespace PIDJunior.DAL.Migrations
 
                     b.Property<int>("Quantity")
                         .HasColumnType("integer");
+
+                    b.Property<DateOnly>("ReleaseDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("date")
+                        .HasDefaultValueSql("CURRENT_DATE");
 
                     b.Property<int?>("StockAlert")
                         .HasColumnType("integer");
@@ -213,6 +219,9 @@ namespace PIDJunior.DAL.Migrations
 
                     b.HasKey("Id")
                         .HasName("PK_Series");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("Series", (string)null);
                 });

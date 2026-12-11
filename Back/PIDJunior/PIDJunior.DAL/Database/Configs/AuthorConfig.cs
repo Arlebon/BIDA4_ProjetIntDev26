@@ -13,12 +13,14 @@ namespace PIDJunior.DAL.Database.Configs
         {
             builder.ToTable("Author");
 
-            builder.HasKey(u => u.Id)
+            builder.HasKey(a => a.Id)
                 .HasName("PK_Author");
-            builder.Property(u => u.Id)
+            builder.Property(a => a.Id)
                 .ValueGeneratedOnAdd();
 
-            builder.Property(u => u.Name)
+            builder.HasIndex(a => a.Name)
+                .IsUnique();
+            builder.Property(a => a.Name)
                 .IsRequired()
                 .HasMaxLength(100);
         }

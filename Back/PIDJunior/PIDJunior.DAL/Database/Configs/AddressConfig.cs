@@ -13,28 +13,28 @@ namespace PIDJunior.DAL.Database.Configs
         {
             builder.ToTable("Address");
 
-            builder.HasKey(u => u.Id)
+            builder.HasKey(a => a.Id)
                 .HasName("PK_Address");
-            builder.Property(u => u.Id)
+            builder.Property(a => a.Id)
                 .ValueGeneratedOnAdd();
 
-            builder.Property(u => u.Street)
+            builder.Property(a => a.Street)
                 .IsRequired()
                 .HasMaxLength(255);
 
-            builder.Property(u => u.Number)
+            builder.Property(a => a.Number)
                 .IsRequired()
                 .HasMaxLength(10);
 
-            builder.Property(u => u.City)
+            builder.Property(a => a.City)
                 .IsRequired()
                 .HasMaxLength(255);
 
-            builder.Property(u => u.PostalCode)
+            builder.Property(a => a.PostalCode)
                 .IsRequired()
                  .HasMaxLength(10);
 
-            builder.Property(u => u.PickupPoint)
+            builder.Property(a => a.IsPickupPoint)
                 .IsRequired();
         }
     }

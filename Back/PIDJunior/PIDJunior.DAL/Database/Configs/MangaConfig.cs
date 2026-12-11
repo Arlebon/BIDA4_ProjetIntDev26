@@ -12,7 +12,6 @@ namespace PIDJunior.DAL.Database.Configs
 
             builder.HasIndex(m => m.ISBN)
                 .IsUnique();
-
             builder.Property(m => m.ISBN)
                 .IsRequired()
                 .HasMaxLength(13)

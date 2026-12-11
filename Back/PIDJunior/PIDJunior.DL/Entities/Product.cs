@@ -22,7 +22,7 @@ namespace PIDJunior.DL.Entities
 
         public string ImagePath { get; set; } = null!;
 
-        public DateTime CreationDate { get; set; }
+        public DateOnly ReleaseDate { get; set; }
 
     }
 }
