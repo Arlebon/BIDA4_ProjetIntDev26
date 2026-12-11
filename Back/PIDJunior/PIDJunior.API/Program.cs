@@ -67,6 +67,10 @@ namespace PIDJunior.API
             builder.Services.AddScoped<UserSeeder>();
             builder.Services.AddScoped<GoodieTypeSeeder>();
             builder.Services.AddScoped<GoodieSeeder>();
+            builder.Services.AddScoped<SeriesSeeder>();
+            builder.Services.AddScoped<AuthorSeeder>();
+            builder.Services.AddScoped<GenreSeeder>();
+            builder.Services.AddScoped<MangaSeeder>();
             #endregion
 
             builder.Services.AddAuthentication(option =>
@@ -104,6 +108,18 @@ namespace PIDJunior.API
 
                 var goodieSeeder = scope.ServiceProvider.GetService<GoodieSeeder>();
                 goodieSeeder!.Seed();
+
+                var genreSeeder = scope.ServiceProvider.GetService<GenreSeeder>();
+                genreSeeder!.Seed();
+
+                var authorSeeder = scope.ServiceProvider.GetService<AuthorSeeder>();
+                authorSeeder!.Seed();
+
+                var seriesSeeder = scope.ServiceProvider.GetService<SeriesSeeder>();
+                seriesSeeder!.Seed();
+
+                var mangaSeeder = scope.ServiceProvider.GetService<MangaSeeder>();
+                mangaSeeder!.Seed();
             }
 
             // Configure the HTTP request pipeline.

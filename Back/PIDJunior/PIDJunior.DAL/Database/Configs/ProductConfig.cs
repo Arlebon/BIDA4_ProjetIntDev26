@@ -33,6 +33,8 @@ namespace PIDJunior.DAL.Database.Configs
                 .IsRequired()
                 .HasMaxLength(255);
 
+            builder.Property(u => u.CreationDate)
+                .HasDefaultValueSql("CURRENT_TIMESTAMP");
         }
     }
 }
