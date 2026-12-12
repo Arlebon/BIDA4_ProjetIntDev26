@@ -51,6 +51,7 @@ namespace PIDJunior.API
             builder.Services.AddScoped<MangaRepository>();
             builder.Services.AddScoped<GoodieRepository>();
             builder.Services.AddScoped<GoodieTypeRepository>();
+            builder.Services.AddScoped<ShoppingCartRepository>();
             #endregion
 
             #region Services
@@ -62,6 +63,7 @@ namespace PIDJunior.API
             builder.Services.AddScoped<MangaService>();
             builder.Services.AddScoped<GoodieService>();
             builder.Services.AddScoped<GoodieTypeService>();
+            builder.Services.AddScoped<ShoppingCartService>();
             #endregion
 
             #region Seeders

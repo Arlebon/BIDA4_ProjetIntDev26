@@ -63,7 +63,7 @@ namespace PIDJunior.API.Controllers
             return Ok(list);
         }
 
-        [HttpPut("Change-Active-Status/{id}")]
+        [HttpPatch("Change-Active-Status/{id}")]
         public ActionResult ChangeActiveStatus([FromRoute] int id)
         {
             _goodieService.ChangeActiveStatus(id);
@@ -71,7 +71,7 @@ namespace PIDJunior.API.Controllers
             return Ok();
         }
 
-        [HttpPut("Update/{id}")]
+        [HttpPatch("Update/{id}")]
         public ActionResult Update([FromRoute] int id, [FromBody] GoodieUpdateDTO form)
         {
             if (!ModelState.IsValid)
