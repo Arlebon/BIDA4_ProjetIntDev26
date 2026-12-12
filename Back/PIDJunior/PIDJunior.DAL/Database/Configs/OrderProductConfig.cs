@@ -11,7 +11,7 @@ namespace PIDJunior.DAL.Database.Configs
     {
         public void Configure(EntityTypeBuilder<OrderProduct> builder)
         {
-            builder.ToTable("Oder_Product");
+            builder.ToTable("Order_Product");
 
             builder.HasKey(scp => new { scp.OrderId, scp.ProductId })
                 .HasName("PK_Order_Product");

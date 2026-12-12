@@ -12,8 +12,8 @@ using PIDJunior.DAL.Database;
 namespace PIDJunior.DAL.Migrations
 {
     [DbContext(typeof(PIDJuniorContext))]
-    [Migration("20261212202400_OrderConfig")]
-    partial class OrderConfig
+    [Migration("20261212213450_OrderProduct and Order")]
+    partial class OrderProductandOrder
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -162,6 +162,55 @@ namespace PIDJunior.DAL.Migrations
                     b.ToTable("GoodieType", (string)null);
                 });
 
+            modelBuilder.Entity("PIDJunior.DL.Entities.Order", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AddressId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("CustomerFirstName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CustomerLastName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("CustomerPhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("DeliveryDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("OrderDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("OrderState")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("TotalPrice")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id")
+                        .HasName("PK_Order");
+
+                    b.HasIndex("AddressId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Order", (string)null);
+                });
+
             modelBuilder.Entity("PIDJunior.DL.Entities.OrderProduct", b =>
                 {
                     b.Property<int>("OrderId")
@@ -181,7 +230,7 @@ namespace PIDJunior.DAL.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("Oder_Product", (string)null);
+                    b.ToTable("Order_Product", (string)null);
                 });
 
             modelBuilder.Entity("PIDJunior.DL.Entities.Product", b =>
@@ -424,8 +473,33 @@ namespace PIDJunior.DAL.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("PIDJunior.DL.Entities.Order", b =>
+                {
+                    b.HasOne("PIDJunior.DL.Entities.Address", "Address")
+                        .WithMany()
+                        .HasForeignKey("AddressId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PIDJunior.DL.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Address");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("PIDJunior.DL.Entities.OrderProduct", b =>
                 {
+                    b.HasOne("PIDJunior.DL.Entities.Order", null)
+                        .WithMany("OrderProducts")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("PIDJunior.DL.Entities.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
@@ -495,6 +569,11 @@ namespace PIDJunior.DAL.Migrations
                         .IsRequired();
 
                     b.Navigation("Series");
+                });
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.Order", b =>
+                {
+                    b.Navigation("OrderProducts");
                 });
 
             modelBuilder.Entity("PIDJunior.DL.Entities.ShoppingCart", b =>

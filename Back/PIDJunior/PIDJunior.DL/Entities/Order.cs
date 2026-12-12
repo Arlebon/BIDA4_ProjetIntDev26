@@ -22,7 +22,11 @@ namespace PIDJunior.DL.Entities
 
         public string CustomerPhoneNumber { get; set; } = null!;
 
-        public List<OrderProduct> OrderProducts { get; set; } = null!;   
+        public List<OrderProduct> OrderProducts { get; set; } = null!;
+
+        public User User { get; set; } = null!;
+
+        public Address Address { get; set; } = null!;
 
     }
 }
