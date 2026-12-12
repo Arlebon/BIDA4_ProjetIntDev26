@@ -226,6 +226,48 @@ namespace PIDJunior.DAL.Migrations
                     b.ToTable("Series", (string)null);
                 });
 
+            modelBuilder.Entity("PIDJunior.DL.Entities.ShoppingCart", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreationDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id")
+                        .HasName("PK_ShoppingCart");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("ShoppingCart", (string)null);
+                });
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.ShoppingCartProduct", b =>
+                {
+                    b.Property<int>("ShoppingCartId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.HasKey("ShoppingCartId", "ProductId")
+                        .HasName("PK_ShoppingCart_Product");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("ShoppingCart_Product", (string)null);
+                });
+
             modelBuilder.Entity("PIDJunior.DL.Entities.User", b =>
                 {
                     b.Property<int>("Id")
@@ -357,6 +399,34 @@ namespace PIDJunior.DAL.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("PIDJunior.DL.Entities.ShoppingCart", b =>
+                {
+                    b.HasOne("PIDJunior.DL.Entities.User", "User")
+                        .WithOne()
+                        .HasForeignKey("PIDJunior.DL.Entities.ShoppingCart", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.ShoppingCartProduct", b =>
+                {
+                    b.HasOne("PIDJunior.DL.Entities.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PIDJunior.DL.Entities.ShoppingCart", null)
+                        .WithMany("Products")
+                        .HasForeignKey("ShoppingCartId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("PIDJunior.DL.Entities.Goodie", b =>
                 {
                     b.HasOne("PIDJunior.DL.Entities.GoodieType", "Type")
@@ -389,6 +459,11 @@ namespace PIDJunior.DAL.Migrations
                         .IsRequired();
 
                     b.Navigation("Series");
+                });
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.ShoppingCart", b =>
+                {
+                    b.Navigation("Products");
                 });
 #pragma warning restore 612, 618
         }
