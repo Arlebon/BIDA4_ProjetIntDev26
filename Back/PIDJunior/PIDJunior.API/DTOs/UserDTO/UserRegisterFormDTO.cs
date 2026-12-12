@@ -10,6 +10,7 @@ namespace PIDJunior.API.DTOs.UserDTO
 
         [Required]
         [MaxLength(255)]
+        [EmailAddress]
         public string Email { get; set; } = null!;
 
         [Required]

@@ -70,5 +70,20 @@ namespace PIDJunior.API.Controllers
 
             return Ok();
         }
+
+        [HttpPut("Update/{id}")]
+        public ActionResult Update([FromRoute] int id, [FromBody] GoodieUpdateDTO form)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest();
+
+            Goodie goodie = _goodieService.GetOneForAdmin(id);
+
+            goodie.MergeGoodieUpdateDTO(form);
+
+            _goodieService.Update(goodie, form.IdType);
+
+            return Ok();
+        }
     }
 }

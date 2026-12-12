@@ -77,5 +77,19 @@ namespace PIDJunior.BLL.Services
 
             _goodieRepository.Update(goodie);
         }
+
+        public void Update(Goodie goodie, int idType)
+        {
+            if (goodie.Type.Id != idType)
+            {
+                GoodieType? type = _goodieTypeRepository.GetOne(idType);
+
+                if (type == null)
+                    throw new GoodieTypeNotFoundException();
+
+                goodie.Type = type;
+            }
+            _goodieRepository.Update(goodie);
+        }
     }
 }

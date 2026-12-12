@@ -1,5 +1,6 @@
 ﻿using PIDJunior.API.DTOs.GoodieDTO;
 using PIDJunior.DL.Entities;
+using System.Xml.Linq;
 
 namespace PIDJunior.API.Mappers
 {
@@ -70,6 +71,22 @@ namespace PIDJunior.API.Mappers
                 ImagePath = goodie.ImagePath,
                 Type = goodie.Type,
             };
+        }
+
+        public static Goodie MergeGoodieUpdateDTO(this Goodie goodie, GoodieUpdateDTO form)
+        {
+            goodie.Name = form.Name;
+            goodie.Description = form.Description;
+            goodie.EAN = form.EAN;
+            goodie.PriceVAT = form.PriceVAT;
+            goodie.PriceExVAT = Math.Round(goodie.PriceVAT / 1.21m, 2);
+            goodie.Quantity = form.Quantity;
+            goodie.StockAlert = form.StockAlert;
+            goodie.DiscountValue = form.DiscountValue;
+            goodie.ImagePath = form.ImagePath;
+            goodie.ReleaseDate = form.ReleaseDate;
+            
+            return goodie;
         }
     }
 }
