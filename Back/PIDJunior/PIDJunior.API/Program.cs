@@ -52,6 +52,7 @@ namespace PIDJunior.API
             builder.Services.AddScoped<GoodieRepository>();
             builder.Services.AddScoped<GoodieTypeRepository>();
             builder.Services.AddScoped<ShoppingCartRepository>();
+            builder.Services.AddScoped<ProductRepository>();
             #endregion
 
             #region Services

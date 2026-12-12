@@ -10,7 +10,7 @@ namespace PIDJunior.API.Mappers
             string name;
 
             if (product.Product is Manga manga)
-                name = $"{manga.Series} vol.{manga.Volume}";
+                name = $"{manga.Series.Name} vol.{manga.Volume}";
             else
                 name = ((Goodie)product.Product).Name;
 
@@ -20,6 +20,15 @@ namespace PIDJunior.API.Mappers
                 Name = name,
                 PriceVAT = product.Product.PriceVAT,
                 Quantity = product.Quantity,
+            };
+        }
+
+        public static ShoppingCartProduct ToShoppingCartProduct(this ShoppingCartProductDTO dto)
+        {
+            return new ShoppingCartProduct()
+            {
+                ProductId = dto.ProductId,
+                Quantity = dto.Quantity,
             };
         }
     }

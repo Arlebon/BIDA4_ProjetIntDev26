@@ -16,6 +16,8 @@ namespace PIDJunior.DAL.Repositories
         {
             return _set.Include(sc => sc.Products)
                 .ThenInclude(scp => scp.Product)
+                .Include(sc => sc.Products)
+                .ThenInclude(scp => (scp.Product as Manga)!.Series)
                 .FirstOrDefault(sc => sc.User.Id == userId);
         }
     }
