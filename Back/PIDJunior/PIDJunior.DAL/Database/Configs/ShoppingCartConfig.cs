@@ -28,7 +28,7 @@ namespace PIDJunior.DAL.Database.Configs
                 .HasForeignKey(scp => scp.ShoppingCartId)
                 .IsRequired();
 
-            builder.Property(sc => sc.CreationDate)
+            builder.Property(sc => sc.LastModifiedDate)
                 .IsRequired();
         }
     }

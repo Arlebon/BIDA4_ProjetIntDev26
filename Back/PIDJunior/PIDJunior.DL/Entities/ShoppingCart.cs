@@ -12,6 +12,6 @@ namespace PIDJunior.DL.Entities
 
         public List<ShoppingCartProduct> Products { get; set; } = null!;
 
-        public DateTime CreationDate { get; set; }
+        public DateTime LastModifiedDate { get; set; }
     }
 }
