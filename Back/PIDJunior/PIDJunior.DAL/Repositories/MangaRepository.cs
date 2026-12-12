@@ -17,7 +17,7 @@ namespace PIDJunior.DAL.Repositories
             return _set.Any(x => x.ISBN == m.ISBN);
         }
 
-        public Manga? GetOne(int id)
+        public override Manga? GetOne(int id)
         {
             return _set
                 .Include(g => g.Series)

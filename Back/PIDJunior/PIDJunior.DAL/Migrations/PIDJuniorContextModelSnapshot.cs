@@ -159,6 +159,28 @@ namespace PIDJunior.DAL.Migrations
                     b.ToTable("GoodieType", (string)null);
                 });
 
+            modelBuilder.Entity("PIDJunior.DL.Entities.OrderProduct", b =>
+                {
+                    b.Property<int>("OrderId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("PriceVATAtOrder")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("integer");
+
+                    b.HasKey("OrderId", "ProductId")
+                        .HasName("PK_Order_Product");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Oder_Product", (string)null);
+                });
+
             modelBuilder.Entity("PIDJunior.DL.Entities.Product", b =>
                 {
                     b.Property<int>("Id")
@@ -397,6 +419,17 @@ namespace PIDJunior.DAL.Migrations
                         .HasForeignKey("MangasId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("PIDJunior.DL.Entities.OrderProduct", b =>
+                {
+                    b.HasOne("PIDJunior.DL.Entities.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("PIDJunior.DL.Entities.ShoppingCart", b =>

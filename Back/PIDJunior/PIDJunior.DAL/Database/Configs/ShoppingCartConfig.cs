@@ -26,6 +26,7 @@ namespace PIDJunior.DAL.Database.Configs
             builder.HasMany(sc => sc.Products)
                 .WithOne()
                 .HasForeignKey(scp => scp.ShoppingCartId)
+                .OnDelete(DeleteBehavior.Cascade)
                 .IsRequired();
 
             builder.Property(sc => sc.LastModifiedDate)
