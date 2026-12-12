@@ -1,8 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using PIDJunior.API.DTOs.Generic;
-using PIDJunior.API.DTOs.Genre;
-using PIDJunior.API.DTOs.Goodie;
-using PIDJunior.API.DTOs.Manga;
+using PIDJunior.API.DTOs.GenericDTO;
+using PIDJunior.API.DTOs.MangaDTO;
 using PIDJunior.API.Mappers;
 using PIDJunior.BLL.Services;
 

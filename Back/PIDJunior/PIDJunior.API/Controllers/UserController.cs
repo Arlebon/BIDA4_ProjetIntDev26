@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using PIDJunior.API.DTOs.User;
+using PIDJunior.API.DTOs.UserDTO;
 using PIDJunior.API.Mappers;
 using PIDJunior.API.Services;
 using PIDJunior.BLL.Services;

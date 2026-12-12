@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using PIDJunior.API.DTOs.Generic;
-using PIDJunior.API.DTOs.Goodie;
+using PIDJunior.API.DTOs.GenericDTO;
+using PIDJunior.API.DTOs.GoodieDTO;
 using PIDJunior.API.Mappers;
 using PIDJunior.BLL.Services;
 using PIDJunior.DL.Entities;

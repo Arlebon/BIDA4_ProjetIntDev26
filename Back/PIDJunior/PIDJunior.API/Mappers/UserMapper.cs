@@ -1,4 +1,4 @@
-﻿using PIDJunior.API.DTOs.User;
+﻿using PIDJunior.API.DTOs.UserDTO;
 using PIDJunior.DL.Entities;
 
 namespace PIDJunior.API.Mappers

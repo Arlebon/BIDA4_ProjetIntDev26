@@ -1,6 +1,6 @@
 ﻿using System.Net.NetworkInformation;
 using System.Runtime.CompilerServices;
-using PIDJunior.API.DTOs.Genre;
+using PIDJunior.API.DTOs.GenreDTO;
 using PIDJunior.DL.Entities;
 
 namespace PIDJunior.API.Mappers

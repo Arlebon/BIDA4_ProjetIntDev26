@@ -8,6 +8,6 @@ namespace PIDJunior.BLL.Exceptions.GoodieType
     {
         public GoodieTypeNotFoundException(string message): base(message) { }
 
-        public GoodieTypeNotFoundException(): base("Goodie type not found") { }
+        public GoodieTypeNotFoundException(): base("Goodies type not found") { }
     }
 }

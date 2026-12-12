@@ -1,4 +1,4 @@
-﻿namespace PIDJunior.API.DTOs.Generic
+﻿namespace PIDJunior.API.DTOs.GenericDTO
 {
     public class PaginatedListDTO<T> where T : class
     {

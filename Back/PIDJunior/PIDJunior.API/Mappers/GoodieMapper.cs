@@ -1,4 +1,4 @@
-﻿using PIDJunior.API.DTOs.Goodie;
+﻿using PIDJunior.API.DTOs.GoodieDTO;
 using PIDJunior.DL.Entities;
 
 namespace PIDJunior.API.Mappers
@@ -19,6 +19,7 @@ namespace PIDJunior.API.Mappers
                 DiscountValue = form.DiscountValue,
                 ImagePath = form.ImagePath,
                 Active = form.Active,
+                ReleaseDate = form.ReleaseDate,
             };
         }
 
@@ -36,6 +37,7 @@ namespace PIDJunior.API.Mappers
                 StockAlert = goodie.StockAlert,
                 DiscountValue = goodie.DiscountValue,
                 Type = goodie.Type,
+                ReleaseDate= goodie.ReleaseDate,
             };
         }
 
@@ -51,6 +53,7 @@ namespace PIDJunior.API.Mappers
                 Quantity = goodie.Quantity,
                 DiscountValue = goodie.DiscountValue,
                 ImagePath = goodie.ImagePath,
+                ReleaseDate = goodie.ReleaseDate,
             };
         }
 

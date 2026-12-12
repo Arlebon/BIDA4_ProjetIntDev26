@@ -1,7 +1,7 @@
 ﻿using PIDJunior.DL.Entities;
 using System.ComponentModel.DataAnnotations;
 
-namespace PIDJunior.API.DTOs.Goodie
+namespace PIDJunior.API.DTOs.GoodieDTO
 {
     public class GoodieAddDTO
     {
@@ -14,7 +14,7 @@ namespace PIDJunior.API.DTOs.Goodie
         public string Description { get; set; } = null!;
 
         [Required]
-        [Length(8, 8)]
+        [Length(13, 13)]
         public string EAN { get; set; } = null!;
 
         [Required]
@@ -43,5 +43,8 @@ namespace PIDJunior.API.DTOs.Goodie
 
         [Required]
         public int IdType { get; set; }
+
+        [Required]
+        public DateOnly ReleaseDate { get; set; }
     }
 }

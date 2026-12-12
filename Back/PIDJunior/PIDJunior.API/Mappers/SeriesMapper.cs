@@ -1,5 +1,4 @@
-﻿using PIDJunior.API.DTOs.Genre;
-using PIDJunior.API.DTOs.Series;
+﻿using PIDJunior.API.DTOs.SeriesDTO;
 using PIDJunior.DL.Entities;
 
 namespace PIDJunior.API.Mappers

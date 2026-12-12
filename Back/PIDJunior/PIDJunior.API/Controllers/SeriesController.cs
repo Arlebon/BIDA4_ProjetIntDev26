@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using PIDJunior.BLL.Services;
 using PIDJunior.API.Mappers;
-using PIDJunior.API.DTOs.Series;
+using PIDJunior.API.DTOs.SeriesDTO;
 
 namespace PIDJunior.API.Controllers
 {

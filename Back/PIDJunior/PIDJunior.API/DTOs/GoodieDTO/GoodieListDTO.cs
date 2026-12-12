@@ -1,6 +1,6 @@
 ﻿using PIDJunior.DL.Entities;
 
-namespace PIDJunior.API.DTOs.Goodie
+namespace PIDJunior.API.DTOs.GoodieDTO
 {
     public class GoodieListDTO
     {

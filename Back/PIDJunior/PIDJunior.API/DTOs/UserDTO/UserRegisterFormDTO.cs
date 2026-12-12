@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace PIDJunior.API.DTOs.User
+namespace PIDJunior.API.DTOs.UserDTO
 {
     public class UserRegisterFormDTO
     {

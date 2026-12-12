@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using PIDJunior.API.DTOs.Author;
-using PIDJunior.API.DTOs.Genre;
+using PIDJunior.API.DTOs.AuthorDTO;
+using PIDJunior.API.DTOs.GenreDTO;
 using PIDJunior.BLL.Services;
 using PIDJunior.API.Mappers;
 namespace PIDJunior.API.Controllers

@@ -61,6 +61,7 @@ namespace PIDJunior.API
             builder.Services.AddScoped<SeriesService>();
             builder.Services.AddScoped<MangaService>();
             builder.Services.AddScoped<GoodieService>();
+            builder.Services.AddScoped<GoodieTypeService>();
             #endregion
 
             #region Seeders

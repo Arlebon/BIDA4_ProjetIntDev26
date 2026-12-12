@@ -1,6 +1,4 @@
-﻿using PIDJunior.API.DTOs.Author;
-using PIDJunior.API.DTOs.Genre;
-using PIDJunior.API.DTOs.Manga;
+﻿using PIDJunior.API.DTOs.MangaDTO;
 using PIDJunior.DL.Entities;
 
 namespace PIDJunior.API.Mappers
@@ -54,16 +52,8 @@ namespace PIDJunior.API.Mappers
                 Summary = manga.Summary,
                 Volume = manga.Volume,
                 SeriesFinished = manga.SeriesFinished,
-                Authors = manga.Authors.Select(a => new AuthorListDTO
-                {
-                    Id = a.Id,
-                    Name = a.Name
-                }).ToList(),
-                Genres = manga.Genres.Select(g => new GenreListDTO
-                {
-                    Id = g.Id,
-                    Name = g.Name
-                }).ToList(),
+                Authors = manga.Authors.Select(a => a.ToAuthorListDTO()).ToList(),
+                Genres = manga.Genres.Select(g => g.ToGenreListDTO()).ToList(),
                 Series = manga.Series,
             };
         }
@@ -80,16 +70,8 @@ namespace PIDJunior.API.Mappers
                 Summary = manga.Summary,
                 Volume = manga.Volume,
                 SeriesFinished = manga.SeriesFinished,
-                Authors = manga.Authors.Select( a => new AuthorListDTO
-                {
-                    Id = a.Id,
-                    Name = a.Name
-                }).ToList(),
-                Genres = manga.Genres.Select(g => new GenreListDTO
-                {
-                    Id = g.Id,
-                    Name = g.Name
-                }).ToList(),
+                Authors = manga.Authors.Select(a => a.ToAuthorListDTO()).ToList(),
+                Genres = manga.Genres.Select(g => g.ToGenreListDTO()).ToList(),
                 Series = manga.Series,
             };
         }

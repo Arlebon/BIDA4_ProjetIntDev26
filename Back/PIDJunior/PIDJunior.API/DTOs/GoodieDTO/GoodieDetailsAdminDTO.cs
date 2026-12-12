@@ -1,8 +1,9 @@
 ﻿using PIDJunior.DL.Entities;
+using System.ComponentModel.DataAnnotations;
 
-namespace PIDJunior.API.DTOs.Goodie
+namespace PIDJunior.API.DTOs.GoodieDTO
 {
-    public class GoodieDetailsDTO
+    public class GoodieDetailsAdminDTO
     {
         public int Id { get; set; }
 
@@ -12,12 +13,18 @@ namespace PIDJunior.API.DTOs.Goodie
 
         public string EAN { get; set; } = null!;
 
+        public decimal PriceExVAT { get; set; }
+
         public decimal PriceVAT { get; set; }
 
         public int Quantity { get; set; }
 
+        public int? StockAlert { get; set; }
+
         public int? DiscountValue { get; set; }
 
-        public string ImagePath { get; set; } = null!;
+        public GoodieType Type { get; set; } = null!;
+
+        public DateOnly ReleaseDate { get; set; }
     }
 }
