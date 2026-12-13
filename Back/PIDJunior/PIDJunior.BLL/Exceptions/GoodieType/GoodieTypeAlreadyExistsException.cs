@@ -4,7 +4,7 @@ using System.Text;
 
 namespace PIDJunior.BLL.Exceptions.GoodieType
 {
-    public class GoodieTypeAlreadyExistsException : AlreadyExistsException
+    public class GoodieTypeAlreadyExistsException : ConflitException
     {
         public GoodieTypeAlreadyExistsException(string message) : base(message) { }
 

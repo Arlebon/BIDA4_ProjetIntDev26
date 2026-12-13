@@ -24,8 +24,27 @@ namespace PIDJunior.API.Mappers
                 Id = order.Id,
                 TotalPrice = order.TotalPrice,
                 OrderStatus = order.OrderStatus,
-                Texte = order.OrderDate.ToString(),
+                Texte = "Order date : " + order.OrderDate.ToString(),
             };
+        }
+
+        public static OrderDetailsDTO ToOrderDetails(this Order order)
+        {
+            return new OrderDetailsDTO
+            {
+                Id = order.Id,
+                TotalPrice = order.TotalPrice,
+                DeliveryDate = order.DeliveryDate,
+                OrderDate = order.OrderDate,
+                OrderStatus = order.OrderStatus,
+                CustomerFirstName = order.CustomerFirstName,
+                CustomerLastName = order.CustomerLastName,
+                CustomerPhoneNumber = order.CustomerPhoneNumber,
+                OrderProducts = order.OrderProducts.Select(x => x.ToOrderProductDetails()).ToList(),
+                Address = order.Address.ToAddressDTO(),
+
+            };
+
         }
 
     }

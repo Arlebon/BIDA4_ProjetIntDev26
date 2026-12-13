@@ -4,7 +4,7 @@ using System.Text;
 
 namespace PIDJunior.BLL.Exceptions.Manga
 {
-    internal class MangaAlreadyExistsException : AlreadyExistsException
+    internal class MangaAlreadyExistsException : ConflitException
     {
         public MangaAlreadyExistsException(object content) : base(content) { }
 

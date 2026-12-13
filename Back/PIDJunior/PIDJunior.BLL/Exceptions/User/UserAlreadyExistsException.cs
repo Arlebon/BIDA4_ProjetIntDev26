@@ -4,7 +4,7 @@ using System.Text;
 
 namespace PIDJunior.BLL.Exceptions.User
 {
-    public class UserAlreadyExistsException: AlreadyExistsException
+    public class UserAlreadyExistsException: ConflitException
     {
         public UserAlreadyExistsException(string message) : base(message) { }
 

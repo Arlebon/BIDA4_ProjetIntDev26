@@ -42,5 +42,12 @@ namespace PIDJunior.API.Controllers
             return Ok(ordersDTO);
         }
 
+        [Authorize(Roles = "User")]
+        [HttpGet("Get-Order-Details")]
+        public ActionResult getOrderDetails(int orderid)
+        {
+            return Ok(_orderService.GetOrderDetailsById(orderid).ToOrderDetails());
+        }
+
     }
 }

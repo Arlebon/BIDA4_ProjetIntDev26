@@ -4,7 +4,7 @@ using System.Text;
 
 namespace PIDJunior.BLL.Exceptions.Author
 {
-    public class AuthorAlreadyExistException : AlreadyExistsException
+    public class AuthorAlreadyExistException : ConflitException
     {
         public AuthorAlreadyExistException(object content) : base(content) { }
 

@@ -1,6 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using PIDJunior.BLL.Exceptions.Address;
+using PIDJunior.BLL.Exceptions.Cart;
+using PIDJunior.BLL.Exceptions.Order;
+using PIDJunior.BLL.Exceptions.Product;
+using PIDJunior.BLL.Exceptions.User;
 using PIDJunior.DAL.Repositories;
 using PIDJunior.DL.Entities;
 
@@ -8,11 +13,9 @@ namespace PIDJunior.BLL.Services
 {
     public class OrderService
     {
-
         private readonly ShoppingCartRepository _shoppingCartRepository;
         private readonly UserRepository _userRepository;
         private readonly OrderRepository _orderRepository;
-
         private readonly AddressRepository _addressRepository;
 
         public OrderService(ShoppingCartRepository shoppingCartRepository, UserRepository userRepository, OrderRepository orderRepository , AddressRepository addressRepository)
@@ -28,18 +31,18 @@ namespace PIDJunior.BLL.Services
             ShoppingCart? shoppingCart = _shoppingCartRepository.GetOneByUserId(userid);
             Address? address;
             if (shoppingCart == null)
-                throw new NotImplementedException(); // ShoppingCartNotExistException
+                throw new CartNotFoundException();
             if (order.TotalPrice != shoppingCart.Products.Select(s_p => s_p.Product.PriceVAT).Sum())
-                throw new NotImplementedException(); // PriceChangeException
+                throw new ProductPriceChangeException();
             if (shoppingCart.Products.Any(s_p => s_p.Product.Quantity < s_p.Quantity))
-                throw new NotImplementedException(); // NotEnoughtStockProductException
+                throw new ProductNotEnoughStockException();
             address = _addressRepository.AddOrGetAddress(order.Address);
             if (address == null)
-                throw new NotImplementedException(); // PickupPointNotExistException
+                throw new PickUpPointAddressNotFoundException();
             order.Address = address;
             order.User = _userRepository.GetOne(userid)!;
             if (order.User == null)
-                throw new NotImplementedException(); //UserNotFound
+                throw new UserBadRequestException(); 
             order.OrderStatus = "Pending";
             order.OrderProducts = shoppingCart.Products.Select(s_p => new OrderProduct
             {
@@ -75,6 +78,14 @@ namespace PIDJunior.BLL.Services
         public List<Order> GetAllOrder(int userId)
         {
             return _orderRepository.GetAllOrderFromUserId(userId);
+        }
+
+        public Order GetOrderDetailsById(int orderid)
+        {
+           Order? order = _orderRepository.GetOrderById(orderid);
+            if (order == null)
+                throw new OrderNotFoundException();
+            return order;
         }
     }
 }

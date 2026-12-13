@@ -4,7 +4,7 @@ using System.Text;
 
 namespace PIDJunior.BLL.Exceptions.Series
 {
-    public class SeriesAlreadyExistException : AlreadyExistsException
+    public class SeriesAlreadyExistException : ConflitException
     {
         public SeriesAlreadyExistException(object content) : base(content){ }
 
