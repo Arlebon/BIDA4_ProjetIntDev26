@@ -1,0 +1,37 @@
+﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using PIDJunior.API.DTOs.OrderDTO;
+using PIDJunior.API.Mappers;
+using PIDJunior.BLL.Services;
+
+
+namespace PIDJunior.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class OrderController : ControllerBase
+    {
+
+        private readonly OrderService _orderService;
+
+        public OrderController(OrderService orderService)
+        {
+            _orderService = orderService;
+        }
+        //[Authorize(Roles = "User")]
+        [HttpPost("Add-Order")]
+        public ActionResult AddOrder([FromBody] OrderAddFormDTO dto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest();
+
+            int userId = int.Parse(User.FindFirstValue(ClaimTypes.Sid)!);
+
+            _orderService.AddOrder(userId, dto.ToOrder());
+
+            return Created();
+        }
+
+    }
+}
