@@ -18,9 +18,14 @@ namespace PIDJunior.DAL.Repositories
             return _set.Where(o => o.User.Id ==  userid).ToList();
         }
 
-     /*   public Order GetOneOrder(int orderid)
+       /* public Order GetOneOrder(int orderid)
         {
             return _set.Where(o => o.Id == orderid);
         }*/
+
+        public List<Order> GetAllUserOrder(int userid)
+        {
+            return _set.Where (o => o.User.Id == userid).ToList();
+        }
     }
 }

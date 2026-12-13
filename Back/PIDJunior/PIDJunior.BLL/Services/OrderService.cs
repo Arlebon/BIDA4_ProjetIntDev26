@@ -66,9 +66,15 @@ namespace PIDJunior.BLL.Services
             }
              */
             order.OrderStatus = "Delivery";
-            order.OrderDate = DateTime.Now;
+            order.OrderDate = DateTime.UtcNow;
             _orderRepository.Update(order);
+            _shoppingCartRepository.Delete(shoppingCart);
 
+        }
+
+        public List<Order> GetAllOrder(int userId)
+        {
+            return _orderRepository.GetAllOrderFromUserId(userId);
         }
     }
 }

@@ -188,7 +188,7 @@ namespace PIDJunior.DAL.Migrations
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("OrderState")
+                    b.Property<string>("OrderStatus")
                         .IsRequired()
                         .HasColumnType("text");
 

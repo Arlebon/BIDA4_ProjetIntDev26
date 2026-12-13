@@ -17,6 +17,16 @@ namespace PIDJunior.API.Mappers
                 Address = form.AddressDTO.ToAddress()
             };
         }
+        public static OrderListDTO ToOrderListDTO(this Order order)
+        {
+            return new OrderListDTO
+            {
+                Id = order.Id,
+                TotalPrice = order.TotalPrice,
+                OrderStatus = order.OrderStatus,
+                Texte = order.OrderDate.ToString(),
+            };
+        }
 
     }
 }

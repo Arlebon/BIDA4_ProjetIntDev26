@@ -4,6 +4,7 @@ namespace PIDJunior.API.DTOs.OrderDTO.AddressDTO
 {
     public class AddressAddFormDTO
     {
+
         [Required]
         [MaxLength(255)]
         public string Street { get; set; } = null!;

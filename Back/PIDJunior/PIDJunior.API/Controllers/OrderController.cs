@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using PIDJunior.API.DTOs.OrderDTO;
 using PIDJunior.API.Mappers;
 using PIDJunior.BLL.Services;
+using PIDJunior.DL.Entities;
 
 
 namespace PIDJunior.API.Controllers
@@ -19,7 +20,7 @@ namespace PIDJunior.API.Controllers
         {
             _orderService = orderService;
         }
-        //[Authorize(Roles = "User")]
+        [Authorize(Roles = "User")]
         [HttpPost("Add-Order")]
         public ActionResult AddOrder([FromBody] OrderAddFormDTO dto)
         {
@@ -31,6 +32,14 @@ namespace PIDJunior.API.Controllers
             _orderService.AddOrder(userId, dto.ToOrder());
 
             return Created();
+        }
+
+        [Authorize(Roles = "User")]
+        [HttpGet("Get-All-Order")]
+        public ActionResult getAllOrder(int userId)
+        {
+            List<OrderListDTO> ordersDTO = _orderService.GetAllOrder(userId).Select(x => x.ToOrderListDTO()).ToList();
+            return Ok(ordersDTO);
         }
 
     }
