@@ -14,7 +14,7 @@ namespace PIDJunior.DL.Entities
 
         public DateTime OrderDate { get; set; }
 
-        public string OrderState { get; set; } = null!;
+        public string OrderStatus { get; set; } = null!;
 
         public string CustomerFirstName { get; set; } = null!;
 

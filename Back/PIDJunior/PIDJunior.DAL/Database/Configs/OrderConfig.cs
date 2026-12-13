@@ -24,7 +24,7 @@ namespace PIDJunior.DAL.Database.Configs
             builder.Property(m => m.DeliveryDate)
                 .IsRequired();
 
-            builder.Property(m => m.OrderState)
+            builder.Property(m => m.OrderStatus)
                 .IsRequired();
 
             builder.Property(m => m.OrderDate)
