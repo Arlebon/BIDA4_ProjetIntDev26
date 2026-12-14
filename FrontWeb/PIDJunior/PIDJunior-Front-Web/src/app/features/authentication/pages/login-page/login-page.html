@@ -1,1 +1,32 @@
-<p>login-page works!</p>
+<div class="flex justify-content-center">
+    <p-card class="flex justify-content-center w-4 mt-8 surface-700 shadow-3">
+        <!-- <h2 class="text-primary">Connexion</h2> -->
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="flex flex-column justify-content-center align-items-center">
+                <div class="w-full">
+                    <p-float-label class="mt-2 w-full" variant="in">
+                        <input pInputText class="w-full surface-500 border-primary text-primary" id="login" type="text" autocomplete="off" maxlength="255" [formControl]="login">
+                        <label class="text-primary" for="login">Username or email</label>
+                    </p-float-label>
+                    @if(login.touched && login.getError('required')) {
+                        <p class="ml-2 mt-2 text-primary">Login requis</p>
+                    }
+                </div>
+                <div class="w-full">
+                    <p-float-label class="mt-2 w-full" variant="in">
+                        <input pInputText pPassword [feedback]="false" class="w-full surface-500 border-primary text-primary" id="password" autocomplete="off" maxlength="255" [formControl]="password">
+                        <label class="text-primary" for="login">Password</label>
+                    </p-float-label>
+                    @if(password.touched && password.getError('required')) {
+                        <p class="ml-2 mt-2 text-primary">Mot de passe requis</p>
+                    }
+                    @if(loginError() != '') {
+                        <p class="ml-2 mt-2 text-primary">{{ loginError() }}</p>
+                    }
+                </div>
+                <button class="w-auto mt-4 py-2 text-primary-50" pButton [disabled]="loginForm.invalid" [raised]="true" type="button" type="submit">Se connecter</button>
+            </div>
+        </form>
+    </p-card>
+</div>
+    

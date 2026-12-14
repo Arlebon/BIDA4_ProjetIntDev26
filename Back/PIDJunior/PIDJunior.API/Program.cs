@@ -80,6 +80,16 @@ namespace PIDJunior.API
             builder.Services.AddScoped<MangaSeeder>();
             #endregion
 
+            builder.Services.AddCors(service =>
+            {
+                service.AddPolicy("FFA", policy =>
+                {
+                    policy.AllowAnyOrigin();
+                    policy.AllowAnyMethod();
+                    policy.AllowAnyHeader();
+                });
+            });
+
             builder.Services.AddAuthentication(option =>
             {
                 option.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -138,6 +148,8 @@ namespace PIDJunior.API
             }
 
             app.UseHttpsRedirection();
+
+            app.UseCors("FFA");
 
             app.UseMiddleware<ExceptionMiddleware>();
 

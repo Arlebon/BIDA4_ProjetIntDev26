@@ -1,16 +1,26 @@
 <header>
-    <div class="flex justify-content-between align-items-center p-2 surface-900">
+    <div class="flex justify-content-between align-items-center p-2 surface-900 shadow-4">
         <div>
-            <h1 class="text-primary">TEST</h1>
+            <img src="/images/logo/logo-junior-terrible.png" alt="">
         </div>
         <div>
-            <button pButton type="button" text="" (click)="menu.toggle($event)">
-                <i class="pi pi-user" pButtonIcon></i>
-            </button>
-            <p-menu #menu [popup]="true" [model]="userMenuItems"
-            styleClass="surface-700 border-primary"
-            [pt]="{itemLabel: { class: 'text-primary'}, itemLink: { class: 'hover:bg-primary-50 active:bg-primary-100'}}"
-            ></p-menu>
+            @if(isConnected()) {
+                <button pButton type="button" text="" (click)="menu.toggle($event)">
+                    <i class="pi pi-user" pButtonIcon></i>
+                </button>
+                <p-menu #menu [popup]="true" [model]="userMenuItems"
+                styleClass="surface-700 border-primary"
+                [pt]="{itemLabel: { class: 'text-primary'}, itemLink: { class: 'hover:bg-primary-50 active:bg-primary-100'}}"
+                ></p-menu>
+            } @else {
+                <button pButton type="button" text="" (click)="menu.toggle($event)">
+                    <i class="pi pi-user" pButtonIcon></i>
+                </button>
+                <p-menu #menu [popup]="true" [model]="anonymousMenuItems"
+                styleClass="surface-700 border-primary"
+                [pt]="{itemLabel: { class: 'text-primary'}, itemLink: { class: 'hover:bg-primary-50 active:bg-primary-100'}}"
+                ></p-menu>
+            }
         </div>
     </div>
 </header>

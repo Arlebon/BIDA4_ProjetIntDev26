@@ -22,7 +22,7 @@ namespace PIDJunior.API.Controllers
             _authService = authService;
         }
 
-        [HttpPost("register")]
+        [HttpPost("Register")]
         public ActionResult Register([FromBody] UserRegisterFormDTO form)
         {
             if (!ModelState.IsValid)
@@ -33,7 +33,7 @@ namespace PIDJunior.API.Controllers
             return Created();
         }
 
-        [HttpPost("login")]
+        [HttpPost("Login")]
         public ActionResult Login([FromBody] UserLoginFormDTO form)
         {
             if (!ModelState.IsValid)
