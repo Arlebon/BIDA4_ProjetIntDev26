@@ -13,6 +13,9 @@ export const appConfig: ApplicationConfig = {
       license: PrimeUILicense.key,
       theme: {
         preset: MyPreset,
+        options: {
+          darkModeSelector: false,
+        },
       },
     }),
   ],
