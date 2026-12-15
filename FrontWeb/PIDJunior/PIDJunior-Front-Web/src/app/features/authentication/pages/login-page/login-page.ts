@@ -5,7 +5,6 @@ import { FloatLabelModule } from 'primeng/floatlabel';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { ButtonModule } from 'primeng/button';
-import { MessageModule } from 'primeng/message';
 import { AuthService } from '@services/auth-service';
 import { Router } from '@angular/router';
 
@@ -17,7 +16,6 @@ import { Router } from '@angular/router';
     InputTextModule,
     PasswordModule,
     ButtonModule,
-    MessageModule,
   ],
   selector: 'app-login-page',
   styleUrl: './login-page.scss',

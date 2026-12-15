@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, effect, inject, Service, Signal, signal } from '@angular/core';
 import { environment } from '@env/environment';
-import { LoginResponse, Token, UserLoginForm } from '@models/auth';
+import { LoginResponse, Token, UserLoginForm, UserRegisterForm } from '@models/auth';
 import { Observable, tap } from 'rxjs';
 import { jwtDecode } from 'jwt-decode';
 
@@ -49,6 +49,10 @@ export class AuthService {
     return this._httpClient
       .post<LoginResponse>(environment.apiUrl + 'api/User/Login', form)
       .pipe(tap((response) => this._token.set(response.token)));
+  }
+
+  register(form: UserRegisterForm): Observable<void> {
+    return this._httpClient.post<void>(environment.apiUrl + 'api/User/Register', form);
   }
 
   logout() {
