@@ -1,0 +1,66 @@
+<div class="w-10 mx-auto mt-8 mb-16 bg-gray-800">
+  <p-carousel
+    class="block w-full"
+    align="center"
+    [loop]="true"
+    [slidesPerPage]="1"
+    [autoplayInterval]="7000"
+  >
+    <p-carousel-content>
+      @for (item of items; track item.id) {
+        <p-carousel-item>
+          <div class="flex justify-content-center w-full">
+            <p-card
+              class="w-20 shadow-2 border-round-xl overflow-hidden"
+              [pt]="{
+        root: { class: 'p-0 overflow-hidden' },
+        body: { class: 'p-0 m-0' },
+        content: { class: 'p-0 m-0' },
+        header: { class: 'p-0 m-0' },
+        footer: { class: 'p-0 m-0' }
+      }"
+            >
+              <div class="relative w-full h-30rem overflow-hidden">
+                <img
+                  src="https://covers.openlibrary.org/b/isbn/2723489949-L.jpg"
+                  alt="Couverture"
+                  class="block w-full h-full object-cover"
+                />
+
+                <div class="absolute bottom-0 left-0 w-full bg-black-alpha-60 p-3">
+                  <h3 class="text-xl font-bold text-white text-center m-0">
+                    {{ item.titre }}
+                  </h3>
+                  <p class="text-white text-center mt-2 mb-0">
+                    {{ item.description }}
+                  </p>
+                </div>
+              </div>
+            </p-card>
+          </div>
+        </p-carousel-item>
+      }
+    </p-carousel-content>
+    <div class="flex align-items-center justify-content-between mt-4 w-full">
+      <p-carousel-indicators></p-carousel-indicators>
+      <div class="flex align-items-center gap-2 ml-auto">
+        <button
+          pButton
+          pCarouselPrev
+          type="button"
+          class="p-button-rounded p-button-text"
+          aria-label="Précédent">
+          <svg data-p-icon="chevron-left"></svg>
+        </button>
+        <button
+          pButton
+          pCarouselNext
+          type="button"
+          class="p-button-rounded p-button-text"
+          aria-label="Suivant">
+          <svg data-p-icon="chevron-right"></svg>
+        </button>
+      </div>
+    </div>
+  </p-carousel>
+</div>
