@@ -10,4 +10,6 @@ import { Header } from '@layout';
 })
 export class App {
   protected readonly title = signal('PIDJunior-Front-Web');
+
+
 }

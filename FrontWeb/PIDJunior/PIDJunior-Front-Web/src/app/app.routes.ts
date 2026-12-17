@@ -1,7 +1,10 @@
 import { Routes } from '@angular/router';
-import { adminGuard } from '@core/guards';
 
 export const routes: Routes = [
+  {
+    path:'',
+    component: HomeComponent
+  },
   {
     path: 'auth',
     loadChildren: () =>
