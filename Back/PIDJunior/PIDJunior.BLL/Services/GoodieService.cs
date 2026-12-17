@@ -56,14 +56,14 @@ namespace PIDJunior.BLL.Services
             return _goodieRepository.GetAllForAdmin();
         }
 
-        public List<Goodie> GetAll(int page, int limit, string? filter)
+        public List<Goodie> GetAll(int page, int limit, string? name, string? ean)
         {
-            return _goodieRepository.GetAll(page, limit, filter);
+            return _goodieRepository.GetAll(page, limit, name, ean);
         }
 
-        public int GetCount(string? filter)
+        public int GetCount(string? filter, string? ean)
         {
-            return _goodieRepository.GetCount();
+            return _goodieRepository.GetCount(filter, ean);
         }
 
         public void ChangeActiveStatus(int id)

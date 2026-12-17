@@ -1,7 +1,9 @@
-<header>
-    <div class="flex justify-content-between align-items-center p-2 surface-900 shadow-4">
+<header class="sticky top-0 z-5">
+    <div class="flex justify-content-between align-items-center p-2 surface-900 shadow-8 relative">
         <div>
-            <img src="/images/logo/logo-junior-terrible.png" alt="">
+            <a [routerLink]="['/']">
+                <img src="/images/logo/logo-junior-terrible.png" alt="">
+            </a>
         </div>
         <div>
             @if(isConnected()) {

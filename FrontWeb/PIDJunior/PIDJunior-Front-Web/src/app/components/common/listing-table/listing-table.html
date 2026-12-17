@@ -1,14 +1,18 @@
 <p-card class="m-6 surface-700">
-    <p-table #table [value]="items().elements" [paginator]="true" [rows]="20" [rowHover]="items().clickable"[lazy]="true" (onLazyLoad)="onLoadItems($event)" [totalRecords]="items().totalItems"
-    [pt]="{pcPaginator: { root: { class: 'surface-600'}}}">
+    <p-table #table [value]="items().elements" [paginator]="true" [rows]="20" [rowsPerPageOptions]="[5, 10, 20, 50]" [rowHover]="items().clickable" [lazy]="true" (onLazyLoad)="onLoadItems($event)" [totalRecords]="items().totalItems"
+    [pt]="{pcPaginator: { root: { class: 'surface-600'}, pcRowPerPageDropdown: { root: { class: 'surface-700' }}}}">
         <ng-template #header>
             <tr class="surface-700">
                 @for(col of items().columns; track col) {
                     <th class="surface-600">
-                        {{ col.header }}
+                        <div class="flex flex-column gap-1">
+                            {{ col.header }}
                         @if(items().filters.find(f => f.field === col.field); as filter) {
-                            <p-column-filter [field]="filter.field" [type]="filter.type" [placeholder]="filter.placeholder" [matchMode]="filter.matchMode" display="row"/>
+                            <p-column-filter [field]="filter.field" [type]="filter.type" [placeholder]="filter.placeholder" [matchMode]="filter.matchMode" display="row" [showMenu]="false"/>
+                        } @else {
+                            <div class="p-3"></div>
                         }
+                        </div>
                     </th>
                 }
             </tr>

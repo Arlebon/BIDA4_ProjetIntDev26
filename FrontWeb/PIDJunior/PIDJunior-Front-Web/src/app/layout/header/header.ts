@@ -2,12 +2,12 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { MenuModule } from 'primeng/menu';
 import { MenuItem } from 'primeng/api';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '@services/auth-service';
 import { AdminNavbar } from '../admin-navbar/admin-navbar';
 
 @Component({
-  imports: [ButtonModule, MenuModule, AdminNavbar],
+  imports: [ButtonModule, MenuModule, AdminNavbar, RouterLink],
   selector: 'app-header',
   styleUrl: './header.scss',
   templateUrl: './header.html',

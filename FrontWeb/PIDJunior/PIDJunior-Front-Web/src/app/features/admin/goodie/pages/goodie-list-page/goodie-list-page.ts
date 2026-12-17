@@ -25,6 +25,7 @@ export class GoodieListPage {
     ],
     filters: [
       { field: 'name', placeholder: 'Rechercher par nom', type: 'text', matchMode: 'contains' },
+      { field: 'ean', placeholder: 'Rechercher par code EAN', type: 'text', matchMode: 'contains' },
     ],
     clickable: true,
   });
@@ -33,8 +34,9 @@ export class GoodieListPage {
     const limit = event.rows ?? 20;
     const page = Math.floor((event.first ?? 0) / limit) + 1;
     const filterName = getFilterValue(event.filters, 'name');
+    const filterEan = getFilterValue(event.filters, 'ean');
 
-    this._goodieService.getAll(page, limit, filterName).subscribe({
+    this._goodieService.getAll(page, limit, filterName, filterEan).subscribe({
       next: (response) => {
         this.items.set({
           ...this.items(),

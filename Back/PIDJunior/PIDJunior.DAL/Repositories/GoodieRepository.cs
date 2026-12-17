@@ -24,12 +24,15 @@ namespace PIDJunior.DAL.Repositories
                 .ToList();
         }
 
-        public List<Goodie> GetAll(int page, int limit, string? filter)
+        public List<Goodie> GetAll(int page, int limit, string? name, string? ean)
         {
             IQueryable<Goodie> query = _set.AsQueryable();
 
-            if(!string.IsNullOrWhiteSpace(filter))
-                query = query.Where(g => g.Name.ToUpper().Contains(filter.ToUpper()));
+            if(!string.IsNullOrWhiteSpace(name))
+                query = query.Where(g => g.Name.ToUpper().Contains(name.ToUpper()));
+
+            if (!string.IsNullOrWhiteSpace(ean))
+                query = query.Where(g => g.EAN.ToUpper().Contains(ean.ToUpper()));
 
             return query.Include(g => g.Type)
                 .Where(g => g.Active)
@@ -39,9 +42,17 @@ namespace PIDJunior.DAL.Repositories
                 .ToList();
         }
 
-        public int GetCount(string? filter)
+        public int GetCount(string? name, string? ean)
         {
-            return _set.Where(g => g.Name.ToUpper() == filter!.ToUpper()).Count();
+            IQueryable<Goodie> query = _set.AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(name))
+                query = query.Where(g => g.Name.ToUpper().Contains(name.ToUpper()));
+
+            if (!string.IsNullOrWhiteSpace(ean))
+                query = query.Where(g => g.EAN.ToUpper().Contains(ean.ToUpper()));
+
+            return query.Count();
         }
     }
 }
