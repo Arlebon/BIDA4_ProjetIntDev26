@@ -18,7 +18,8 @@
       "@env/*": ["./src/environments/*"],
       "@models/*": ["./src/app/core/models/*"],
       "@services/*": ["./src/app/services/*"],
-      "@core/*": ["./src/app/core/*"]
+      "@core/*": ["./src/app/core/*"],
+      "@layout": ["./src/app/layout/index.ts"],
     }
   },
   "angularCompilerOptions": {

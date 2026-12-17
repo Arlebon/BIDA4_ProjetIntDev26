@@ -1,0 +1,24 @@
+<p-card class="m-6 surface-700">
+    <p-table #table [value]="items().elements" [paginator]="true" [rows]="10" [rowHover]="items().clickable"[lazy]="true" (onLazyLoad)="loadItems" [totalRecords]="items().totalItems"
+    [pt]="{pcPaginator: { root: { class: 'surface-600'}}}">
+        <ng-template #header>
+            <tr class="surface-700">
+                @for(col of items().columns; track col) {
+                    <th class="surface-600">
+                        {{ col.header }}
+                        @if(items().filters.find(f => f.field === col.field); as filter) {
+                            <p-column-filter [field]="filter.field" [type]="filter.type" [placeholder]="filter.placeholder" [matchMode]="filter.matchMode" display="row"/>
+                        }
+                    </th>
+                }
+            </tr>
+        </ng-template>
+        <ng-template #body let-row>
+            <tr [class.clickableList]="items().clickable" [routerLink]="items().clickable ? ['./details', row.id] : null">
+                @for(col of items().columns; track col) {
+                    <td class="surface-500"> {{ row[col.field] }}</td>
+                }
+            </tr>
+        </ng-template>
+    </p-table>
+</p-card>

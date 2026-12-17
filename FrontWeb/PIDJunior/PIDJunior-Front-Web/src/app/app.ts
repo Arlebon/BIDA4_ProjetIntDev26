@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Header } from './layout/header/header';
+import { Header } from '@layout';
 
 @Component({
   imports: [RouterOutlet, Header],

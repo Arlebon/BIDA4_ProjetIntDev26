@@ -31,10 +31,22 @@ export const MyPreset = definePreset(Aura, {
       950: '#0A0A0A',
     },
     text: {
-      color: '{surface.50}',
+      color: '{surface.200}',
       hoverColor: '{surface.0}',
       mutedColor: '{surface.100}',
       hoverMutedColor: '{surface.50}',
+    },
+    formField: {
+      background: '{surface.400}',
+      color: '{surface.200}',
+      placeholderColor: '{surface.200}',
+    },
+  },
+  components: {
+    datatable: {
+      bodyCell: {
+        borderColor: '{surface.200}',
+      },
     },
   },
 });
