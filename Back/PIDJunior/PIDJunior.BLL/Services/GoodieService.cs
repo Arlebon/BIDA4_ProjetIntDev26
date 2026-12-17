@@ -56,12 +56,12 @@ namespace PIDJunior.BLL.Services
             return _goodieRepository.GetAllForAdmin();
         }
 
-        public List<Goodie> GetAll(int page, string? filter)
+        public List<Goodie> GetAll(int page, int limit, string? filter)
         {
-            return _goodieRepository.GetAll(page, filter);
+            return _goodieRepository.GetAll(page, limit, filter);
         }
 
-        public int GetCount()
+        public int GetCount(string? filter)
         {
             return _goodieRepository.GetCount();
         }

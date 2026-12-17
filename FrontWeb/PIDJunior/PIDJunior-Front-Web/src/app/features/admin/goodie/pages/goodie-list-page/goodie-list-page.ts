@@ -1,6 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { ListingTable } from '../../../../../components/common/listing-table/listing-table';
 import { TableList } from '@models/common';
+import { TableLazyLoadEvent } from 'primeng/table';
+import { getFilterValue } from '@core/utils';
+import { GoodieService } from '@services/goodie-service';
 
 @Component({
   imports: [ListingTable],
@@ -9,5 +12,36 @@ import { TableList } from '@models/common';
   templateUrl: './goodie-list-page.html',
 })
 export class GoodieListPage {
-  items = signal<TableList>;
+  private readonly _goodieService = inject(GoodieService);
+
+  items = signal<TableList>({
+    elements: [],
+    totalItems: 0,
+    columns: [
+      { field: 'name', header: 'Nom' },
+      { field: 'ean', header: 'EAN' },
+      { field: 'priceVAT', header: 'Prix TTC', pipe: 'currency' },
+      { field: 'quantity', header: 'Quantité' },
+    ],
+    filters: [
+      { field: 'name', placeholder: 'Rechercher par nom', type: 'text', matchMode: 'contains' },
+    ],
+    clickable: true,
+  });
+
+  loadGoodies(event: TableLazyLoadEvent) {
+    const limit = event.rows ?? 20;
+    const page = Math.floor((event.first ?? 0) / limit) + 1;
+    const filterName = getFilterValue(event.filters, 'name');
+
+    this._goodieService.getAll(page, limit, filterName).subscribe({
+      next: (response) => {
+        this.items.set({
+          ...this.items(),
+          elements: response.items,
+          totalItems: response.totalItems,
+        });
+      },
+    });
+  }
 }

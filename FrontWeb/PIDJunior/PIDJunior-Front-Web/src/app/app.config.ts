@@ -6,6 +6,10 @@ import { MyPreset } from '@env/primeui-env/my-presets';
 import { PrimeUILicense } from '@env/primeui-env/primeui-license';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { jwtInterceptor } from '@core/interceptors';
+import { registerLocaleData } from '@angular/common';
+import localeFrBE from '@angular/common/locales/fr-BE';
+
+registerLocaleData(localeFrBE);
 
 export const appConfig: ApplicationConfig = {
   providers: [

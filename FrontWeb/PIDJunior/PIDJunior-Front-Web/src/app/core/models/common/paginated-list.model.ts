@@ -1,0 +1,6 @@
+export interface PaginatedList<T> {
+  items: T[];
+  currentPage: number;
+  totalItems: number;
+  totalPages: number;
+}

@@ -73,6 +73,19 @@ namespace PIDJunior.API.Mappers
             };
         }
 
+        public static GoodieListAdminDTO ToGoodieListAdmin(this Goodie goodie)
+        {
+            return new GoodieListAdminDTO
+            {
+                Id = goodie.Id,
+                Name = goodie.Name,
+                EAN = goodie.EAN,
+                PriceVAT = goodie.PriceVAT,
+                Quantity = goodie.Quantity,
+                DiscountValue = goodie.DiscountValue,
+            };
+        }
+
         public static Goodie MergeGoodieUpdateDTO(this Goodie goodie, GoodieUpdateDTO form)
         {
             goodie.Name = form.Name;

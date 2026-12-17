@@ -24,18 +24,24 @@ namespace PIDJunior.DAL.Repositories
                 .ToList();
         }
 
-        public List<Goodie> GetAll(int page, string? filter)
+        public List<Goodie> GetAll(int page, int limit, string? filter)
         {
             IQueryable<Goodie> query = _set.AsQueryable();
 
             if(!string.IsNullOrWhiteSpace(filter))
-                query = query.Where(g => g.Name.Contains(filter));
+                query = query.Where(g => g.Name.ToUpper().Contains(filter.ToUpper()));
 
             return query.Include(g => g.Type)
                 .Where(g => g.Active)
+                .OrderBy(g => g.Name)
                 .Skip((page - 1) * 20)
-                .Take(20)
+                .Take(limit)
                 .ToList();
+        }
+
+        public int GetCount(string? filter)
+        {
+            return _set.Where(g => g.Name.ToUpper() == filter!.ToUpper()).Count();
         }
     }
 }

@@ -47,10 +47,10 @@ namespace PIDJunior.API.Controllers
         }
 
         [HttpGet("List-Goodies")]
-        public ActionResult GetAll([FromQuery] int page = 1, string? filter = null)
+        public ActionResult GetAll([FromQuery] int page = 1, int limit = 20, string? filter = null)
         {
-            List<GoodieListDTO> goodies = _goodieService.GetAll(page, filter).Select(g => g.ToGoodieList()).ToList();
-            int totalItems = _goodieService.GetCount();
+            List<GoodieListDTO> goodies = _goodieService.GetAll(page, limit, filter).Select(g => g.ToGoodieList()).ToList();
+            int totalItems = _goodieService.GetCount(filter);
 
             PaginatedListDTO<GoodieListDTO> list = new PaginatedListDTO<GoodieListDTO>
             {
@@ -58,6 +58,23 @@ namespace PIDJunior.API.Controllers
                 CurrentPage = page,
                 TotalItems = totalItems,
                 TotalPages = (int)Math.Ceiling((double) totalItems / 20),
+            };
+
+            return Ok(list);
+        }
+
+        [HttpGet("List-Goodies-Admin")]
+        public ActionResult GetAllForAdmin([FromQuery] int page = 1, int limit = 20, string? name = null)
+        {
+            List<GoodieListAdminDTO> goodies = _goodieService.GetAll(page, limit, name).Select(g => g.ToGoodieListAdmin()).ToList();
+            int totalItems = _goodieService.GetCount(name);
+
+            PaginatedListDTO<GoodieListAdminDTO> list = new PaginatedListDTO<GoodieListAdminDTO>
+            {
+                Items = goodies,
+                CurrentPage = page,
+                TotalItems = totalItems,
+                TotalPages = (int)Math.Ceiling((double)totalItems / 20),
             };
 
             return Ok(list);
