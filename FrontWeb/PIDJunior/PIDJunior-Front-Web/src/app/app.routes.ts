@@ -1,9 +1,11 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from '@core/guards';
+import { HomeComponent } from './features/home/pages/home-page/home-page';
 
 export const routes: Routes = [
   {
-    path:'',
-    component: HomeComponent
+    path: '',
+    component: HomeComponent,
   },
   {
     path: 'auth',

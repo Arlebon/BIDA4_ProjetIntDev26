@@ -1,1 +1,1 @@
-<app-listing-table [items]="items()" (loadItems)="loadGoodies($event)"/>
+<app-listing-table [items]="items()" (loadItems)="loadGoodies($event)" (clickAction)="onClickAction($event[0], $event[1])"/>

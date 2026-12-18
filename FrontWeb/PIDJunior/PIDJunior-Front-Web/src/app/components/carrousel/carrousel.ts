@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { CarouselModule  } from 'primeng/carousel';
+import { CarouselModule } from 'primeng/carousel';
 import { ChevronLeft } from '@primeicons/angular/chevron-left';
 import { ChevronRight } from '@primeicons/angular/chevron-right';
 import { ButtonDirective } from 'primeng/button';
@@ -14,7 +14,7 @@ export interface CarrouselItem {
 @Component({
   selector: 'app-carrousel',
   standalone: true,
-  imports: [CarouselModule, ChevronLeft, ChevronRight, CardModule ,ButtonDirective],
+  imports: [CarouselModule, ChevronLeft, ChevronRight, CardModule, ButtonDirective],
   templateUrl: './carrousel.html',
   styleUrl: './carrousel.scss',
 })

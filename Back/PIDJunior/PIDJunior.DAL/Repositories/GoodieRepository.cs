@@ -37,7 +37,7 @@ namespace PIDJunior.DAL.Repositories
             return query.Include(g => g.Type)
                 .Where(g => g.Active)
                 .OrderBy(g => g.Name)
-                .Skip((page - 1) * 20)
+                .Skip((page - 1) * limit)
                 .Take(limit)
                 .ToList();
         }

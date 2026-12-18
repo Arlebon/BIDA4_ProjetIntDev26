@@ -27,8 +27,13 @@ export class GoodieListPage {
       { field: 'name', placeholder: 'Rechercher par nom', type: 'text', matchMode: 'contains' },
       { field: 'ean', placeholder: 'Rechercher par code EAN', type: 'text', matchMode: 'contains' },
     ],
+    actions: [{ name: 'test', label: 'TEST' }],
     clickable: true,
   });
+
+  actions = {
+    test: this.test,
+  };
 
   loadGoodies(event: TableLazyLoadEvent) {
     const limit = event.rows ?? 20;
@@ -45,5 +50,14 @@ export class GoodieListPage {
         });
       },
     });
+  }
+
+  onClickAction(id: number, actionName: string) {
+    const action = this.actions[actionName as keyof typeof this.actions];
+    action(id);
+  }
+
+  test(id: number) {
+    console.log(`GG ${id}`);
   }
 }

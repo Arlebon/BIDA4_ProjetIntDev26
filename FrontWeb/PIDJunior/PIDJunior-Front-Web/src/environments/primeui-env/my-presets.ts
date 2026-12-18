@@ -48,5 +48,12 @@ export const MyPreset = definePreset(Aura, {
         borderColor: '{surface.200}',
       },
     },
+    button: {
+      root: {
+        primary: {
+          color: '{surface.100}',
+        },
+      },
+    },
   },
 });
