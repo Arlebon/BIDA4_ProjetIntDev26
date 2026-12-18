@@ -27,4 +27,8 @@
     <ProjectReference Include="..\PIDJunior.DL\PIDJunior.DL.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\uploads\goodies\" />
+  </ItemGroup>
+
 </Project>

@@ -4,15 +4,25 @@ import { TableList } from '@models/common';
 import { TableLazyLoadEvent } from 'primeng/table';
 import { getFilterValue } from '@core/utils';
 import { GoodieService } from '@services/goodie-service';
+import { CardModule } from 'primeng/card';
+import { CheckboxModule } from 'primeng/checkbox';
+import { FormsModule } from '@angular/forms';
+import { ButtonDirective } from 'primeng/button';
 
 @Component({
-  imports: [ListingTable],
-  selector: 'app-goodie-list-page',
-  styleUrl: './goodie-list-page.scss',
-  templateUrl: './goodie-list-page.html',
+  imports: [ListingTable, CardModule, CheckboxModule, FormsModule, ButtonDirective],
+  selector: 'app-goodie-list-admin-page',
+  styleUrl: './goodie-list-admin-page.scss',
+  templateUrl: './goodie-list-admin-page.html',
 })
-export class GoodieListPage {
+export class GoodieListAdminPage {
   private readonly _goodieService = inject(GoodieService);
+
+  private lastTableEvent: TableLazyLoadEvent = {
+    first: 0,
+    rows: 20,
+  };
+  checked: boolean = false;
 
   items = signal<TableList>({
     elements: [],
@@ -36,12 +46,13 @@ export class GoodieListPage {
   };
 
   loadGoodies(event: TableLazyLoadEvent) {
+    this.lastTableEvent = event;
     const limit = event.rows ?? 20;
     const page = Math.floor((event.first ?? 0) / limit) + 1;
     const filterName = getFilterValue(event.filters, 'name');
     const filterEan = getFilterValue(event.filters, 'ean');
 
-    this._goodieService.getAll(page, limit, filterName, filterEan).subscribe({
+    this._goodieService.getAllAdmin(page, limit, filterName, filterEan).subscribe({
       next: (response) => {
         this.items.set({
           ...this.items(),
@@ -52,9 +63,22 @@ export class GoodieListPage {
     });
   }
 
-  onClickAction(id: number, actionName: string) {
-    const action = this.actions[actionName as keyof typeof this.actions];
-    action(id);
+  onCheckChange() {
+    if (this.checked) {
+      this.items.set({
+        ...this.items(),
+        elements: [],
+        totalItems: 0,
+      });
+      console.log('Checked');
+    } else {
+      this.loadGoodies(this.lastTableEvent);
+      console.log('Unchecked');
+    }
+  }
+
+  onClickAction(id: number, actionName: any) {
+    this.actions[actionName as keyof typeof this.actions](id);
   }
 
   test(id: number) {

@@ -1,6 +1,4 @@
-﻿using PIDJunior.DL.Entities;
-using System.ComponentModel.DataAnnotations;
-
+﻿using PIDJunior.API.DTOs.GoodieTypeDTO;
 namespace PIDJunior.API.DTOs.GoodieDTO
 {
     public class GoodieDetailsAdminDTO
@@ -23,7 +21,9 @@ namespace PIDJunior.API.DTOs.GoodieDTO
 
         public int? DiscountValue { get; set; }
 
-        public GoodieType Type { get; set; } = null!;
+        public GoodieTypeDetailsDTO Type { get; set; } = null!;
+
+        public string ImagePath { get; set; } = null!;
 
         public DateOnly ReleaseDate { get; set; }
     }

@@ -1,0 +1,46 @@
+<p-card class="m-5 surface-700">
+    <div class="flex gap-4">
+        <div class="flex-none">
+            <img class="img-details flex-shrink-0" [src]="goodieImagePath" alt="">
+        </div>
+        <div class="flex flex-column justify-content-between w-full">
+            <h1>{{ goodie()!.name }}</h1>
+            <div class="flex flex-column justify-content-between h-full mb-6">
+                <div>
+                    <div class="flex justify-content-between">
+                        <p>Type : {{ goodie()!.type.name }}</p>
+                        <p>EAN : {{ goodie()!.ean }}</p>
+                    </div>
+                    <p class="my-4">{{ goodie()!.description }}</p>
+                </div>
+                <div>
+                    <div class="flex justify-content-between">
+                        <p>Prix hors TVA : {{ goodie()!.priceExVAT | currency: 'EUR':'symbol':'1.2-2':'fr-BE' }}</p>
+                        <p>Prix TTC : {{ goodie()!.priceVAT | currency: 'EUR':'symbol':'1.2-2':'fr-BE' }}</p>
+                    </div>
+                    <div class="flex justify-content-between">
+                        <p>Quantité en stock : {{ goodie()!.quantity }}pc</p>
+                        @if(goodie()!.stockAlert == null) {
+                            <p>Pas d'alerte sur le stock</p>
+                        } @else {
+                            <p>Alerte sur le stock sous {{ goodie()!.stockAlert }}pc</p>
+                        }
+                    </div>
+                    <div class="flex justify-content-between">
+                        <p>Date de sortie : {{ goodie()!.releaseDate | date: 'dd/MM/yyyy' }}</p>
+                        @if(goodie()!.discountValue == null) {
+                            <p>Pas de promotion</p>
+                        } @else {
+                            <p>Promotion : {{ goodie()!.discountValue }}pc</p>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-content-between">
+                <button pButton [raised]="true">Modifier</button>
+                <button pButton [raised]="true">Changer statut</button>
+                <button pButton [raised]="true">Retour liste</button>
+            </div>
+        </div>
+    </div>
+</p-card>

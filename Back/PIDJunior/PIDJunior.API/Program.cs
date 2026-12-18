@@ -156,6 +156,8 @@ namespace PIDJunior.API
             app.UseAuthentication();
             app.UseAuthorization();
 
+            app.UseStaticFiles();
+
 
             app.MapControllers();
 

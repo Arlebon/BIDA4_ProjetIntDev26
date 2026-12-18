@@ -13,6 +13,15 @@ namespace PIDJunior.API.Mappers
             };
         }
 
+        public static GoodieTypeDetailsDTO ToGoodieTypeDetailsDTO(this GoodieType goodie)
+        {
+            return new GoodieTypeDetailsDTO()
+            {
+                Id = goodie.Id,
+                Name = goodie.Name,
+            };
+        }
+
         public static GoodieTypeListDTO ToGoodieTypeList(this GoodieType type)
         {
             return new GoodieTypeListDTO()

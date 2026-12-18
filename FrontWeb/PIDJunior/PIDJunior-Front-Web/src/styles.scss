@@ -30,6 +30,10 @@ a:focus-visible {
     outline: 2px solid var(--p-surface-50);
 }
 
-.carousel-card:hover {
-    cursor: pointer;
+.img-details {
+    max-width: 20rem;
+    min-width: 20rem;
+    width: 20rem;
+    height: auto;
+    object-fit: contain;
 }

@@ -37,7 +37,8 @@ namespace PIDJunior.API.Mappers
                 Quantity = goodie.Quantity,
                 StockAlert = goodie.StockAlert,
                 DiscountValue = goodie.DiscountValue,
-                Type = goodie.Type,
+                Type = goodie.Type.ToGoodieTypeDetailsDTO(),
+                ImagePath = goodie.ImagePath,
                 ReleaseDate= goodie.ReleaseDate,
             };
         }

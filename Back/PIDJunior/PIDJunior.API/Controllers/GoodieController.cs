@@ -30,7 +30,7 @@ namespace PIDJunior.API.Controllers
             return Created();
         }
 
-        [HttpGet("Details/Admin/{id}")]
+        [HttpGet("Admin/Details/{id}")]
         public ActionResult GetOneForAdmin([FromRoute] int id)
         {
             GoodieDetailsAdminDTO goodie = _goodieService.GetOneForAdmin(id).ToGoodieDetailsAdmin();
@@ -63,7 +63,7 @@ namespace PIDJunior.API.Controllers
             return Ok(list);
         }
 
-        [HttpGet("List-Goodies-Admin")]
+        [HttpGet("Admin/List-Goodies")]
         public ActionResult GetAllForAdmin([FromQuery] int page = 1, int limit = 20, string? name = null, string? ean = null)
         {
             List<GoodieListAdminDTO> goodies = _goodieService.GetAll(page, limit, name, ean).Select(g => g.ToGoodieListAdmin()).ToList();
