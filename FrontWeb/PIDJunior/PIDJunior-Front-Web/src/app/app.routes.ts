@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from '@core/guards';
+import { HomeComponent } from './features/Home/pages/home-page/home-page';
 
 export const routes: Routes = [
   {

@@ -11,7 +11,7 @@
         <p-carousel-item>
           <div class="flex justify-content-center w-full">
             <p-card
-              class="w-20 shadow-2 border-round-xl overflow-hidden"
+              class=" m-4 w-20 shadow-2 border-round-xl overflow-hidden"
               [pt]="{
         root: { class: 'p-0 overflow-hidden' },
         body: { class: 'p-0 m-0' },
@@ -22,17 +22,19 @@
             >
               <div class="relative w-full h-30rem overflow-hidden">
                 <img
-                  src="https://covers.openlibrary.org/b/isbn/2723489949-L.jpg"
+                  src="{{item.url}}"
                   alt="Couverture"
                   class="block w-full h-full object-cover"
                 />
-
                 <div class="absolute bottom-0 left-0 w-full bg-black-alpha-60 p-3">
                   <h3 class="text-xl font-bold text-white text-center m-0">
                     {{ item.titre }}
                   </h3>
                   <p class="text-white text-center mt-2 mb-0">
                     {{ item.description }}
+                  </p>
+                  <p class="text-white text-center mt-2 mb-0">
+                    Prix : {{ item.price }}
                   </p>
                 </div>
               </div>

@@ -25,12 +25,21 @@ namespace PIDJunior.DAL.Repositories
                 .Include(g=> g.Genres)
                 .FirstOrDefault(g => g.Id == id);
         }
-        public List<Manga> GetAllForAdmin()
+        public List<Manga> GetAllForAdmin(int page , int limit , string? name, string? isbn)
         {
-            return _set
+            IQueryable<Manga> query = _set.AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(name))
+                query = query.Where(g => g.Series.Name.ToUpper().Contains(name.ToUpper()));
+
+            if (!string.IsNullOrWhiteSpace(isbn))
+                query = query.Where(g => g.ISBN.ToUpper().Contains(isbn.ToUpper()));
+
+           return query
                 .Include(g => g.Series)
-                .Include(g => g.Authors)
-                .Include(g => g.Genres)
+                .OrderBy(g => g.Series.Name)
+                .Skip((page - 1) * limit)
+                .Take(limit)
                 .ToList();
         }
 
@@ -57,6 +66,19 @@ namespace PIDJunior.DAL.Repositories
                 .Skip((page - 1) * 20)
                 .Take(20)
                 .ToList();
+        }
+
+        public int GetCountAdmin(string? name , string?isbn)
+        {
+            IQueryable<Manga> query = _set.AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(name))
+                query = query.Where(g => g.Series.Name.ToUpper().Contains(name.ToUpper()));
+
+            if (!string.IsNullOrWhiteSpace(isbn))
+                query = query.Where(g => g.ISBN.ToUpper().Contains(isbn.ToUpper()));
+
+            return query.Count();
         }
     }
 }
