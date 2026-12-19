@@ -5,6 +5,7 @@ using PIDJunior.API.DTOs.GoodieDTO;
 using PIDJunior.API.Mappers;
 using PIDJunior.BLL.Services;
 using PIDJunior.DL.Entities;
+using System.Security.Cryptography.X509Certificates;
 
 namespace PIDJunior.API.Controllers
 {

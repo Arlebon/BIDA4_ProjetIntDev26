@@ -26,22 +26,30 @@ pcRowPerPageDropdown: { root: { class: 'surface-700' }, overlay: { class: 'surfa
         </tr>
     </ng-template>
     <ng-template #body let-row>
-        <tr [class.clickableList]="items().clickable" [routerLink]="items().clickable ? ['./details', row.id] : null">
+        <tr [class.clickableList]="items().clickable"
+        [routerLink]="items().clickable && items().detailsRoute ? items().detailsRoute!(row) : null">
             @for(col of items().columns; track col) {
                 <td class="surface-500">
-                    @switch (col.pipe) {
-                        @case ('currency') {
-                            {{ row[col.field] | currency: 'EUR':'symbol':'1.2-2':'fr-BE' }}
+                    @if(row[col.field] != null) {
+                        @switch (col.pipe) {
+                            @case ('currency') {
+                                {{ row[col.field] | currency: 'EUR':'symbol':'1.2-2':'fr-BE' }}
+                            }
+                            @case ('date') {
+                                {{ row[col.field] | date: 'dd/MM/yyyy' }}
+                            }
+                            @case ('uppercase') {
+                                {{ row[col.field] | uppercase }}
+                            }
+                            @case ('percent') {
+                                {{ row[col.field] }}%
+                            }
+                            @default {
+                                {{ row[col.field] }}
+                            }
                         }
-                        @case ('date') {
-                            {{ row[col.field] | date: 'dd/MM/yyyy' }}
-                        }
-                        @case ('uppercase') {
-                            {{ row[col.field] | uppercase }}
-                        }
-                        @default {
-                            {{ row[col.field] }}
-                        }
+                    } @else {
+                        /
                     }
                 </td>
             }

@@ -20,8 +20,8 @@ import { ButtonModule } from 'primeng/button';
   styleUrl: './listing-table.scss',
   templateUrl: './listing-table.html',
 })
-export class ListingTable {
-  items = input.required<TableList>();
+export class ListingTable<T> {
+  items = input.required<TableList<T>>();
 
   loadItems = output<TableLazyLoadEvent>();
   clickAction = output<[number, string]>();

@@ -8,6 +8,7 @@ import { CardModule } from 'primeng/card';
 import { CheckboxModule } from 'primeng/checkbox';
 import { FormsModule } from '@angular/forms';
 import { ButtonDirective } from 'primeng/button';
+import { GoodieListAdmin } from '@models/admin';
 
 @Component({
   imports: [ListingTable, CardModule, CheckboxModule, FormsModule, ButtonDirective],
@@ -24,7 +25,7 @@ export class GoodieListAdminPage {
   };
   checked: boolean = false;
 
-  items = signal<TableList>({
+  items = signal<TableList<GoodieListAdmin>>({
     elements: [],
     totalItems: 0,
     columns: [
@@ -32,6 +33,7 @@ export class GoodieListAdminPage {
       { field: 'ean', header: 'EAN' },
       { field: 'priceVAT', header: 'Prix TTC', pipe: 'currency' },
       { field: 'quantity', header: 'Quantité' },
+      { field: 'discountValue', header: 'Promotion', pipe: 'percent' },
     ],
     filters: [
       { field: 'name', placeholder: 'Rechercher par nom', type: 'text', matchMode: 'contains' },
@@ -39,6 +41,7 @@ export class GoodieListAdminPage {
     ],
     actions: [{ name: 'test', label: 'TEST' }],
     clickable: true,
+    detailsRoute: (row) => ['/admin/goodie/details', row.id],
   });
 
   actions = {

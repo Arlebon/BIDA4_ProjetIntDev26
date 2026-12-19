@@ -19,6 +19,8 @@ export class GoodieDetailsAdminPage implements OnInit {
 
   goodieId: number = -1;
   goodieImagePath: string = '';
+  goodieDiscountPriceVAT: number = 0;
+  goodieDiscountPriceExVAT: number = 0;
   goodie = signal<GoodieDetailsAdmin | null>(null);
 
   ngOnInit(): void {
@@ -29,6 +31,12 @@ export class GoodieDetailsAdminPage implements OnInit {
           next: (response) => {
             this.goodie.set(response);
             this.goodieImagePath = getImageUrl(this.goodie()!.imagePath);
+            if (this.goodie()!.discountValue) {
+              this.goodieDiscountPriceVAT =
+                (this.goodie()!.priceVAT * this.goodie()!.discountValue!) / 100;
+              this.goodieDiscountPriceExVAT =
+                (this.goodie()!.priceExVAT * this.goodie()!.discountValue!) / 100;
+            }
           },
         });
       },
