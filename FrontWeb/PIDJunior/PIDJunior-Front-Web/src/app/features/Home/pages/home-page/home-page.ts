@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { CarousselComponent, CarrouselItem } from '../../../../components/carrousel/carrousel';
+import { CarrouselComponent, CarrouselItem } from '../../../../components/carrousel/carrousel';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CarousselComponent],
+  imports: [CarrouselComponent],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
@@ -14,20 +14,26 @@ export class HomeComponent {
       id: 1,
       titre: 'Actualité 1',
       description: 'Découvrez nos dernières actualités.',
+      price: '50',
+      url: 'https://covers.openlibrary.org/b/isbn/2723489949-L.jpg',
     },
     {
       id: 2,
       titre: 'Actualité 2',
       description: 'Les nouveautés de notre plateforme.',
+      price: '50',
+      url: 'https://covers.openlibrary.org/b/isbn/2723489949-L.jpg',
     },
     {
       id: 3,
       titre: 'Actualité 3',
       description: 'Nos prochains événements.',
+      price: '50',
+      url: 'https://covers.openlibrary.org/b/isbn/2723489949-L.jpg',
     },
   ];
 
-  services: CarrouselItem[] = [
+  /* services: CarrouselItem[] = [
     {
       id: 4,
       titre: 'Service 1',
@@ -62,5 +68,5 @@ export class HomeComponent {
       titre: 'Information 2',
       description: 'Informations complémentaires.',
     },
-  ];
+  ];*/
 }

@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Xml.Linq;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 using PIDJunior.BLL.Exceptions.Author;
 using PIDJunior.BLL.Exceptions.Genre;
 using PIDJunior.BLL.Exceptions.Manga;
@@ -48,9 +50,9 @@ namespace PIDJunior.BLL.Services
                 throw new MangaNotFoundException();
             return manga;
         }
-        public List<Manga> GetAllForAdmin()
+        public List<Manga> GetAllForAdmin(int page, int limit, string? name, string? ean)
         {
-            return _mangaRepository.GetAllForAdmin();
+            return _mangaRepository.GetAllForAdmin(page,  limit, name,  ean);
         }
         public List<Manga> GetAll(int page , string? author , string? genre , string? series)
         {

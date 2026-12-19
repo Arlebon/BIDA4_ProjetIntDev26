@@ -9,6 +9,8 @@ export interface CarrouselItem {
   id: number;
   titre: string;
   description: string;
+  price : string;
+  url : string;
 }
 
 @Component({
@@ -18,7 +20,7 @@ export interface CarrouselItem {
   templateUrl: './carrousel.html',
   styleUrl: './carrousel.scss',
 })
-export class CarousselComponent {
+export class CarrouselComponent {
   @Input() titreSection = '';
   @Input() items: CarrouselItem[] = [];
 }
