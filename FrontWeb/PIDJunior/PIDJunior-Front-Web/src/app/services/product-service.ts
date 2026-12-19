@@ -28,7 +28,7 @@ export class ProductService {
       params = params.set('type', filterProductType);
     }
     return this._httpClient.get<PaginatedList<ProductListAdmin>>(
-      environment.apiUrl + 'api/Admin/List-Product',
+      environment.apiUrl + 'api/Product/Admin/List-Product',
       {
         params,
       },

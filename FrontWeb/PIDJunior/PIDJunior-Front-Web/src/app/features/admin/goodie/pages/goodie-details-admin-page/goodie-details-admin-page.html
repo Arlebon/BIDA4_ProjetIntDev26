@@ -16,7 +16,7 @@
                     </div>
                     <div>
                         <div class="flex justify-content-between">
-                            @if(goodie.discountValue) {
+                            @if(!goodie.discountValue) {
                                 <p>Prix hors TVA : {{ goodie.priceExVAT | currency: 'EUR':'symbol':'1.2-2':'fr-BE' }}</p>
                                 <p>Prix TTC : {{ goodie.priceVAT | currency: 'EUR':'symbol':'1.2-2':'fr-BE' }}</p>
                             } @else {
@@ -26,7 +26,7 @@
                         </div>
                         <div class="flex justify-content-between">
                             <p>Date de sortie : {{ goodie.releaseDate | date: 'dd/MM/yyyy' }}</p>
-                            @if(goodie.discountValue == null) {
+                            @if(!goodie.discountValue) {
                                 <p>Pas de promotion</p>
                             } @else {
                                 <p>Promotion : {{ goodie.discountValue }}%</p>

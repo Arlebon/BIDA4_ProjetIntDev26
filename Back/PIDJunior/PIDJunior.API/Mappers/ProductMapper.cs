@@ -18,7 +18,7 @@ namespace PIDJunior.API.Mappers
                         PriceVAT = manga.PriceVAT,
                         Quantity = manga.Quantity,
                         DiscountValue = manga.DiscountValue,
-                        ProductTypeEnum = ProductType.Manga
+                        ProductType = ProductType.Manga
                     },
 
                     Goodie goodie => new ProductAdminListDTO
@@ -29,7 +29,7 @@ namespace PIDJunior.API.Mappers
                         PriceVAT = goodie.PriceVAT,
                         Quantity = goodie.Quantity,
                         DiscountValue = goodie.DiscountValue,
-                        ProductTypeEnum = ProductType.Goodie
+                        ProductType = ProductType.Goodie
                     },
                     _ => throw new ArgumentException("Type de produit non reconnu")
                 };

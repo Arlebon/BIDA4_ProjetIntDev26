@@ -27,7 +27,7 @@ pcRowPerPageDropdown: { root: { class: 'surface-700' }, overlay: { class: 'surfa
     </ng-template>
     <ng-template #body let-row>
         <tr [class.clickableList]="items().clickable"
-        [routerLink]="items().clickable && items().detailsRoute ? items().detailsRoute!(row) : null">
+        (click)="onRowClick(row)">
             @for(col of items().columns; track col) {
                 <td class="surface-500">
                     @if(row[col.field] != null) {

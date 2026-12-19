@@ -15,6 +15,6 @@ namespace PIDJunior.API.DTOs.ProductDTO
 
         public int? DiscountValue { get; set; }
 
-        public  ProductType  ProductTypeEnum { get; set; }
+        public  ProductType  ProductType { get; set; }
     }
 }
