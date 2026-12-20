@@ -1,0 +1,4 @@
+<p-card class="m-5 surface-700">
+    <p-autocomplete [(ngModel)]="selectedProductType" [suggestions]="filteredProductTypes" (completeMethod)="filterProductType($event)" [forceSelection]="true" [completeOnFocus]="true" (ngModelChange)="onProductTypeChange()" emptyMessage="Pas de résultat"/>
+    <ng-container *ngComponentOutlet="selectedComponent"/>
+</p-card>

@@ -9,9 +9,10 @@ import { TableLazyLoadEvent } from 'primeng/table';
 import { TableList } from '@models/common';
 import { getFilterValue } from '@core/utils';
 import { MangaListAdmin } from '@models/admin/manga/manga-list-admin-model';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [ListingTable, CardModule, CheckboxModule, FormsModule, ButtonDirective],
+  imports: [ListingTable, CardModule, CheckboxModule, FormsModule, ButtonDirective, RouterLink],
   selector: 'app-manga-list-admin-page',
   styleUrl: './manga-list-admin-page.scss',
   templateUrl: './manga-list-admin-page.html',
@@ -36,7 +37,6 @@ export class MangaListAdminPage {
       { field: 'priceVAT', header: 'Prix TTC', pipe: 'currency' },
       { field: 'quantity', header: 'Quantité' },
       { field: 'discountValue', header: 'Promotion', pipe: 'percent' },
-
     ],
     filters: [
       { field: 'name', placeholder: 'Rechercher par nom', type: 'text', matchMode: 'contains' },
@@ -71,7 +71,7 @@ export class MangaListAdminPage {
     const filterAuthor = getFilterValue(event.filters, 'author');
     const filterGenre = getFilterValue(event.filters, 'genre');
     this._mangaService
-      .getAllAdmin(page, limit, filterName, filterIsbn, filterAuthor, filterGenre,!this.checked)
+      .getAllAdmin(page, limit, filterName, filterIsbn, filterAuthor, filterGenre, !this.checked)
       .subscribe({
         next: (response) => {
           this.items.set({
@@ -83,7 +83,7 @@ export class MangaListAdminPage {
       });
   }
   onCheckChange() {
-      this.loadMangas(this.lastTableEvent);
+    this.loadMangas(this.lastTableEvent);
   }
   onClickAction(id: number, actionName: any) {
     this.actions[actionName as keyof typeof this.actions](id);

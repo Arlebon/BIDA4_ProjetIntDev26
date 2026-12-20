@@ -4,7 +4,7 @@ import { ProductListAdmin } from '@models/admin';
 import { TableList } from '@models/common';
 import { ProductService } from '@services/product-service';
 import { CardModule } from 'primeng/card';
-import { AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
+import { AutoComplete, AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
 import { ListingTable } from '../../../../../components/common/listing-table/listing-table';
 import { TableLazyLoadEvent } from 'primeng/table';
 import { getFilterValue } from '@core/utils';
@@ -58,7 +58,7 @@ export class ProductListAdminPage {
     const filterEan = getFilterValue(event.filters, 'ean');
 
     this._productService
-      .getAllAdmin(page, limit, filterName, filterEan, this.selectedProductType , !this.checked)
+      .getAllAdmin(page, limit, filterName, filterEan, this.selectedProductType, !this.checked)
       .subscribe({
         next: (response) => {
           this.items.set({
