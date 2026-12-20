@@ -9,9 +9,10 @@ import { CheckboxModule } from 'primeng/checkbox';
 import { FormsModule } from '@angular/forms';
 import { ButtonDirective } from 'primeng/button';
 import { GoodieListAdmin } from '@models/admin';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [ListingTable, CardModule, CheckboxModule, FormsModule, ButtonDirective],
+  imports: [ListingTable, CardModule, CheckboxModule, FormsModule, ButtonDirective, RouterLink],
   selector: 'app-goodie-list-admin-page',
   styleUrl: './goodie-list-admin-page.scss',
   templateUrl: './goodie-list-admin-page.html',
@@ -55,7 +56,7 @@ export class GoodieListAdminPage {
     const filterName = getFilterValue(event.filters, 'name');
     const filterEan = getFilterValue(event.filters, 'ean');
 
-    this._goodieService.getAllAdmin(page, limit, filterName, filterEan,!this.checked).subscribe({
+    this._goodieService.getAllAdmin(page, limit, filterName, filterEan, !this.checked).subscribe({
       next: (response) => {
         this.items.set({
           ...this.items(),
@@ -67,7 +68,7 @@ export class GoodieListAdminPage {
   }
 
   onCheckChange() {
-      this.loadGoodies(this.lastTableEvent);
+    this.loadGoodies(this.lastTableEvent);
   }
 
   onClickAction(id: number, actionName: any) {

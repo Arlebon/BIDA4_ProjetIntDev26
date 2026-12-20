@@ -1,7 +1,7 @@
 <p-card class="m-5 surface-700">
     <div class="mb-2 flex gap-2 align-items-center">
         <p>Filtrer par type de produit :</p>
-        <p-autocomplete [(ngModel)]="selectedProductType" [suggestions]="filteredProductTypes" (completeMethod)="filterProductType($event)" [forceSelection]="true" (ngModelChange)="onProductTypeChange()" emptyMessage="Pas de résultat"/>
+        <p-autocomplete [(ngModel)]="selectedProductType" [suggestions]="filteredProductTypes" (completeMethod)="filterProductType($event)" [forceSelection]="true" [completeOnFocus]="true" (ngModelChange)="onProductTypeChange()" emptyMessage="Pas de résultat"/>
       <div class="ml-auto flex">
         <p>Produits inactifs : </p>
         <p-checkbox class="mt-1 ml-1" [(ngModel)]="checked" (onChange)="onCheckChange()" [binary]="true" [pt]="{ box: { class: 'checked:bg-primary'}}"/>

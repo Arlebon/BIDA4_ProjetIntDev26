@@ -8,4 +8,11 @@ export const routes: Routes = [
         (c) => c.ProductListAdminPage,
       ),
   },
+  {
+    path: 'create/:type',
+    loadComponent: () =>
+      import('./pages/product-create-base-page/product-create-base-page').then(
+        (c) => c.ProductCreateBasePage,
+      ),
+  },
 ];

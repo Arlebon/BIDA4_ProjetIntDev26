@@ -1,6 +1,6 @@
 <p-card class="m-5 surface-700">
     <div class="flex justify-content-between mb-2">
-        <button pButton [raised]="true">Ajouter Goodie</button>
+        <button pButton [raised]="true" [routerLink]="['../product/create/goodie']">Ajouter Goodie</button>
         <div class="flex">
             <p>Produits inactifs : </p>
             <p-checkbox class="mt-1 ml-1" [(ngModel)]="checked" (onChange)="onCheckChange()" [binary]="true" [pt]="{ box: { class: 'checked:bg-primary'}}"/>
