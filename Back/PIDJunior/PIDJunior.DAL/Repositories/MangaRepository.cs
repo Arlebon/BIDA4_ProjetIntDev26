@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Xml.Linq;
 using EntityToolbox;
 using Microsoft.EntityFrameworkCore;
 using PIDJunior.DAL.Database;
@@ -25,7 +26,7 @@ namespace PIDJunior.DAL.Repositories
                 .Include(g=> g.Genres)
                 .FirstOrDefault(g => g.Id == id);
         }
-        public List<Manga> GetAllForAdmin(int page , int limit , string? series, string? isbn , string?volume)
+        public List<Manga> GetAllForAdminProduct(int page , int limit , string? series, string? isbn , string?volume)
         {
             IQueryable<Manga> query = _set.AsQueryable();
 
@@ -48,20 +49,22 @@ namespace PIDJunior.DAL.Repositories
                 .ToList();
         }
 
-        public List<Manga> GetAll(int page,int limit ,string? author, string? genre,string?series)
+        public List<Manga> GetAll(int page,int limit ,string? author,string?isbn, string? genre,string?series,string?volume)
         {
             IQueryable<Manga> query = _set.AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(author))
                 query = query.Where(m =>
-                    m.Authors.Any(a => a.Name.Contains(author)));
-
+                    m.Authors.Any(a => a.Name.ToUpper().Contains(author.ToUpper())));
             if (!string.IsNullOrWhiteSpace(genre))
                 query = query.Where(m =>
-                    m.Genres.Any(g => g.Name.Contains(genre)));
-
+                    m.Genres.Any(g => g.Name.ToUpper().Contains(genre.ToUpper())));
             if (!string.IsNullOrWhiteSpace(series))
-                query = query.Where(m =>m.Series.Name.Contains(series));
+                query = query.Where(m =>m.Series.Name.ToUpper().Contains(series.ToUpper()));
+            if (!string.IsNullOrWhiteSpace(volume))
+                query = query.Where(m => m.Volume.Contains(volume));
+            if (!string.IsNullOrWhiteSpace(isbn))
+                query = query.Where(m => m.ISBN.ToUpper().Contains(isbn.ToUpper()));
             return query
                 .Include(m => m.Authors)
                 .Include(m => m.Genres)
@@ -73,13 +76,28 @@ namespace PIDJunior.DAL.Repositories
                 .ToList();
         }
 
+        public int GetCount(string? author, string? isbn, string? genre, string? series, string? volume)
+        {
+            IQueryable<Manga> query = _set.AsQueryable();
+            if (!string.IsNullOrWhiteSpace(series))
+                query = query.Where(g => g.Series.Name.ToUpper().Contains(series.ToUpper()));
+            if (!string.IsNullOrWhiteSpace(isbn))
+                query = query.Where(g => g.ISBN.ToUpper().Contains(isbn.ToUpper()));
+            if (!string.IsNullOrWhiteSpace(author))
+                query = query.Where(m =>
+                    m.Authors.Any(a => a.Name.ToUpper().Contains(author.ToUpper())));
+            if (!string.IsNullOrWhiteSpace(genre))
+                query = query.Where(m =>
+                    m.Genres.Any(g => g.Name.ToUpper().Contains(genre.ToUpper())));
+            if (!string.IsNullOrWhiteSpace(volume))
+                query = query.Where(g => g.Volume.ToUpper().Contains(volume.ToUpper()));
+            return query.Count();
+        }
         public int GetCountAdmin(string? name , string?isbn,string? volume)
         {
             IQueryable<Manga> query = _set.AsQueryable();
-
             if (!string.IsNullOrWhiteSpace(name))
                 query = query.Where(g => g.Series.Name.ToUpper().Contains(name.ToUpper()));
-
             if (!string.IsNullOrWhiteSpace(isbn))
                 query = query.Where(g => g.ISBN.ToUpper().Contains(isbn.ToUpper()));
             if (!string.IsNullOrWhiteSpace(volume))

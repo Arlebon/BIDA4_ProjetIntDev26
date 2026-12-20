@@ -17,8 +17,8 @@ namespace PIDJunior.API.DTOs.MangaDTO
 
         public int? DiscountValue { get; set; }
 
-        public List <GenreListDTO> Genre { get; set; } = null!;
+        public string Genre { get; set; } = null!;
 
-        public List<AuthorListDTO> Author { get; set; } = null!;
+        public string Author { get; set; } = null!;
     }
 }

@@ -3,7 +3,7 @@ export interface MangaListAdmin {
   name: string;
   author: string;
   genre: string;
-  ean: string;
+  isbn: string;
   priceVAT: number;
   quantity: number;
   discountValue: number | null;

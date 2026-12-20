@@ -13,7 +13,7 @@ namespace PIDJunior.API.Mappers
                     Manga manga => new ProductAdminListDTO
                     {
                         Id = manga.Id,
-                        Name = manga.Series.Name,
+                        Name = manga.Series.Name + " Tome " + manga.Volume,
                         EAN = manga.ISBN,
                         PriceVAT = manga.PriceVAT,
                         Quantity = manga.Quantity,

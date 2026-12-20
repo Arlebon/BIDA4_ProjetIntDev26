@@ -51,31 +51,23 @@ namespace PIDJunior.BLL.Services
                 throw new MangaNotFoundException();
             return manga;
         }
+        //Est utiliser par ProductService pour le cas ou on afficher goodies et manga
         public List<Manga> GetAllForAdmin(int page, int limit, string? name, string? isbn)
         {
-            string? series = null;
-            string? volume = null;
-            if (!string.IsNullOrWhiteSpace(name))
-            {
-                name = Regex.Replace(name.Trim(), @"\s+", " ");
-                var splitName = name.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
-                if (int.TryParse(splitName[^1], out _))
-                {
-                    volume = splitName[^1];
-                    splitName = splitName[..^1];
-                }
-                series = splitName.Length > 0 ? string.Join(" ", splitName) : string.Empty;
-            }
-            return _mangaRepository.GetAllForAdmin(page, limit, series, isbn, volume);
+            var (series, volume) = ExtractSeriesAndVolume(name);
+            return _mangaRepository.GetAllForAdminProduct(page, limit, series, isbn, volume);
         }
-        public List<Manga> GetAll(int page, int limit, string? genre, string? author, string? series)
+        //Est utiliser dans tout les  cas pour filtrer sauf si c est product
+        public List<Manga> GetAll(int page, int limit,string?name, string? author, string? isbn,string?genre)
         {
-            return _mangaRepository.GetAll(page, limit, author, genre, series);
-        }
-
-        public int GetCount()
+            var (series, volume) = ExtractSeriesAndVolume(name);
+            return _mangaRepository.GetAll(page, limit, author, isbn,genre, series, volume);
+        }   
+        //Est utiliser dans tout les  cas pour count sur le filtre sauf si c est product
+        public int GetCount(string?name, string?author, string?isbn, string?genre)
         {
-            return _mangaRepository.GetCount();
+            var (series, volume) = ExtractSeriesAndVolume(name);
+            return _mangaRepository.GetCount( author , isbn , genre,series,volume);
         }
         public void ChangeActiveStatus(int id)
         {
@@ -85,23 +77,35 @@ namespace PIDJunior.BLL.Services
             manga.Active = !manga.Active;
             _mangaRepository.Update(manga);
         }
-
+        //Est utiliser par ProductService dans le cas de count pour goodies et manga
         public int GetCountAdmin(string? name, string? isbn)
         {
-            string? series = null;
-            string? volume = null;
-            if (!string.IsNullOrWhiteSpace(name))
-            {
-                name = Regex.Replace(name.Trim(), @"\s+", " ");
-                var splitName = name.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
-                if (int.TryParse(splitName[^1], out _))
-                {
-                    volume = splitName[^1];
-                    splitName = splitName[..^1];
-                }
-                series = splitName.Length > 0 ? string.Join(" ", splitName) : string.Empty;
-            }
+            var (series, volume) = ExtractSeriesAndVolume(name);
             return _mangaRepository.GetCountAdmin(series, isbn, volume);
+        }
+
+        //Sert a extraire la series et le volume d'un string envoyer
+        private (string? Series, string? Volume) ExtractSeriesAndVolume(string? name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                return (null, null);
+
+            string normalizedName = Regex.Replace(name.Trim(), @"\s+", " ");
+
+            var splitName = normalizedName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+            string? volume = null;
+
+            if (int.TryParse(splitName[^1], out _))
+            {
+                volume = splitName[^1];
+                splitName = splitName[..^1];
+            }
+            string? series = splitName.Length > 0
+                ? string.Join(" ", splitName)
+                : null;
+
+            return (series, volume);
         }
     }
 }
