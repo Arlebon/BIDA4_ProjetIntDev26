@@ -3,7 +3,8 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { MangaListAdmin } from '@models/admin/manga/manga-list-admin-model';
 import { PaginatedList } from '@models/common';
 import { environment } from '@env/environment';
-import { GoodieDetailsAdmin } from '@models/admin';
+import { GoodieDetailsAdmin, MangaDetailsAdminModel } from '@models/admin';
+import { MangaDetailsAdminPage } from '../features/admin/manga/pages/manga-details-admin-page/manga-details-admin-page';
 
 
 @Service()
@@ -38,7 +39,7 @@ export class MangaService{
     );
   }
   getOneAdmin(id: number) {
-    return this._httpClient.get<GoodieDetailsAdmin>(
+    return this._httpClient.get<MangaDetailsAdminModel>(
       environment.apiUrl + `api/Manga/Admin/Details/${id}`,
     );
   }

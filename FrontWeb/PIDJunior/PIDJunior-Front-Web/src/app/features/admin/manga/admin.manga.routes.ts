@@ -8,4 +8,11 @@ export const routes: Routes = [
         (c) => c.MangaListAdminPage,
       ),
   },
+  {
+    path: 'details/:id',
+    loadComponent: () =>
+      import('./pages/manga-details-admin-page/manga-details-admin-page').then(
+        (c) => c.MangaDetailsAdminPage,
+      ),
+  },
 ];

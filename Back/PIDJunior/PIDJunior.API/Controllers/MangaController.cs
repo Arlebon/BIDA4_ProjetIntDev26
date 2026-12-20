@@ -29,7 +29,7 @@ namespace PIDJunior.API.Controllers
             return Created();
         }
         
-        [HttpGet("Details/Admin/{id}")]
+        [HttpGet("Admin/Details/{id}")]
         public ActionResult GetOneForAdmin([FromRoute] int id)
         {
             MangaDetailsAdminDTO manga = _mangaService.GetOne(id).ToMangaDetailsAdminDTO();

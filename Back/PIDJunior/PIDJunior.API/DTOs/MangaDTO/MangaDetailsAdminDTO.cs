@@ -25,7 +25,7 @@ namespace PIDJunior.API.DTOs.MangaDTO
 
         public string Volume { get; set; } = null!;
 
-        public bool SeriesFinished { get; set; }
+        public DateOnly ReleaseDate { get; set; }
 
         public Series Series { get; set; } = null!;
 

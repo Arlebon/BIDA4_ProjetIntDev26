@@ -51,7 +51,7 @@ namespace PIDJunior.API.Mappers
                 ISBN = manga.ISBN,
                 Summary = manga.Summary,
                 Volume = manga.Volume,
-                SeriesFinished = manga.SeriesFinished,
+                ReleaseDate = manga.ReleaseDate,
                 Authors = manga.Authors.Select(a => a.ToAuthorListDTO()).ToList(),
                 Genres = manga.Genres.Select(g => g.ToGenreListDTO()).ToList(),
                 Series = manga.Series,
