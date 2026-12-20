@@ -37,7 +37,7 @@ namespace PIDJunior.API.Mappers
             };
         }
 
-        public static MangaDetailsAdminDTO ToMangaDetailsAmdin(this Manga manga)
+        public static MangaDetailsAdminDTO ToMangaDetailsAdminDTO(this Manga manga)
         {
             return new MangaDetailsAdminDTO
             {
@@ -55,6 +55,20 @@ namespace PIDJunior.API.Mappers
                 Authors = manga.Authors.Select(a => a.ToAuthorListDTO()).ToList(),
                 Genres = manga.Genres.Select(g => g.ToGenreListDTO()).ToList(),
                 Series = manga.Series,
+            };
+        }
+        public static MangaListAdminDTO ToMangaListAdminDTO(this Manga manga)
+        {
+            return new MangaListAdminDTO
+            {
+                Id = manga.Id,
+                PriceVAT = manga.PriceVAT,
+                Quantity = manga.Quantity,
+                DiscountValue = manga.DiscountValue,
+                ISBN = manga.ISBN,
+                Name = manga.Series.Name + " Tome ," + manga.Volume.ToString(),
+                Author = manga.Authors.Select(a => a.ToAuthorListDTO()).ToList(),
+                Genre = manga.Genres.Select(g => g.ToGenreListDTO()).ToList(),
             };
         }
         public static MangaDetailsDTO ToMangaDetails(this Manga manga)

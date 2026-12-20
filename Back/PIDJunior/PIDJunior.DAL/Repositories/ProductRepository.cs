@@ -12,7 +12,7 @@ namespace PIDJunior.DAL.Repositories
     {
         public ProductRepository(PIDJuniorContext context) : base(context) { }
 
-        public List<Product> GetAllForAdmin(int page, int limit, string? name, string? ean)
+        public List<Product> GetAllForAdmin(int page, int limit, string? name, string? ean, string? volume)
         {
             IQueryable<Product> query = _set.AsQueryable();
 
@@ -20,14 +20,50 @@ namespace PIDJunior.DAL.Repositories
             {
                 string searchName = name.ToUpper();
 
-                query = query.Where(p =>
-                    (p is Manga && ((Manga)p).Series != null &&
-                     ((Manga)p).Series.Name != null &&
-                     ((Manga)p).Series.Name.ToUpper().Contains(searchName)) ||
+                if (!string.IsNullOrWhiteSpace(volume))
+                {
+                    string searchVolume = volume.ToUpper();
 
-                    (p is Goodie &&
-                     ((Goodie)p).Name != null &&
-                     ((Goodie)p).Name.ToUpper().Contains(searchName))
+                    if (searchName.EndsWith(searchVolume))
+                    {
+                        searchName = searchName
+                            .Substring(0, searchName.Length - searchVolume.Length)
+                            .Trim();
+                    }
+
+                    query = query.Where(p =>
+                        (p is Manga && ((Manga)p).Series != null &&
+                         ((Manga)p).Series.Name != null &&
+                         ((Manga)p).Series.Name.ToUpper().Contains(searchName) &&
+                         ((Manga)p).Volume != null &&
+                         ((Manga)p).Volume.ToUpper().Contains(searchVolume)) ||
+
+                        (p is Goodie &&
+                         ((Goodie)p).Name != null &&
+                         ((Goodie)p).Name.ToUpper().Contains(name.ToUpper()))
+                    );
+                }
+                else
+                {
+                    query = query.Where(p =>
+                        (p is Manga && ((Manga)p).Series != null &&
+                         ((Manga)p).Series.Name != null &&
+                         ((Manga)p).Series.Name.ToUpper().Contains(searchName)) ||
+
+                        (p is Goodie &&
+                         ((Goodie)p).Name != null &&
+                         ((Goodie)p).Name.ToUpper().Contains(searchName))
+                    );
+                }
+            }
+            else if (!string.IsNullOrWhiteSpace(volume))
+            {
+                string searchVolume = volume.ToUpper();
+
+                query = query.Where(p =>
+                    p is Manga &&
+                    ((Manga)p).Volume != null &&
+                    ((Manga)p).Volume.ToUpper().Contains(searchVolume)
                 );
             }
 
@@ -43,6 +79,7 @@ namespace PIDJunior.DAL.Repositories
                      ((Goodie)p).EAN.ToUpper().Contains(searchEan))
                 );
             }
+
             return query
                 .Include(p => ((Manga)p).Series)
                 .OrderBy(p =>
@@ -54,7 +91,7 @@ namespace PIDJunior.DAL.Repositories
                 .ToList();
         }
 
-        public int GetCount(string? name, string? ean)
+        public int GetCount(string? name, string? ean,string? volume)
         {
             IQueryable<Product> query = _set.AsQueryable();
 
@@ -67,7 +104,12 @@ namespace PIDJunior.DAL.Repositories
                     m.Series != null &&
                     m.Series.Name.ToUpper().Contains(searchName));
             }
-
+            if (!string.IsNullOrWhiteSpace(volume))
+            {
+                string searchVolume = volume.ToUpper();
+                mangas = mangas.Where(m =>
+                    m.Volume.ToUpper().Contains(searchVolume));
+            }
             if (!string.IsNullOrWhiteSpace(ean))
             {
                 string searchEan = ean.ToUpper();

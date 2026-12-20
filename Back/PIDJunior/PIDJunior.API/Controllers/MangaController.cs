@@ -32,7 +32,7 @@ namespace PIDJunior.API.Controllers
         [HttpGet("Details/Admin/{id}")]
         public ActionResult GetOneForAdmin([FromRoute] int id)
         {
-            MangaDetailsAdminDTO manga = _mangaService.GetOne(id).ToMangaDetailsAmdin();
+            MangaDetailsAdminDTO manga = _mangaService.GetOne(id).ToMangaDetailsAdminDTO();
 
             return Ok(manga);
         }
@@ -44,12 +44,28 @@ namespace PIDJunior.API.Controllers
             return Ok(manga);
         }
         [HttpGet("List-Mangas")]
-        public ActionResult GetAll([FromQuery] int page = 1, string? author = null , string? genre = null , string? series = null)
+        public ActionResult GetAll([FromQuery] int page = 1, int limit = 20 ,string?name= null,string?isbn = null, string? genre = null , string? author = null)
         {
-            List<MangaListDTO> mangas = _mangaService.GetAll(page, author,genre,series).Select(g => g.ToMangaListDTO()).ToList();
+            List<MangaListDTO> mangas = _mangaService.GetAll(page, limit ,genre,author,name).Select(g => g.ToMangaListDTO()).ToList();
             int totalItems = _mangaService.GetCount();
 
             PaginatedListDTO<MangaListDTO> list = new PaginatedListDTO<MangaListDTO>
+            {
+                Items = mangas,
+                CurrentPage = page,
+                TotalItems = totalItems,
+                TotalPages = (int)Math.Ceiling((double)totalItems / 20),
+            };
+
+            return Ok(list);
+        }
+        [HttpGet("Admin/List-mangas")]
+        public ActionResult GetAllAdmin([FromQuery] int page = 1, int limit = 20,string?name = null,string?isbn= null)
+        {
+            List<MangaListAdminDTO> mangas = _mangaService.GetAllForAdmin(page, limit,name,isbn).Select(g => g.ToMangaListAdminDTO()).ToList();
+            int totalItems = _mangaService.GetCount();
+
+            PaginatedListDTO<MangaListAdminDTO> list = new PaginatedListDTO<MangaListAdminDTO>
             {
                 Items = mangas,
                 CurrentPage = page,

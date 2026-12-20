@@ -5,7 +5,8 @@ import { HomeComponent } from './features/home/pages/home-page/home-page';
 export const routes: Routes = [
   {
     path: '',
-    component: HomeComponent,
+    loadChildren: () =>
+      import('./features/home/home.routes').then((r) => r.routes),
   },
   {
     path: 'auth',

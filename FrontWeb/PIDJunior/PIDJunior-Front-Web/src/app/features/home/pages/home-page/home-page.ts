@@ -3,7 +3,6 @@ import { CarrouselComponent, CarrouselItem } from '../../../../components/carrou
 
 @Component({
   selector: 'app-home',
-  standalone: true,
   imports: [CarrouselComponent],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',

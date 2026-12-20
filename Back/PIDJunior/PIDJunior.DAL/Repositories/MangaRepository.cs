@@ -25,25 +25,30 @@ namespace PIDJunior.DAL.Repositories
                 .Include(g=> g.Genres)
                 .FirstOrDefault(g => g.Id == id);
         }
-        public List<Manga> GetAllForAdmin(int page , int limit , string? name, string? isbn)
+        public List<Manga> GetAllForAdmin(int page , int limit , string? series, string? isbn , string?volume)
         {
             IQueryable<Manga> query = _set.AsQueryable();
 
-            if (!string.IsNullOrWhiteSpace(name))
-                query = query.Where(g => g.Series.Name.ToUpper().Contains(name.ToUpper()));
+            if (!string.IsNullOrWhiteSpace(series))
+                query = query.Where(g => g.Series.Name.ToUpper().Contains(series.ToUpper()));
 
             if (!string.IsNullOrWhiteSpace(isbn))
                 query = query.Where(g => g.ISBN.ToUpper().Contains(isbn.ToUpper()));
 
-           return query
+            if (!string.IsNullOrWhiteSpace(volume))
+                query = query.Where(m => m.Volume.Contains(volume));
+
+            return query
                 .Include(g => g.Series)
+                .Include(g=> g.Authors)
+                .Include (g=> g.Genres)
                 .OrderBy(g => g.Series.Name)
                 .Skip((page - 1) * limit)
                 .Take(limit)
                 .ToList();
         }
 
-        public List<Manga> GetAll(int page,string? author, string? genre, string? series)
+        public List<Manga> GetAll(int page,int limit ,string? author, string? genre,string?series)
         {
             IQueryable<Manga> query = _set.AsQueryable();
 
@@ -63,12 +68,12 @@ namespace PIDJunior.DAL.Repositories
                 .Include(m => m.Series)
                 .OrderBy(m => m.Id)
                 .Where(g => g.Active)
-                .Skip((page - 1) * 20)
-                .Take(20)
+                .Skip((page - 1) * limit)
+                .Take(limit)
                 .ToList();
         }
 
-        public int GetCountAdmin(string? name , string?isbn)
+        public int GetCountAdmin(string? name , string?isbn,string? volume)
         {
             IQueryable<Manga> query = _set.AsQueryable();
 
@@ -77,6 +82,8 @@ namespace PIDJunior.DAL.Repositories
 
             if (!string.IsNullOrWhiteSpace(isbn))
                 query = query.Where(g => g.ISBN.ToUpper().Contains(isbn.ToUpper()));
+            if (!string.IsNullOrWhiteSpace(volume))
+                query = query.Where(g => g.Volume.ToUpper().Contains(volume.ToUpper()));
 
             return query.Count();
         }

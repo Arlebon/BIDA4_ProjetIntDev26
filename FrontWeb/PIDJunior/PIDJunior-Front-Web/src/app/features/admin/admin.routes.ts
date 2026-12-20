@@ -9,4 +9,8 @@ export const routes: Routes = [
     path: 'product',
     loadChildren: () => import('./product/admin.product.routes').then((r) => r.routes),
   },
+  {
+    path: 'manga',
+    loadChildren: () => import('./manga/admin.manga.routes').then((r) => r.routes),
+  },
 ];

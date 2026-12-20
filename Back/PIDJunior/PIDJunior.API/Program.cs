@@ -11,7 +11,6 @@ using PIDJunior.BLL.Services;
 using PIDJunior.DAL.Database;
 using PIDJunior.DAL.Database.Seeders;
 using PIDJunior.DAL.Repositories;
-using System.Text.Json.Serialization;
 
 namespace PIDJunior.API
 {
