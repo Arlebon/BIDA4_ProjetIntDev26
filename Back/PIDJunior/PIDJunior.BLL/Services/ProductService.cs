@@ -13,9 +13,9 @@ namespace PIDJunior.BLL.Services
         private ProductRepository _productRepository;
         private GoodieService _goodieService;
         private MangaService _mangaService;
-        private readonly Dictionary<ProductType, Func<int, int, string?, string?, List<Product>>> _handlersGet;
+        private readonly Dictionary<ProductType, Func<int, int, string?, string?, bool, List<Product>>> _handlersGet;
 
-        private readonly Dictionary<ProductType, Func<string?, string?, int>> _handlersCount;
+        private readonly Dictionary<ProductType, Func<string?, string?,bool, int>> _handlersCount;
         public ProductService(ProductRepository productRepository,MangaService mangaService , GoodieService goodieService ) 
         { 
             _productRepository = productRepository;
@@ -24,27 +24,27 @@ namespace PIDJunior.BLL.Services
             _handlersGet = new()
             {
                 {
-                    ProductType.Goodie,(a, b, c, d) => _goodieService.GetAll(a, b, c, d).Cast<Product>().ToList()
+                    ProductType.Goodie,(a, b, c, d, e) => _goodieService.GetAll(a, b, c, d , e).Cast<Product>().ToList()
                 },
                 {
-                    ProductType.Manga,(a, b, c, d) => _mangaService.GetAllForAdmin(a, b, c, d).Cast<Product>().ToList()
+                    ProductType.Manga,(a, b, c, d, e) => _mangaService.GetAllForAdmin(a, b, c, d, e).Cast<Product>().ToList()
                 },
             };
             _handlersCount = new()
             {
                 {
-                    ProductType.Goodie,(a, b) => _goodieService.GetCount(a, b)
+                    ProductType.Goodie,(a, b, c) => _goodieService.GetCount(a, b, c)
                 },
                 {
-                    ProductType.Manga,(a, b) => _mangaService.GetCountAdmin(a, b)
+                    ProductType.Manga,(a, b, c) => _mangaService.GetCountAdmin(a, b ,c)
                 },
             };
         }    
         
-        public List<Product> GetAllProductAdmin(int page, int limit, string? name, string? ean , ProductType? productEnum)
+        public List<Product> GetAllProductAdmin(int page, int limit, string? name, string? ean , ProductType? productEnum, bool active)
         {
             if (productEnum != null)
-                return _handlersGet[productEnum.Value](page , limit , name , ean);
+                return _handlersGet[productEnum.Value](page , limit , name , ean, active);
             if(name!=null)
             name = Regex.Replace(name.Trim(), @"\s+", " ");
             string? volume = null;
@@ -56,16 +56,16 @@ namespace PIDJunior.BLL.Services
                     volume = splitName[^1];
                 }
             }
-            return _productRepository.GetAllForAdmin(page, limit, name, ean , volume);
+            return _productRepository.GetAllForAdmin(page, limit, name, ean , volume, active);
         }
 
-        public int GetCount(string? name, string? ean, ProductType? productEnum)
+        public int GetCount(string? name, string? ean, ProductType? productEnum, bool active)
         {
             if (productEnum != null)
-                return _handlersCount[productEnum.Value](name, ean);
+                return _handlersCount[productEnum.Value](name, ean, active);
             if(name != null)
             name = Regex.Replace(name.Trim(), @"\s+", " ");
-            return _mangaService.GetCountAdmin(name, ean) + _goodieService.GetCount(name , ean);
+            return _mangaService.GetCountAdmin(name, ean, active) + _goodieService.GetCount(name , ean, active);
         }
     }
 }

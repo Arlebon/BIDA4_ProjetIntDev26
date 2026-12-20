@@ -26,7 +26,7 @@ namespace PIDJunior.DAL.Repositories
                 .Include(g=> g.Genres)
                 .FirstOrDefault(g => g.Id == id);
         }
-        public List<Manga> GetAllForAdminProduct(int page , int limit , string? series, string? isbn , string?volume)
+        public List<Manga> GetAllForAdminProduct(int page , int limit , string? series, string? isbn , string?volume, bool active)
         {
             IQueryable<Manga> query = _set.AsQueryable();
 
@@ -43,16 +43,16 @@ namespace PIDJunior.DAL.Repositories
                 .Include(g => g.Series)
                 .Include(g=> g.Authors)
                 .Include (g=> g.Genres)
+                .Where (g =>g.Active == active)
                 .OrderBy(g => g.Series.Name)
                 .Skip((page - 1) * limit)
                 .Take(limit)
                 .ToList();
         }
 
-        public List<Manga> GetAll(int page,int limit ,string? author,string?isbn, string? genre,string?series,string?volume)
+        public List<Manga> GetAll(int page,int limit ,string? author,string?isbn, string? genre,string?series,string?volume , bool active)
         {
             IQueryable<Manga> query = _set.AsQueryable();
-
             if (!string.IsNullOrWhiteSpace(author))
                 query = query.Where(m =>
                     m.Authors.Any(a => a.Name.ToUpper().Contains(author.ToUpper())));
@@ -70,13 +70,13 @@ namespace PIDJunior.DAL.Repositories
                 .Include(m => m.Genres)
                 .Include(m => m.Series)
                 .OrderBy(m => m.Id)
-                .Where(g => g.Active)
+                .Where(g => g.Active == active)
                 .Skip((page - 1) * limit)
                 .Take(limit)
                 .ToList();
         }
 
-        public int GetCount(string? author, string? isbn, string? genre, string? series, string? volume)
+        public int GetCount(string? author, string? isbn, string? genre, string? series, string? volume, bool active)
         {
             IQueryable<Manga> query = _set.AsQueryable();
             if (!string.IsNullOrWhiteSpace(series))
@@ -91,9 +91,10 @@ namespace PIDJunior.DAL.Repositories
                     m.Genres.Any(g => g.Name.ToUpper().Contains(genre.ToUpper())));
             if (!string.IsNullOrWhiteSpace(volume))
                 query = query.Where(g => g.Volume.ToUpper().Contains(volume.ToUpper()));
+            query = query.Where(g => g.Active == active);
             return query.Count();
         }
-        public int GetCountAdmin(string? name , string?isbn,string? volume)
+        public int GetCountAdmin(string? name , string?isbn,string? volume, bool active)
         {
             IQueryable<Manga> query = _set.AsQueryable();
             if (!string.IsNullOrWhiteSpace(name))
@@ -102,7 +103,7 @@ namespace PIDJunior.DAL.Repositories
                 query = query.Where(g => g.ISBN.ToUpper().Contains(isbn.ToUpper()));
             if (!string.IsNullOrWhiteSpace(volume))
                 query = query.Where(g => g.Volume.ToUpper().Contains(volume.ToUpper()));
-
+            query = query.Where(g => g.Active == active);
             return query.Count();
         }
     }

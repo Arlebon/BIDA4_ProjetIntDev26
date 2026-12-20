@@ -12,10 +12,10 @@ namespace PIDJunior.DAL.Repositories
     {
         public ProductRepository(PIDJuniorContext context) : base(context) { }
 
-        public List<Product> GetAllForAdmin(int page, int limit, string? name, string? ean, string? volume)
+        public List<Product> GetAllForAdmin(int page, int limit, string? name, string? ean, string? volume, bool active)
         {
             IQueryable<Product> query = _set.AsQueryable();
-
+            query = query.Where(p => p.Active == active);
             if (!string.IsNullOrWhiteSpace(name))
             {
                 string searchName = name.ToUpper();

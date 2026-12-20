@@ -15,6 +15,7 @@ export class ProductService {
     filterName: string | null,
     filterEan: string | null,
     filterProductType: ProductType | null,
+    filterActive: boolean | null
   ) {
     let params = new HttpParams().set('page', page).set('limit', limit);
 
@@ -26,6 +27,9 @@ export class ProductService {
     }
     if (filterProductType) {
       params = params.set('type', filterProductType);
+    }
+    if(filterActive !== null){
+      params = params.set('active' ,filterActive);
     }
     return this._httpClient.get<PaginatedList<ProductListAdmin>>(
       environment.apiUrl + 'api/Product/Admin/List-Product',

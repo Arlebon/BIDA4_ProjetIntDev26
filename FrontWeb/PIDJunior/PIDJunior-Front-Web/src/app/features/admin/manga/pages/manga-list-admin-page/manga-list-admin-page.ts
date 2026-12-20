@@ -18,11 +18,13 @@ import { MangaListAdmin } from '@models/admin/manga/manga-list-admin-model';
 })
 export class MangaListAdminPage {
   private readonly _mangaService = inject(MangaService);
+
   private lastTableEvent: TableLazyLoadEvent = {
     first: 0,
     rows: 20,
   };
   checked: boolean = false;
+
   items = signal<TableList<MangaListAdmin>>({
     elements: [],
     totalItems: 0,
@@ -68,9 +70,8 @@ export class MangaListAdminPage {
     const filterIsbn = getFilterValue(event.filters, 'isbn');
     const filterAuthor = getFilterValue(event.filters, 'author');
     const filterGenre = getFilterValue(event.filters, 'genre');
-    console.log(filterGenre , filterIsbn , filterAuthor , filterName);
     this._mangaService
-      .getAllAdmin(page, limit, filterName, filterIsbn, filterAuthor, filterGenre)
+      .getAllAdmin(page, limit, filterName, filterIsbn, filterAuthor, filterGenre,!this.checked)
       .subscribe({
         next: (response) => {
           this.items.set({
@@ -82,17 +83,7 @@ export class MangaListAdminPage {
       });
   }
   onCheckChange() {
-    if (this.checked) {
-      this.items.set({
-        ...this.items(),
-        elements: [],
-        totalItems: 0,
-      });
-      console.log('Checked');
-    } else {
       this.loadMangas(this.lastTableEvent);
-      console.log('Unchecked');
-    }
   }
   onClickAction(id: number, actionName: any) {
     this.actions[actionName as keyof typeof this.actions](id);

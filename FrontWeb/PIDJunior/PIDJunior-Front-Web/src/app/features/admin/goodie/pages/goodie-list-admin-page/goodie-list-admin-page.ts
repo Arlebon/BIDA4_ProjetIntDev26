@@ -55,7 +55,7 @@ export class GoodieListAdminPage {
     const filterName = getFilterValue(event.filters, 'name');
     const filterEan = getFilterValue(event.filters, 'ean');
 
-    this._goodieService.getAllAdmin(page, limit, filterName, filterEan).subscribe({
+    this._goodieService.getAllAdmin(page, limit, filterName, filterEan,!this.checked).subscribe({
       next: (response) => {
         this.items.set({
           ...this.items(),
@@ -67,17 +67,7 @@ export class GoodieListAdminPage {
   }
 
   onCheckChange() {
-    if (this.checked) {
-      this.items.set({
-        ...this.items(),
-        elements: [],
-        totalItems: 0,
-      });
-      console.log('Checked');
-    } else {
       this.loadGoodies(this.lastTableEvent);
-      console.log('Unchecked');
-    }
   }
 
   onClickAction(id: number, actionName: any) {

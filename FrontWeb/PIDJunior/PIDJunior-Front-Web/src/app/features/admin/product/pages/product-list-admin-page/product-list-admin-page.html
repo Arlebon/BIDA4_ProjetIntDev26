@@ -2,6 +2,10 @@
     <div class="mb-2 flex gap-2 align-items-center">
         <p>Filtrer par type de produit :</p>
         <p-autocomplete [(ngModel)]="selectedProductType" [suggestions]="filteredProductTypes" (completeMethod)="filterProductType($event)" [forceSelection]="true" (ngModelChange)="onProductTypeChange()" emptyMessage="Pas de résultat"/>
+      <div class="ml-auto flex">
+        <p>Produits inactifs : </p>
+        <p-checkbox class="mt-1 ml-1" [(ngModel)]="checked" (onChange)="onCheckChange()" [binary]="true" [pt]="{ box: { class: 'checked:bg-primary'}}"/>
+      </div>
     </div>
     <app-listing-table [items]="items()" (loadItems)="loadProducts($event)" />
 </p-card>

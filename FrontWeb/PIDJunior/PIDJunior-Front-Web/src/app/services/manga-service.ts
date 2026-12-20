@@ -11,7 +11,7 @@ export class MangaService{
   private readonly _httpClient =inject(HttpClient);
 
   getAllAdmin(page: number, limit: number, filterName: string | null, filterIsbn: string | null,
-              filterAuthor:string | null , filterGenre:string | null){
+              filterAuthor:string | null , filterGenre:string | null, filterActive: boolean | null){
 
     let params = new HttpParams().set('page', page).set('limit', limit);
 
@@ -26,6 +26,9 @@ export class MangaService{
     }
     if(filterGenre){
       params = params.set('genre' , filterGenre);
+    }
+    if(filterActive !==null){
+      params = params.set('active' , filterActive);
     }
     return this._httpClient.get<PaginatedList<MangaListAdmin>>(
       environment.apiUrl + 'api/Manga/Admin/List-Mangas',

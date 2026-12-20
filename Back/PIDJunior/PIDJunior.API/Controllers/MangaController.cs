@@ -46,8 +46,8 @@ namespace PIDJunior.API.Controllers
         [HttpGet("List-Mangas")]
         public ActionResult GetAll([FromQuery] int page = 1, int limit = 20 ,string?name= null,string?isbn = null, string? genre = null , string? author = null)
         {
-            List<MangaListDTO> mangas = _mangaService.GetAll(page, limit,name ,author,isbn,genre).Select(g => g.ToMangaListDTO()).ToList();
-            int totalItems = _mangaService.GetCount(name,author,isbn,genre);
+            List<MangaListDTO> mangas = _mangaService.GetAll(page, limit,name ,author,isbn,genre,true).Select(g => g.ToMangaListDTO()).ToList();
+            int totalItems = _mangaService.GetCount(name,author,isbn,genre,true);
 
             PaginatedListDTO<MangaListDTO> list = new PaginatedListDTO<MangaListDTO>
             {
@@ -60,10 +60,10 @@ namespace PIDJunior.API.Controllers
             return Ok(list);
         }
         [HttpGet("Admin/List-Mangas")]
-        public ActionResult GetAllAdmin([FromQuery] int page = 1, int limit = 20, string? name = null, string? isbn = null, string? genre = null, string? author = null)
+        public ActionResult GetAllAdmin([FromQuery] int page = 1, int limit = 20, string? name = null, string? isbn = null, string? genre = null, string? author = null,bool active = true)
         {
-            List<MangaListAdminDTO> mangas = _mangaService.GetAll(page, limit,name,author,isbn,genre).Select(g => g.ToMangaListAdminDTO()).ToList();
-            int totalItems = _mangaService.GetCount(name, author, isbn, genre);
+            List<MangaListAdminDTO> mangas = _mangaService.GetAll(page, limit,name,author,isbn,genre, active).Select(g => g.ToMangaListAdminDTO()).ToList();
+            int totalItems = _mangaService.GetCount(name, author, isbn, genre, active);
 
             PaginatedListDTO<MangaListAdminDTO> list = new PaginatedListDTO<MangaListAdminDTO>
             {

@@ -19,10 +19,10 @@ namespace PIDJunior.API.Controllers
         }
 
         [HttpGet("Admin/List-Product")]
-        public ActionResult GetAll([FromQuery] int page = 1, int limit = 20, string? name = null, string? ean = null , ProductType? type = null)
+        public ActionResult GetAll([FromQuery] int page = 1, int limit = 20, string? name = null, string? ean = null , ProductType? type = null , bool active = true)
         {
-            List<ProductAdminListDTO> product = _productService.GetAllProductAdmin(page, limit, name, ean, type).Select(g => g.ToProductListAdmin()).ToList();
-            int totalItems = _productService.GetCount(name, ean,type);
+            List<ProductAdminListDTO> product = _productService.GetAllProductAdmin(page, limit, name, ean, type, active).Select(g => g.ToProductListAdmin()).ToList();
+            int totalItems = _productService.GetCount(name, ean,type,active);
 
             PaginatedListDTO<ProductAdminListDTO> list = new PaginatedListDTO<ProductAdminListDTO>
             {

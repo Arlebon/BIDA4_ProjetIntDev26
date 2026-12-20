@@ -8,7 +8,7 @@ import { PaginatedList } from '@models/common';
 export class GoodieService {
   private readonly _httpClient = inject(HttpClient);
 
-  getAllAdmin(page: number, limit: number, filterName: string | null, filterEan: string | null) {
+  getAllAdmin(page: number, limit: number, filterName: string | null, filterEan: string | null, filterActive: boolean | null) {
     let params = new HttpParams().set('page', page).set('limit', limit);
 
     if (filterName) {
@@ -16,6 +16,9 @@ export class GoodieService {
     }
     if (filterEan) {
       params = params.set('ean', filterEan);
+    }
+    if(filterActive !==null){
+      params = params.set('active',filterActive);
     }
     return this._httpClient.get<PaginatedList<GoodieListAdmin>>(
       environment.apiUrl + 'api/Goodie/Admin/List-Goodies',

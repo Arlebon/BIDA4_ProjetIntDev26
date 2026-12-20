@@ -52,22 +52,22 @@ namespace PIDJunior.BLL.Services
             return manga;
         }
         //Est utiliser par ProductService pour le cas ou on afficher goodies et manga
-        public List<Manga> GetAllForAdmin(int page, int limit, string? name, string? isbn)
+        public List<Manga> GetAllForAdmin(int page, int limit, string? name, string? isbn , bool active)
         {
             var (series, volume) = ExtractSeriesAndVolume(name);
-            return _mangaRepository.GetAllForAdminProduct(page, limit, series, isbn, volume);
+            return _mangaRepository.GetAllForAdminProduct(page, limit, series, isbn, volume,active);
         }
         //Est utiliser dans tout les  cas pour filtrer sauf si c est product
-        public List<Manga> GetAll(int page, int limit,string?name, string? author, string? isbn,string?genre)
+        public List<Manga> GetAll(int page, int limit,string?name, string? author, string? isbn,string?genre, bool active)
         {
             var (series, volume) = ExtractSeriesAndVolume(name);
-            return _mangaRepository.GetAll(page, limit, author, isbn,genre, series, volume);
+            return _mangaRepository.GetAll(page, limit, author, isbn,genre, series, volume, active);
         }   
         //Est utiliser dans tout les  cas pour count sur le filtre sauf si c est product
-        public int GetCount(string?name, string?author, string?isbn, string?genre)
+        public int GetCount(string?name, string?author, string?isbn, string?genre,bool active)
         {
             var (series, volume) = ExtractSeriesAndVolume(name);
-            return _mangaRepository.GetCount( author , isbn , genre,series,volume);
+            return _mangaRepository.GetCount( author , isbn , genre,series,volume , active);
         }
         public void ChangeActiveStatus(int id)
         {
@@ -78,10 +78,10 @@ namespace PIDJunior.BLL.Services
             _mangaRepository.Update(manga);
         }
         //Est utiliser par ProductService dans le cas de count pour goodies et manga
-        public int GetCountAdmin(string? name, string? isbn)
+        public int GetCountAdmin(string? name, string? isbn , bool active)
         {
             var (series, volume) = ExtractSeriesAndVolume(name);
-            return _mangaRepository.GetCountAdmin(series, isbn, volume);
+            return _mangaRepository.GetCountAdmin(series, isbn, volume, active);
         }
 
         //Sert a extraire la series et le volume d'un string envoyer

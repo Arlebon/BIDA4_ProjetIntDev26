@@ -9,9 +9,10 @@ import { ListingTable } from '../../../../../components/common/listing-table/lis
 import { TableLazyLoadEvent } from 'primeng/table';
 import { getFilterValue } from '@core/utils';
 import { FormsModule } from '@angular/forms';
+import { Checkbox } from 'primeng/checkbox';
 
 @Component({
-  imports: [CardModule, AutoCompleteModule, FormsModule, ListingTable],
+  imports: [CardModule, AutoCompleteModule, FormsModule, ListingTable, Checkbox],
   selector: 'app-product-list-admin-page',
   styleUrl: './product-list-admin-page.scss',
   templateUrl: './product-list-admin-page.html',
@@ -23,6 +24,8 @@ export class ProductListAdminPage {
     first: 0,
     rows: 20,
   };
+
+  checked: boolean = false;
 
   productTypes: ProductType[] = Object.values(ProductType);
   selectedProductType: ProductType | null = null;
@@ -55,7 +58,7 @@ export class ProductListAdminPage {
     const filterEan = getFilterValue(event.filters, 'ean');
 
     this._productService
-      .getAllAdmin(page, limit, filterName, filterEan, this.selectedProductType)
+      .getAllAdmin(page, limit, filterName, filterEan, this.selectedProductType , !this.checked)
       .subscribe({
         next: (response) => {
           this.items.set({
@@ -90,5 +93,8 @@ export class ProductListAdminPage {
       default:
         return ['/admin/product'];
     }
+  }
+  onCheckChange() {
+    this.loadProducts(this.lastTableEvent);
   }
 }

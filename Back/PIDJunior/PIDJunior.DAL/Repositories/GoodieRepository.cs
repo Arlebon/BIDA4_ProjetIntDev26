@@ -24,7 +24,7 @@ namespace PIDJunior.DAL.Repositories
                 .ToList();
         }
 
-        public List<Goodie> GetAll(int page, int limit, string? name, string? ean)
+        public List<Goodie> GetAll(int page, int limit, string? name, string? ean,bool active)
         {
             IQueryable<Goodie> query = _set.AsQueryable();
 
@@ -35,14 +35,14 @@ namespace PIDJunior.DAL.Repositories
                 query = query.Where(g => g.EAN.ToUpper().Contains(ean.ToUpper()));
 
             return query.Include(g => g.Type)
-                .Where(g => g.Active)
+                .Where(g => g.Active == active)
                 .OrderBy(g => g.Name)
                 .Skip((page - 1) * limit)
                 .Take(limit)
                 .ToList();
         }
 
-        public int GetCount(string? name, string? ean)
+        public int GetCount(string? name, string? ean , bool active)
         {
             IQueryable<Goodie> query = _set.AsQueryable();
 
@@ -51,6 +51,7 @@ namespace PIDJunior.DAL.Repositories
 
             if (!string.IsNullOrWhiteSpace(ean))
                 query = query.Where(g => g.EAN.ToUpper().Contains(ean.ToUpper()));
+            query = query.Where(g => g.Active == active);
 
             return query.Count();
         }

@@ -5,6 +5,7 @@ using PIDJunior.API.DTOs.GoodieDTO;
 using PIDJunior.API.Mappers;
 using PIDJunior.BLL.Services;
 using PIDJunior.DL.Entities;
+using System.ComponentModel.DataAnnotations;
 using System.Security.Cryptography.X509Certificates;
 
 namespace PIDJunior.API.Controllers
@@ -50,8 +51,8 @@ namespace PIDJunior.API.Controllers
         [HttpGet("List-Goodies")]
         public ActionResult GetAll([FromQuery] int page = 1, int limit = 20, string? name = null, string? ean = null)
         {
-            List<GoodieListDTO> goodies = _goodieService.GetAll(page, limit, name, ean).Select(g => g.ToGoodieList()).ToList();
-            int totalItems = _goodieService.GetCount(name, ean);
+            List<GoodieListDTO> goodies = _goodieService.GetAll(page, limit, name, ean, true).Select(g => g.ToGoodieList()).ToList();
+            int totalItems = _goodieService.GetCount(name, ean, true);
 
             PaginatedListDTO<GoodieListDTO> list = new PaginatedListDTO<GoodieListDTO>
             {
@@ -65,10 +66,10 @@ namespace PIDJunior.API.Controllers
         }
 
         [HttpGet("Admin/List-Goodies")]
-        public ActionResult GetAllForAdmin([FromQuery] int page = 1, int limit = 20, string? name = null, string? ean = null)
+        public ActionResult GetAllForAdmin([FromQuery] int page = 1, int limit = 20, string? name = null, string? ean = null, bool active = true)
         {
-            List<GoodieListAdminDTO> goodies = _goodieService.GetAll(page, limit, name, ean).Select(g => g.ToGoodieListAdmin()).ToList();
-            int totalItems = _goodieService.GetCount(name, ean);
+            List<GoodieListAdminDTO> goodies = _goodieService.GetAll(page, limit, name, ean, active).Select(g => g.ToGoodieListAdmin()).ToList();
+            int totalItems = _goodieService.GetCount(name, ean, active);
 
             PaginatedListDTO<GoodieListAdminDTO> list = new PaginatedListDTO<GoodieListAdminDTO>
             {
