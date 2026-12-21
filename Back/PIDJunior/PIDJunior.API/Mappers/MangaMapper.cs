@@ -67,8 +67,8 @@ namespace PIDJunior.API.Mappers
                 DiscountValue = manga.DiscountValue,
                 ISBN = manga.ISBN,
                 Name = manga.Series.Name + " Tome " + manga.Volume.ToString(),
-                Author = string.Join(", " , manga.Authors.Select(a => a.Name)),
-                Genre = string.Join(", ",manga.Genres.Select(g => g.Name)),
+                Authors = manga.Authors.Select(a => a.ToAuthorListDTO()).ToList(),
+                Genres = manga.Genres.Select(g => g.ToGenreListDTO()).ToList(),
             };
         }
         public static MangaDetailsDTO ToMangaDetails(this Manga manga)

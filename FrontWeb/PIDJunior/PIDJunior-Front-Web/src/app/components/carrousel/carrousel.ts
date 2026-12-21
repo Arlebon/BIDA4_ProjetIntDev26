@@ -21,6 +21,6 @@ export interface CarrouselItem {
   styleUrl: './carrousel.scss',
 })
 export class CarrouselComponent {
-  @Input() titreSection = '';
-  @Input() items: CarrouselItem[] = [];
+  titreSection = input.required<string>();
+  items = input.required<CarrouselItem[]>();
 }

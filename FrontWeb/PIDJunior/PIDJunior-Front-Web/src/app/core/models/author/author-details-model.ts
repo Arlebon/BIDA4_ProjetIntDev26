@@ -1,4 +1,4 @@
-export interface authorDetails{
+export interface AuthorDetails{
   id:number;
   name: string;
 }

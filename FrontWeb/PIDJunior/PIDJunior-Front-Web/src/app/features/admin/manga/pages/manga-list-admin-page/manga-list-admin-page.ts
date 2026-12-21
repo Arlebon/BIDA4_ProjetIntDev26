@@ -71,12 +71,16 @@ export class MangaListAdminPage {
     const filterAuthor = getFilterValue(event.filters, 'author');
     const filterGenre = getFilterValue(event.filters, 'genre');
     this._mangaService
-      .getAllAdmin(page, limit, filterName, filterIsbn, filterAuthor, filterGenre,!this.checked)
+      .getAllAdmin(page, limit, filterName, filterIsbn, filterAuthor, filterGenre, !this.checked)
       .subscribe({
         next: (response) => {
           this.items.set({
             ...this.items(),
-            elements: response.items,
+            elements: response.items.map(manga => ({
+              ...manga,
+              author: manga.authors.map(author => author.name).join(', '),
+              genre: manga.genres.map(genre => genre.name).join(', ')
+            })),
             totalItems: response.totalItems,
           });
         },
