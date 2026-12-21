@@ -1,10 +1,14 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { CheckboxModule } from 'primeng/checkbox';
+import { DatePickerModule } from 'primeng/datepicker';
+import { AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
+import { GoodieTypeService } from '@services/goodie-type-service';
+import { GoodieTypeList } from '@models/goodie-type';
 
 @Component({
   imports: [
@@ -14,6 +18,8 @@ import { CheckboxModule } from 'primeng/checkbox';
     InputNumberModule,
     ButtonModule,
     CheckboxModule,
+    DatePickerModule,
+    AutoCompleteModule,
   ],
   selector: 'app-goodie-create-page',
   styleUrl: './goodie-create-page.scss',
@@ -21,6 +27,9 @@ import { CheckboxModule } from 'primeng/checkbox';
 })
 export class GoodieCreatePage {
   private readonly _fb = inject(FormBuilder);
+  private readonly _goodieTypeService = inject(GoodieTypeService);
+
+  goodieTypes = signal<GoodieTypeList[]>([]);
 
   name = new FormControl('', [Validators.required, Validators.maxLength(255)]);
   description = new FormControl('', [Validators.required, Validators.maxLength(255)]);
@@ -31,6 +40,8 @@ export class GoodieCreatePage {
   discountValueEnabled = new FormControl(false);
   stockAlert = new FormControl(null, [Validators.required, Validators.min(0)]);
   stockAlertEnabled = new FormControl(false);
+  releaseDate = new FormControl(new Date(), [Validators.required]);
+  goodieType = new FormControl(null, [Validators.required]);
 
   goodieForm = this._fb.group({
     name: this.name,
@@ -38,6 +49,10 @@ export class GoodieCreatePage {
     ean: this.ean,
     priceVat: this.priceVat,
     quantity: this.quantity,
+    discountValue: this.discountValue,
+    stockAlert: this.stockAlert,
+    releaseDate: this.releaseDate,
+    goodieType: this.goodieType,
   });
 
   constructor() {
@@ -59,5 +74,21 @@ export class GoodieCreatePage {
         this.stockAlert.disable();
       }
     });
+  }
+
+  onFilterGoodieType(event: AutoCompleteCompleteEvent) {
+    if (event.query) {
+      this._goodieTypeService.getAll(event.query.toLowerCase()).subscribe({
+        next: (response) => {
+          this.goodieTypes.set(response);
+        },
+      });
+    } else {
+      this._goodieTypeService.getAll(null).subscribe({
+        next: (response) => {
+          this.goodieTypes.set(response);
+        },
+      });
+    }
   }
 }

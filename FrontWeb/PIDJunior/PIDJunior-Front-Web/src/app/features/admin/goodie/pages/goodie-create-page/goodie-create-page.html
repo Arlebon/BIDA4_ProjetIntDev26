@@ -67,6 +67,20 @@
         </div>
         <div class="flex w-full gap-3">
             <div class="w-full">
+                <p-float-label class="mt-2 w-full" variant="in">
+                    <p-datepicker class="w-full" inputId="releaseDate" inputStyleClass="w-full surface-500 border-primary text-primary" dateFormat="dd-mm-yy" [formControl]="releaseDate"/>
+                    <label class="text-primary" for="releaseDate">Date de sortie</label>
+                </p-float-label>
+            </div>
+            <div class="w-full">
+                <p-float-label class="mt-2 w-full" variant="in">
+                    <p-auto-complete class="w-full" inputStyleClass="w-full surface-500 border-primary text-primary" [formControl]="goodieType" (completeMethod)="onFilterGoodieType($event)" [forceSelection]="true" [completeOnFocus]="true" [suggestions]="goodieTypes()" optionLabel="name" delay="400" />
+                    <label class="text-primary" for="goodieType">Choisir un type de goodie</label>
+                </p-float-label>
+            </div>
+        </div>
+        <div class="flex w-full gap-3">
+            <div class="w-full">
                 <div class="flex align-items-center gap-2 mt-3">
                     <p-checkbox
                         [formControl]="discountValueEnabled"

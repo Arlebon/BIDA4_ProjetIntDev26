@@ -70,7 +70,7 @@ export class ProductListAdminPage {
       });
   }
 
-  filterProductType(event: AutoCompleteCompleteEvent) {
+  onFilterProductType(event: AutoCompleteCompleteEvent) {
     let query = event.query.toLowerCase();
 
     this.filteredProductTypes = this.productTypes.filter((type) =>

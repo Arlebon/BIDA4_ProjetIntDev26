@@ -29,9 +29,9 @@ namespace PIDJunior.API.Controllers
         }
 
         [HttpGet("List-Goodie-Type")]
-        public ActionResult GetAll()
+        public ActionResult GetAll([FromQuery] string? filter)
         {
-            List<GoodieTypeListDTO> types = _goodieTypeService.GetAll().Select(gt => gt.ToGoodieTypeList()).ToList();
+            List<GoodieTypeListDTO> types = _goodieTypeService.GetAll(filter).Select(gt => gt.ToGoodieTypeList()).ToList();
 
             return Ok(types);
         }
