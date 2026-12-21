@@ -1,8 +1,11 @@
+import { AuthorDetails } from '@models/author';
+import { GenreDetails } from '@models/genre';
+
 export interface MangaListAdmin {
   id: number;
   name: string;
-  author: string;
-  genre: string;
+  authors: AuthorDetails[];
+  genres: GenreDetails[];
   isbn: string;
   priceVAT: number;
   quantity: number;

@@ -76,7 +76,11 @@ export class MangaListAdminPage {
         next: (response) => {
           this.items.set({
             ...this.items(),
-            elements: response.items,
+            elements: response.items.map(manga => ({
+              ...manga,
+              author: manga.authors.map(author => author.name).join(', '),
+              genre: manga.genres.map(genre => genre.name).join(', ')
+            })),
             totalItems: response.totalItems,
           });
         },

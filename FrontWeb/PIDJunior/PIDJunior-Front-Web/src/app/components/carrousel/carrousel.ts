@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input, Input } from '@angular/core';
 import { CarouselModule } from 'primeng/carousel';
 import { ChevronLeft } from '@primeicons/angular/chevron-left';
 import { ChevronRight } from '@primeicons/angular/chevron-right';
@@ -21,6 +21,6 @@ export interface CarrouselItem {
   styleUrl: './carrousel.scss',
 })
 export class CarrouselComponent {
-  @Input() titreSection = '';
-  @Input() items: CarrouselItem[] = [];
+  titreSection = input.required<string>();
+  items = input.required<CarrouselItem[]>();
 }

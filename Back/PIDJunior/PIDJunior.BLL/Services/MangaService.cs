@@ -37,6 +37,8 @@ namespace PIDJunior.BLL.Services
             List<Genre> genres = genresId.Select(x => _genreRepository.GetOne(x)!).ToList();
             if (genres.Count == 0 || genres.Any(g => g == null))
                 throw new GenreNotFoundException();
+            if (!Regex.IsMatch(m.ISBN, $"^\\d{13}$"))
+                throw new ArgumentException();
             if (_mangaRepository.ExistByISBN(m))
                 throw new MangaAlreadyExistsException();
             m.Authors = authors;

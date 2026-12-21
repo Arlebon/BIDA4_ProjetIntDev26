@@ -1,10 +1,11 @@
-﻿using PIDJunior.BLL.Exceptions.Goodie;
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Text.RegularExpressions;
+using PIDJunior.BLL.Exceptions.Goodie;
 using PIDJunior.BLL.Exceptions.GoodieType;
 using PIDJunior.DAL.Repositories;
 using PIDJunior.DL.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace PIDJunior.BLL.Services
 {
@@ -25,6 +26,8 @@ namespace PIDJunior.BLL.Services
 
             if (type == null)
                 throw new GoodieTypeNotFoundException();
+            if (!Regex.IsMatch(goodie.EAN, $"^\\d{13}$"))
+                throw new ArgumentException();
 
             goodie.Type = type;
 

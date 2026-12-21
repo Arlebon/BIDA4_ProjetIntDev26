@@ -1,4 +1,4 @@
-export interface SeriesDetails {
-  id: number;
-  name: string;
+export interface SeriesDetails{
+  id:number;
+  name:string;
 }
