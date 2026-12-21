@@ -9,11 +9,6 @@ namespace PIDJunior.API.Mappers
     {
         public static Goodie ToGoodie(this GoodieAddDTO form)
         {
-            string imagePath = "";
-
-            if(!string.IsNullOrWhiteSpace(form.ImagePath))
-                imagePath = form.ImagePath;
-
             return new Goodie
             {
                 Name = form.Name,
@@ -24,7 +19,7 @@ namespace PIDJunior.API.Mappers
                 Quantity = form.Quantity,
                 StockAlert = form.StockAlert,
                 DiscountValue = form.DiscountValue,
-                ImagePath = imagePath,
+                ImagePath = "",
                 Active = true,
                 ReleaseDate = form.ReleaseDate,
             };

@@ -6,9 +6,12 @@ import { InputTextModule } from 'primeng/inputtext';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { CheckboxModule } from 'primeng/checkbox';
 import { DatePickerModule } from 'primeng/datepicker';
+import { FileSelectEvent, FileUploadModule } from 'primeng/fileupload';
 import { AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
 import { GoodieTypeService } from '@services/goodie-type-service';
 import { GoodieTypeList } from '@models/goodie-type';
+import { GoodieService } from '@services/goodie-service';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [
@@ -20,6 +23,7 @@ import { GoodieTypeList } from '@models/goodie-type';
     CheckboxModule,
     DatePickerModule,
     AutoCompleteModule,
+    FileUploadModule,
   ],
   selector: 'app-goodie-create-page',
   styleUrl: './goodie-create-page.scss',
@@ -28,6 +32,8 @@ import { GoodieTypeList } from '@models/goodie-type';
 export class GoodieCreatePage {
   private readonly _fb = inject(FormBuilder);
   private readonly _goodieTypeService = inject(GoodieTypeService);
+  private readonly _goodieService = inject(GoodieService);
+  private readonly _router = inject(Router);
 
   goodieTypes = signal<GoodieTypeList[]>([]);
 
@@ -41,7 +47,8 @@ export class GoodieCreatePage {
   stockAlert = new FormControl(null, [Validators.required, Validators.min(0)]);
   stockAlertEnabled = new FormControl(false);
   releaseDate = new FormControl(new Date(), [Validators.required]);
-  goodieType = new FormControl(null, [Validators.required]);
+  goodieType = new FormControl<GoodieTypeList | null>(null, [Validators.required]);
+  image = new FormControl<File | null>(null);
 
   goodieForm = this._fb.group({
     name: this.name,
@@ -53,6 +60,7 @@ export class GoodieCreatePage {
     stockAlert: this.stockAlert,
     releaseDate: this.releaseDate,
     goodieType: this.goodieType,
+    image: this.image,
   });
 
   constructor() {
@@ -89,6 +97,43 @@ export class GoodieCreatePage {
           this.goodieTypes.set(response);
         },
       });
+    }
+  }
+
+  onImageSelect(event: FileSelectEvent) {
+    this.image.setValue(event.files[0]);
+    console.log(this.goodieForm);
+    this.image.markAsTouched();
+  }
+
+  formatDateOnly(date: Date): string {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+  }
+
+  async onSubmit() {
+    if (this.goodieForm.valid) {
+      this._goodieService
+        .create({
+          name: this.goodieForm.value.name!,
+          description: this.goodieForm.value.description!,
+          ean: this.goodieForm.value.ean!,
+          priceVat: this.goodieForm.value.priceVat!,
+          quantity: this.goodieForm.value.quantity!,
+          discountValue: this.goodieForm.value.discountValue ?? null,
+          stockAlert: this.goodieForm.value.stockAlert ?? null,
+          releaseDate: this.formatDateOnly(this.goodieForm.value.releaseDate!),
+          idType: this.goodieForm.value.goodieType!.id,
+          image: this.goodieForm.value.image ?? null,
+        })
+        .subscribe({
+          next: () => {
+            this._router.navigate(['/admin/goodie']);
+          },
+        });
     }
   }
 }

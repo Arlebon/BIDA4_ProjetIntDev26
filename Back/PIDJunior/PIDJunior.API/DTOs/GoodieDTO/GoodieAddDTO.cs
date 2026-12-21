@@ -32,7 +32,7 @@ namespace PIDJunior.API.DTOs.GoodieDTO
         [Range (0, 100)]
         public int? DiscountValue { get; set; }
 
-        public string? ImagePath { get; set; } = null!;
+        public IFormFile? Image { get; set; } = null!;
 
 
         [Required]

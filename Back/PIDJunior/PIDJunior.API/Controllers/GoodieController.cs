@@ -22,12 +22,12 @@ namespace PIDJunior.API.Controllers
         }
 
         [HttpPost("Add")]
-        public ActionResult Add([FromBody] GoodieAddDTO form)
+        public ActionResult Add([FromForm] GoodieAddDTO form)
         {
             if (!ModelState.IsValid)
                 return BadRequest();
-
-            _goodieService.Add(form.ToGoodie(), form.IdType);
+            
+            _goodieService.Add(form.ToGoodie(), form.IdType, form.Image);
 
             return Created();
         }

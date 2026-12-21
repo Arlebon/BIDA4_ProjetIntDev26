@@ -1,4 +1,4 @@
-<form [formGroup]="goodieForm">
+<form [formGroup]="goodieForm" (ngSubmit)="onSubmit()">
     <div class="mt-6 flex flex-column gap-4 justify-content-center align-items-center">
         <div class="flex w-full gap-3">
             <div class="w-full">
@@ -127,6 +127,32 @@
                 }
             </div>
         </div>
-        <button class="w-auto mt-4 py-2 text-primary-50" pButton [disabled]="goodieForm.invalid" [raised]="true" type="button" type="submit">Ajouter</button>
+        <div class="w-full">
+            <p-fileupload #fileUpload mode="advanced" chooseLabel="Parcourir" cancelLabel="Annuler" [multiple]="false" accept=".jpg,.jpeg,.png,.webp" [maxFileSize]="5000000" [showUploadButton]="false" [showCancelButton]="true"
+            (onSelect)="onImageSelect($event)" (onClear)="image.setValue(null)" (onRemove)="image.setValue(null)"
+            [pt]="{ root: { class: 'surface-500 border-primary'}}">
+                <ng-template #empty>
+                    <div
+                        class="flex surface-500 flex-column align-items-center justify-content-center gap-3 p-5 border-2 border-dashed border-primary border-round cursor-pointer text-center"
+                        (click)="fileUpload.choose()"
+                    >
+                        <i class="pi pi-cloud-upload text-4xl"></i>
+
+                        <span class="font-bold">
+                            Glissez votre image ici (optionnel)
+                        </span>
+
+                        <span class="text-sm">
+                            ou cliquez pour parcourir vos fichiers
+                        </span>
+
+                        <span class="text-xs">
+                            JPG, PNG ou WEBP — 5 Mo maximum
+                        </span>
+                    </div>
+                </ng-template>
+            </p-fileupload>
+        </div>
+        <button class="w-auto mt-4 py-2 text-primary-50" pButton [disabled]="goodieForm.invalid" [raised]="true" type="submit">Ajouter</button>
     </div>
 </form>

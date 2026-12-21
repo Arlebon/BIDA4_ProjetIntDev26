@@ -1,4 +1,5 @@
-﻿using PIDJunior.BLL.Exceptions.Goodie;
+﻿using Microsoft.AspNetCore.Http;
+using PIDJunior.BLL.Exceptions.Goodie;
 using PIDJunior.BLL.Exceptions.GoodieType;
 using PIDJunior.DAL.Repositories;
 using PIDJunior.DL.Entities;
@@ -12,14 +13,16 @@ namespace PIDJunior.BLL.Services
     {
         private readonly GoodieRepository _goodieRepository;
         private readonly GoodieTypeRepository _goodieTypeRepository;
+        private readonly ImageService _imageService;
 
-        public GoodieService(GoodieRepository goodieRepository, GoodieTypeRepository goodieTypeRepository)
+        public GoodieService(GoodieRepository goodieRepository, GoodieTypeRepository goodieTypeRepository, ImageService imageService)
         {
             _goodieRepository = goodieRepository;
             _goodieTypeRepository = goodieTypeRepository;
+            _imageService = imageService;
         }
 
-        public void Add(Goodie goodie, int idType)
+        public void Add(Goodie goodie, int idType, IFormFile? image)
         {
             GoodieType? type = _goodieTypeRepository.GetOne(idType);
 
@@ -27,6 +30,11 @@ namespace PIDJunior.BLL.Services
                 throw new GoodieTypeNotFoundException();
 
             goodie.Type = type;
+
+            if(image != null)
+            {
+                goodie.ImagePath = _imageService.Save(image, "goodie", goodie.EAN);
+            }
 
             _goodieRepository.Add(goodie);
         }
