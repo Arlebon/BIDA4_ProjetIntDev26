@@ -1,5 +1,5 @@
-import { seriesDetails } from '@models/series';
-import { authorDetails } from '@models/author';
+import { SeriesDetails } from '@models/series';
+import { AuthorDetails } from '@models/author';
 import { GenreDetails } from '@models/genre';
 
 export interface MangaDetailsAdminModel {
@@ -14,7 +14,7 @@ export interface MangaDetailsAdminModel {
   summary: string;
   volume: string;
   releaseDate: string;
-  series: seriesDetails;
-  authors: authorDetails[];
+  series: SeriesDetails;
+  authors: AuthorDetails[];
   genres: GenreDetails[];
 }

@@ -1,1 +1,118 @@
-<p>goodie-create-page works!</p>
+<form [formGroup]="goodieForm">
+    <div class="mt-6 flex flex-column gap-4 justify-content-center align-items-center">
+        <div class="flex w-full gap-3">
+            <div class="w-full">
+                <p-float-label class="mt-2 w-full" variant="in">
+                    <input pInputText class="w-full surface-500 border-primary text-primary" id="name" type="text" autocomplete="off" maxlength="255" [formControl]="name">
+                    <label class="text-primary" for="name">Nom</label>
+                </p-float-label>
+                @if(name.touched && name.getError('required')) {
+                    <p class="ml-2 mt-2 text-primary">Nom requis</p>
+                }
+            </div>
+            <div class="w-full">
+                <p-float-label class="mt-2 w-full" variant="in">
+                    <input pInputText class="w-full surface-500 border-primary text-primary" id="ean" type="text" autocomplete="off" maxlength="255" [formControl]="ean">
+                    <label class="text-primary" for="ean">EAN</label>
+                </p-float-label>
+                @if(ean.touched && ean.getError('required')) {
+                    <p class="ml-2 mt-2 text-primary">EAN requis</p>
+                }
+                @if(ean.touched && ean.getError('pattern')) {
+                    <p class="ml-2 mt-2 text-primary">EAN doit contenir exactement 13 chiffres</p>
+                }
+            </div>
+        </div>
+        <div class="flex flex-column w-full">
+            <p-float-label class="mt-2 w-full" variant="in">
+                <input pInputText class="w-full surface-500 border-primary text-primary" id="description" type="text" autocomplete="off" maxlength="255" [formControl]="description">
+                <label class="text-primary" for="description">Description</label>
+            </p-float-label>
+            @if(description.touched && description.getError('required')) {
+                <p class="ml-2 mt-2 text-primary">Description requise</p>
+            }
+        </div>
+        <div class="flex w-full gap-3">
+            <div class="w-full">
+                <p-float-label class="mt-2 w-full" variant="in">
+                    <p-inputnumber class="w-full" inputStyleClass="w-full surface-500 border-primary text-primary"
+                        inputId="priceVat"
+                        [formControl]="priceVat"
+                        [min]="0"
+                        [minFractionDigits]="2"
+                        [maxFractionDigits]="2"
+                        mode="currency"
+                        currency="EUR"
+                        locale="fr-BE"
+                    />
+                    <label class="text-primary" for="priceVat">Prix TTC</label>
+                </p-float-label>
+                @if(priceVat.touched && priceVat.getError('required')) {
+                    <p class="ml-2 mt-2 text-primary">Prix requis</p>
+                }
+            </div>
+            <div class="w-full">
+                <p-float-label class="mt-2 w-full" variant="in">
+                    <p-inputnumber class="w-full" inputStyleClass="w-full surface-500 border-primary text-primary"
+                        inputId="quantity"
+                        [formControl]="quantity"
+                        [min]="0"
+                    />
+                    <label class="text-primary" for="quantity">Quantité</label>
+                </p-float-label>
+                @if(quantity.touched && quantity.getError('required')) {
+                    <p class="ml-2 mt-2 text-primary">Quantité requise</p>
+                }
+            </div>
+        </div>
+        <div class="flex w-full gap-3">
+            <div class="w-full">
+                <div class="flex align-items-center gap-2 mt-3">
+                    <p-checkbox
+                        [formControl]="discountValueEnabled"
+                        [binary]="true"
+                        inputId="discountValueEnabled"
+                    />
+                    <label for="discountValueEnabled">Activer une promotion</label>
+                </div>
+                <p-float-label class="mt-2 w-full" variant="in">
+                    <p-inputnumber class="w-full" inputStyleClass="w-full surface-500 border-primary text-primary"
+                        inputId="discountValue"
+                        [formControl]="discountValue"
+                        [min]="0"
+                        [class.opacity-20]="discountValue.disabled"
+                        [class.cursor-not-allowed]="discountValue.disabled"
+                    />
+                    <label class="text-primary" for="discountValue">Promotion (en %)</label>
+                </p-float-label>
+                @if(discountValue.touched && discountValue.getError('required')) {
+                    <p class="ml-2 mt-2 text-primary">Promotion requise en %</p>
+                }
+            </div>
+            <div class="w-full">
+                <div class="flex align-items-center gap-2 mt-3">
+                    <p-checkbox
+                        [formControl]="stockAlertEnabled"
+                        [binary]="true"
+                        inputId="stockAlertEnabled"
+                    />
+                    <label for="stockAlertEnabled">Activer une alerte sur le stock</label>
+                </div>
+                <p-float-label class="mt-2 w-full" variant="in">
+                    <p-inputnumber class="w-full" inputStyleClass="w-full surface-500 border-primary text-primary"
+                        inputId="stockAlert"
+                        [formControl]="stockAlert"
+                        [min]="0"
+                        [class.opacity-20]="stockAlert.disabled"
+                        [class.cursor-not-allowed]="stockAlert.disabled"
+                    />
+                    <label class="text-primary" for="stockAlert">Alerte sur le stock</label>
+                </p-float-label>
+                @if(stockAlert.touched && stockAlert.getError('required')) {
+                    <p class="ml-2 mt-2 text-primary">Alerte sur le stock requise</p>
+                }
+            </div>
+        </div>
+        <button class="w-auto mt-4 py-2 text-primary-50" pButton [disabled]="goodieForm.invalid" [raised]="true" type="button" type="submit">Ajouter</button>
+    </div>
+</form>

@@ -44,6 +44,9 @@ pcRowPerPageDropdown: { root: { class: 'surface-700' }, overlay: { class: 'surfa
                             @case ('percent') {
                                 {{ row[col.field] }}%
                             }
+                            @case ('list') {
+                                {{ row[col.field].join(', ') }}
+                            }
                             @default {
                                 {{ row[col.field] }}
                             }

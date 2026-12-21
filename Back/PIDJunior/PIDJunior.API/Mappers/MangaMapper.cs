@@ -20,6 +20,7 @@ namespace PIDJunior.API.Mappers
                 Summary = form.Summary,
                 Volume = form.Volume,
                 SeriesFinished = form.SeriesFinished,
+                Active = true,
             };
         }
 

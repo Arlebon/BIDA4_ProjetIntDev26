@@ -17,9 +17,6 @@ namespace PIDJunior.API.DTOs.GoodieDTO
         [Length(13, 13)]
         public string EAN { get; set; } = null!;
 
-        [Required]
-        [Range(0, Double.MaxValue)]
-        public decimal PriceExVAT { get; set; }
 
         [Required]
         [Range(0, Double.MaxValue)]
@@ -30,16 +27,13 @@ namespace PIDJunior.API.DTOs.GoodieDTO
         public int Quantity { get; set; }
 
         [Range(0, Int32.MaxValue)]
-        public int StockAlert { get; set; }
+        public int? StockAlert { get; set; }
 
         [Range (0, 100)]
-        public int DiscountValue { get; set; }
+        public int? DiscountValue { get; set; }
 
-        [Required]
-        public string ImagePath { get; set; } = null!;
+        public string? ImagePath { get; set; } = null!;
 
-        [Required]
-        public bool Active { get; set; }
 
         [Required]
         public int IdType { get; set; }

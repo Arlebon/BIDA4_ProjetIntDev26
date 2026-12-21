@@ -7,5 +7,4 @@ export interface MangaListAdmin {
   priceVAT: number;
   quantity: number;
   discountValue: number | null;
-
 }

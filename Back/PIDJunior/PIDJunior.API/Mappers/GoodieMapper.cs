@@ -1,5 +1,6 @@
 ﻿using PIDJunior.API.DTOs.GoodieDTO;
 using PIDJunior.DL.Entities;
+using System.Net;
 using System.Xml.Linq;
 
 namespace PIDJunior.API.Mappers
@@ -8,18 +9,23 @@ namespace PIDJunior.API.Mappers
     {
         public static Goodie ToGoodie(this GoodieAddDTO form)
         {
+            string imagePath = "";
+
+            if(!string.IsNullOrWhiteSpace(form.ImagePath))
+                imagePath = form.ImagePath;
+
             return new Goodie
             {
                 Name = form.Name,
                 Description = form.Description,
                 EAN = form.EAN,
-                PriceExVAT = form.PriceExVAT,
                 PriceVAT = form.PriceVAT,
+                PriceExVAT = Math.Round(form.PriceVAT / 1.21m, 2),
                 Quantity = form.Quantity,
                 StockAlert = form.StockAlert,
                 DiscountValue = form.DiscountValue,
-                ImagePath = form.ImagePath,
-                Active = form.Active,
+                ImagePath = imagePath,
+                Active = true,
                 ReleaseDate = form.ReleaseDate,
             };
         }

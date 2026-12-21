@@ -32,8 +32,8 @@ export class MangaListAdminPage {
     columns: [
       { field: 'name', header: 'Nom' },
       { field: 'isbn', header: 'ISBN' },
-      { field: 'author', header: 'auteur' },
-      { field: 'genre', header: 'genre' },
+      { field: 'author', header: 'Auteur' },
+      { field: 'genre', header: 'Genre' },
       { field: 'priceVAT', header: 'Prix TTC', pipe: 'currency' },
       { field: 'quantity', header: 'Quantité' },
       { field: 'discountValue', header: 'Promotion', pipe: 'percent' },
