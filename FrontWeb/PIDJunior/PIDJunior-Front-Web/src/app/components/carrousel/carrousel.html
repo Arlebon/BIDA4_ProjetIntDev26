@@ -1,4 +1,4 @@
-<div class="w-10 mx-auto mt-8 mb-16 bg-gray-800">
+<p-card class="w-10 mx-auto mt-8 mb-16 bg-gray-800">
   <p-carousel
     class="block w-full"
     align="center"
@@ -7,7 +7,7 @@
     [autoplayInterval]="7000"
   >
     <p-carousel-content>
-      @for (item of items; track item.id) {
+      @for (item of items(); track item.id) {
         <p-carousel-item>
           <div class="flex justify-content-center w-full">
             <p-card
@@ -65,4 +65,4 @@
       </div>
     </div>
   </p-carousel>
-</div>
+</p-card>

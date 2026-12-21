@@ -14,7 +14,7 @@ namespace PIDJunior.API.Mappers
                 PriceVAT = form.PriceVAT,
                 Quantity = form.Quantity,
                 StockAlert = form.StockAlert,
-                DiscountValue = form.DiscountValue,
+                DiscountValue = form.DiscountValue < 1 ? null : form.DiscountValue,
                 ImagePath = form.ImagePath,
                 ISBN = form.ISBN,
                 Summary = form.Summary,
@@ -68,7 +68,7 @@ namespace PIDJunior.API.Mappers
                 ISBN = manga.ISBN,
                 Name = manga.Series.Name + " Tome " + manga.Volume.ToString(),
                 Author = string.Join(", " , manga.Authors.Select(a => a.Name)),
-                Genre = string.Join(",",manga.Genres.Select(g => g.Name)),
+                Genre = string.Join(", ",manga.Genres.Select(g => g.Name)),
             };
         }
         public static MangaDetailsDTO ToMangaDetails(this Manga manga)
