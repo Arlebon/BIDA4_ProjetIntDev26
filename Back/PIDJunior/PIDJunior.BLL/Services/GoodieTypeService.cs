@@ -24,9 +24,9 @@ namespace PIDJunior.BLL.Services
             _goodieTypeRepository.Add(type);
         }
 
-        public List<GoodieType> GetAll()
+        public List<GoodieType> GetAll(string? filter)
         {
-            return _goodieTypeRepository.GetAll().ToList();
+            return _goodieTypeRepository.GetAll(filter).ToList();
         }
     }
 }

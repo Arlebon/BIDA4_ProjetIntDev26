@@ -1,0 +1,50 @@
+﻿using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace PIDJunior.BLL.Services
+{
+    public class ImageService
+    {
+        private readonly IWebHostEnvironment _webHostEnvironment;
+
+        public ImageService(IWebHostEnvironment webHostEnvironment)
+        {
+            _webHostEnvironment = webHostEnvironment;
+        }
+
+        private static readonly List<string> AllowExtensions = new List<string>()
+        {
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".webp",
+        };
+
+        public string Save(IFormFile file, string productType, string ean)
+        {
+            if (file.Length > 5 * 1024 * 1024)
+                throw new InvalidDataException("Image trop volumineuse");
+
+            string extension = Path.GetExtension(file.FileName).ToLower();
+
+            if (!AllowExtensions.Contains(extension))
+                throw new InvalidDataException("Extension de fichier non autorisée");
+
+            string uploadsPath = Path.Combine(_webHostEnvironment.WebRootPath, "uploads", productType);
+
+            Directory.CreateDirectory(uploadsPath);
+
+            string fileName = $"{ean}{extension}";
+            string filePath = Path.Combine(uploadsPath, fileName);
+
+            Stream stream = new FileStream(filePath, FileMode.CreateNew);
+
+            file.CopyTo(stream);
+
+            return $"/uploads/{productType}/{fileName}";
+        }
+    }
+}
