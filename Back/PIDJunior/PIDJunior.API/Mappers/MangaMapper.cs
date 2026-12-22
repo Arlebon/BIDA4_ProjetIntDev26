@@ -90,5 +90,18 @@ namespace PIDJunior.API.Mappers
                 Series = manga.Series,
             };
         }
+        public static MangaCarrouselDTO ToMangaCarrouselDTO(this Manga manga)
+        {
+            return new MangaCarrouselDTO
+            {
+                id = manga.Id,
+                titre = manga.Series.Name + ", " + manga.Volume,
+                description = manga.Summary,
+                price = manga.PriceVAT,
+                imagePath = manga.ImagePath,
+                authors = manga.Authors.Select(a => a.ToAuthorListDTO()).ToList(),
+                genres = manga.Genres.Select(g=> g.ToGenreListDTO()).ToList(),
+            };
+        }
     }
 }

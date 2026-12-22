@@ -1,0 +1,65 @@
+<p-card class="w-8 mx-auto mt-4 mb-16 p-1  shadow-4 surface-700">
+  <p-carousel
+    class="blockdis w-full"
+    align="center"
+    [loop]="true"
+    [slidesPerPage]="1"
+    [autoplayInterval]="7000"
+  >
+    <div class="flex diplay-row">
+      <button
+        pButton
+        pCarouselPrev
+        type="button"
+        class="p-button-rounded p-button-text px-4 m-3 hover:bg-primary-300"
+        aria-label="Précédent">
+        <svg data-p-icon="chevron-left"></svg>
+      </button>
+      <p-carousel-content>
+        @for (item of items(); track item.id) {
+          <p-carousel-item>
+            <p-card class="w-full mx-auto bg-primary-800  shadow5 p-2">
+              <div class="flex flex-row gap-4">
+                <div class="w-14rem flex-shrink-0">
+                  <img
+                    src="{{ item.imagePath }}"
+                    alt="Couverture"
+                    class="block w-full h-full object-cover border-round-lg"
+                  />
+                </div>
+                <div class="flex flex-column overflow-hidden  w-full surface-600 border-round p-2 shadow-5 ">
+                  <h3 class="text-xl font-bold mb-5 text-right flex-shrink-0 ">
+                    {{ item.titre }}
+                  </h3>
+                  <p class="my-4 mb-0 text-left flex-grow-1 ">
+                    {{ item.description }}
+                  </p>
+                  <div class="mt-auto flex-shrink-0 ">
+                    <p class=" text-left ">
+                      {{ getAuthors(item.authors) }}
+                    </p>
+                    <p class="text-left ">
+                      {{ getGenres(item.genres) }}
+                    </p>
+                    <p class="text-left ">
+                      Prix : {{ item.price }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </p-card>
+          </p-carousel-item>
+        }
+      </p-carousel-content>
+      <button
+        pButton
+        pCarouselNext
+        type="button"
+        class="p-button-rounded p-button-text px-4 m-3 hover:bg-primary-300"
+        aria-label="Suivant">
+        <svg data-p-icon="chevron-right"></svg>
+      </button>
+    </div>
+    <p-carousel-indicators></p-carousel-indicators>
+  </p-carousel>
+</p-card>

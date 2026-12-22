@@ -32,18 +32,24 @@ namespace PIDJunior.BLL.Services
         {
             Series? series = _seriesRepository.GetOne(seriesId) ?? throw new SeriesNotFoundException();
             List<Author> authors = authorsId.Select(x => _authorRepository.GetOne(x)!).ToList();
+
             if (authors.Count == 0 || authors.Any(a => a == null))
                 throw new AuthorNotFoundException();
+
             List<Genre> genres = genresId.Select(x => _genreRepository.GetOne(x)!).ToList();
             if (genres.Count == 0 || genres.Any(g => g == null))
                 throw new GenreNotFoundException();
+
             if (!Regex.IsMatch(m.ISBN, $"^\\d{13}$"))
                 throw new ArgumentException();
+
             if (_mangaRepository.ExistByISBN(m))
                 throw new MangaAlreadyExistsException();
+
             m.Authors = authors;
             m.Series = series;
             m.Genres = genres;
+
             _mangaRepository.Add(m);
         }
         public Manga GetOne(int id)
@@ -84,6 +90,11 @@ namespace PIDJunior.BLL.Services
         {
             var (series, volume) = ExtractSeriesAndVolume(name);
             return _mangaRepository.GetCountAdmin(series, isbn, volume, active);
+        }
+        //Retourne la liste des nouveaux manga.
+        public List<Manga> GetMangaCarrousel()
+        {
+            return _mangaRepository.GetMangaCarrousel();
         }
 
         //Sert a extraire la series et le volume d'un string envoyer

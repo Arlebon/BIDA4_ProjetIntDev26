@@ -5,6 +5,7 @@ import { PaginatedList } from '@models/common';
 import { environment } from '@env/environment';
 import { GoodieDetailsAdmin, MangaDetailsAdminModel } from '@models/admin';
 import { MangaDetailsAdminPage } from '../features/admin/manga/pages/manga-details-admin-page/manga-details-admin-page';
+import { CarrouselMangaItem } from '@models/manga';
 
 
 @Service()
@@ -44,4 +45,10 @@ export class MangaService{
     );
   }
 
+
+  getCarrouselItem() {
+    return this._httpClient.get<CarrouselMangaItem[]>(
+      environment.apiUrl + `api/Manga/Carrousel`,
+    );
+  }
 }
