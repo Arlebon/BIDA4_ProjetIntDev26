@@ -17,9 +17,9 @@ namespace PIDJunior.API.Mappers
                 PriceExVAT = Math.Round(form.PriceVAT / 1.21m, 2),
                 Quantity = form.Quantity,
                 StockAlert = form.StockAlert,
-                DiscountValue = form.Discound,
+                DiscountValue = form.DiscountValue,
                 ImagePath = "",
-                Active = form.Active,
+                Active = true,
                 ReleaseDate = form.ReleaseDate,
             };
         }

@@ -6,6 +6,7 @@ using PIDJunior.BLL.Exceptions.Goodie;
 using PIDJunior.BLL.Exceptions.GoodieType;
 using PIDJunior.DAL.Repositories;
 using PIDJunior.DL.Entities;
+using PIDJunior.BLL.Exceptions.Common;
 
 namespace PIDJunior.BLL.Services
 {
@@ -28,14 +29,15 @@ namespace PIDJunior.BLL.Services
 
             if (type == null)
                 throw new GoodieTypeNotFoundException();
+
             if (!Regex.IsMatch(goodie.EAN, $"^\\d{13}$"))
-                throw new ArgumentException();
+                throw new RegexBadRequestException();
 
             goodie.Type = type;
 
             if(image != null)
             {
-                goodie.ImagePath = _imageService.Save(image, "goodie", goodie.EAN);
+                goodie.ImagePath = _imageService.Save(image, "goodies", goodie.EAN);
             }
 
             _goodieRepository.Add(goodie);
