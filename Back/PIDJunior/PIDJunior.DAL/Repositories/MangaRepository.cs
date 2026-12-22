@@ -147,7 +147,6 @@ namespace PIDJunior.DAL.Repositories
                 .Include(m => m.Genres)
                 .ToList();
         }
-
     }
 
 }

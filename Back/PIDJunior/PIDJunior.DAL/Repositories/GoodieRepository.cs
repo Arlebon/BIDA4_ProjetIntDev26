@@ -41,6 +41,29 @@ namespace PIDJunior.DAL.Repositories
                 .Take(limit)
                 .ToList();
         }
+        public List<Goodie> GetGoodieCarrousel()
+        {
+            DateOnly dateLimit = DateOnly.FromDateTime(DateTime.Now.AddDays(-30));
+
+            IQueryable<Goodie> query = _set
+                .Where(m => m.Active);
+
+            var newManga = query
+                .Where(m => m.ReleaseDate >= dateLimit)
+                .OrderByDescending(m => m.ReleaseDate);
+
+            if (newManga.Take(5).Count() < 5)
+            {
+                return query
+                    .OrderByDescending(m => m.ReleaseDate)
+                    .Take(5)
+                    .Include(m => m.Type)
+                    .ToList();
+            }
+            return newManga
+                .Include(m => m.Type)
+                .ToList();
+        }
 
         public int GetCount(string? name, string? ean , bool active)
         {

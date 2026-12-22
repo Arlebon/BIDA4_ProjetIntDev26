@@ -5,6 +5,6 @@ export interface CarrouselGoodieItem {
   titre: string;
   description: string;
   price: string;
-  url: string;
-  goodieType: GoodieTypeDetails;
+  imagePath: string;
+  goodietype: GoodieTypeDetails;
 }

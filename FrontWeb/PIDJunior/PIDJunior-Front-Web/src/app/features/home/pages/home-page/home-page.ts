@@ -1,14 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
-import { CarrouselMangaComponent } from '@features/manga/carrousel-manga/carrousel-manga';
 import { CarrouselMangaItem} from '@models/manga';
 import { MangaService } from '@services/manga-service';
 import { GoodieService } from '@services/goodie-service';
 import { CarrouselGoodieComponent} from '@features/goodies/carrousel-goodie/carrousel-goodie';
 import { CarrouselGoodieItem } from '@models/goodie';
+import { CarrouselMangaComponent } from '@features/manga/carrousel-manga/carrousel-manga';
 
 @Component({
   selector: 'app-home',
-  imports: [CarrouselMangaComponent, CarrouselGoodieComponent, CarrouselGoodieComponent],
+  imports: [CarrouselGoodieComponent, CarrouselMangaComponent],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
@@ -22,9 +22,9 @@ export class HomeComponent {
     this._mangaService.getCarrouselItem().subscribe((data) => {
       this.mangaCarrousel.set(data);
     });
-   /* this._goodieService.getCarrouselitem().subscribe((data) => {
+    this._goodieService.getCarrouselitem().subscribe((data) => {
       this.goodieCarrousel.set(data);
-    });*/
+    });
   }
   /*actualites: CarrouselMangaItem[] = [
     {

@@ -3,7 +3,6 @@ import { inject, Service } from '@angular/core';
 import { environment } from '@env/environment';
 import { GoodieCreate, GoodieDetailsAdmin, GoodieListAdmin } from '@models/admin';
 import { PaginatedList } from '@models/common';
-import { CarrouselMangaItem } from '@models/manga';
 import { CarrouselGoodieItem } from '@models/goodie';
 
 @Service()
@@ -72,7 +71,7 @@ export class GoodieService {
 
   getCarrouselitem() {
     return this._httpClient.get<CarrouselGoodieItem[]>(
-      environment.apiUrl + `api/Manga/Carrousel`,
+      environment.apiUrl + `api/Goodie/Carrousel`,
     );
   }
 }

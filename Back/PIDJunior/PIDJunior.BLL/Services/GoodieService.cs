@@ -103,5 +103,10 @@ namespace PIDJunior.BLL.Services
             }
             _goodieRepository.Update(goodie);
         }
+
+        public List<Goodie> GetGoodieCarrousel()
+        {
+            return _goodieRepository.GetGoodieCarrousel();
+        }
     }
 }
