@@ -29,7 +29,7 @@ namespace PIDJunior.API.DTOs.GoodieDTO
         [Range(0, Int32.MaxValue)]
         public int? StockAlert { get; set; }
 
-        [Range (0, 100)]
+        [Range (1, 100)]
         public int? DiscountValue { get; set; }
 
         public IFormFile? Image { get; set; } = null!;

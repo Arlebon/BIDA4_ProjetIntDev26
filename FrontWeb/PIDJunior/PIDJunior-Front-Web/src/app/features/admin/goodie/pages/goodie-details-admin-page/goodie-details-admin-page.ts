@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { getImageUrl } from '@core/utils';
 import { GoodieDetailsAdmin } from '@models/admin';
 import { GoodieService } from '@services/goodie-service';
@@ -8,7 +8,7 @@ import { Card } from 'primeng/card';
 import { ButtonDirective } from 'primeng/button';
 
 @Component({
-  imports: [Card, CurrencyPipe, DatePipe, ButtonDirective],
+  imports: [Card, CurrencyPipe, DatePipe, ButtonDirective, RouterLink],
   selector: 'app-goodie-details-admin-page',
   styleUrl: './goodie-details-admin-page.scss',
   templateUrl: './goodie-details-admin-page.html',

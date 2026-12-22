@@ -30,7 +30,7 @@ namespace PIDJunior.BLL.Services
             if (type == null)
                 throw new GoodieTypeNotFoundException();
 
-            if (!Regex.IsMatch(goodie.EAN, $"^\\d{13}$"))
+            if (!Regex.IsMatch(goodie.EAN, @"^\d{13}$"))
                 throw new RegexBadRequestException();
 
             goodie.Type = type;
@@ -90,7 +90,7 @@ namespace PIDJunior.BLL.Services
             _goodieRepository.Update(goodie);
         }
 
-        public void Update(Goodie goodie, int idType)
+        public void Update(Goodie goodie, int idType, IFormFile? image)
         {
             if (goodie.Type.Id != idType)
             {
@@ -99,8 +99,17 @@ namespace PIDJunior.BLL.Services
                 if (type == null)
                     throw new GoodieTypeNotFoundException();
 
+
                 goodie.Type = type;
             }
+
+            if (image != null)
+            {
+                _imageService.Delete(goodie.ImagePath, "goodies");
+
+                goodie.ImagePath = _imageService.Save(image, "goodies", goodie.EAN);
+            }
+
             _goodieRepository.Update(goodie);
         }
     }

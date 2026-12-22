@@ -91,7 +91,7 @@ namespace PIDJunior.API.Controllers
         }
 
         [HttpPatch("Update/{id}")]
-        public ActionResult Update([FromRoute] int id, [FromBody] GoodieUpdateDTO form)
+        public ActionResult Update([FromRoute] int id, [FromForm] GoodieUpdateDTO form)
         {
             if (!ModelState.IsValid)
                 return BadRequest();
@@ -100,7 +100,7 @@ namespace PIDJunior.API.Controllers
 
             goodie.MergeGoodieUpdateDTO(form);
 
-            _goodieService.Update(goodie, form.IdType);
+            _goodieService.Update(goodie, form.IdType, form.Image);
 
             return Ok();
         }

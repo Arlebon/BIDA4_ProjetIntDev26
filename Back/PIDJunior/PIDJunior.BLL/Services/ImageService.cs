@@ -44,7 +44,22 @@ namespace PIDJunior.BLL.Services
 
             file.CopyTo(stream);
 
+            stream.Dispose();
+
             return $"/uploads/{productType}/{fileName}";
+        }
+
+        public void Delete(string imagePath, string productType)
+        {
+            if(imagePath.StartsWith("/uploads"))
+            {
+                string fileName = Path.GetFileName(imagePath);
+
+                string filePath = Path.Combine(_webHostEnvironment.WebRootPath, "uploads", productType, fileName);
+
+                if(File.Exists(filePath))
+                    File.Delete(filePath);
+            }
         }
     }
 }

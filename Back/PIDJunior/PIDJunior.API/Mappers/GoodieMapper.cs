@@ -96,8 +96,8 @@ namespace PIDJunior.API.Mappers
             goodie.PriceExVAT = Math.Round(goodie.PriceVAT / 1.21m, 2);
             goodie.Quantity = form.Quantity;
             goodie.StockAlert = form.StockAlert;
-            goodie.DiscountValue = form.DiscountValue < 1 ? null : form.DiscountValue;
-            goodie.ImagePath = form.ImagePath;
+            goodie.DiscountValue = form.DiscountValue;
+            //goodie.ImagePath = form.ImagePath;
             goodie.ReleaseDate = form.ReleaseDate;
             
             return goodie;

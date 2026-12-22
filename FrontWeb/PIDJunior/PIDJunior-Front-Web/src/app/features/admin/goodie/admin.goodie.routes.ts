@@ -15,4 +15,9 @@ export const routes: Routes = [
         (c) => c.GoodieDetailsAdminPage,
       ),
   },
+  {
+    path: 'update/:id',
+    loadComponent: () =>
+      import('./pages/goodie-update-page/goodie-update-page').then((c) => c.GoodieUpdatePage),
+  },
 ];

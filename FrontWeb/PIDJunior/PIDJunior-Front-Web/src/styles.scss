@@ -38,6 +38,14 @@ a:focus-visible {
     object-fit: contain;
 }
 
+.img-preview {
+    max-width: 10rem;
+    min-width: 10rem;
+    width: 10rem;
+    height: auto;
+    object-fit: contain;
+}
+
 .p-inputtext {
     background-clip: padding-box !important;
     border-radius: 6px !important;

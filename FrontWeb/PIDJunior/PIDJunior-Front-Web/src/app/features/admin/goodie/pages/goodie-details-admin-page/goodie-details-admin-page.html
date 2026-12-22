@@ -43,7 +43,7 @@
                     </div>
                 </div>
                 <div class="flex justify-content-between">
-                    <button pButton [raised]="true">Modifier</button>
+                    <button pButton [routerLink]="['/admin/goodie/update/', goodie.id]" [raised]="true">Modifier</button>
                     <button pButton [raised]="true">Changer statut</button>
                     <button pButton [raised]="true">Retour liste</button>
                 </div>

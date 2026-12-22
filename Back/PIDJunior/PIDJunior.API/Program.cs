@@ -11,6 +11,8 @@ using PIDJunior.BLL.Services;
 using PIDJunior.DAL.Database;
 using PIDJunior.DAL.Database.Seeders;
 using PIDJunior.DAL.Repositories;
+using Microsoft.AspNetCore.Localization;
+using System.Globalization;
 
 namespace PIDJunior.API
 {
@@ -167,6 +169,14 @@ namespace PIDJunior.API
 
             app.UseStaticFiles();
 
+            var culture = new CultureInfo("en-US");
+
+            app.UseRequestLocalization(new RequestLocalizationOptions
+            {
+                DefaultRequestCulture = new RequestCulture(culture),
+                SupportedCultures = [culture],
+                SupportedUICultures = [culture]
+            });
 
             app.MapControllers();
 
