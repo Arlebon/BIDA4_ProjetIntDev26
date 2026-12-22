@@ -12,8 +12,8 @@ using PIDJunior.DAL.Database;
 namespace PIDJunior.DAL.Migrations
 {
     [DbContext(typeof(PIDJuniorContext))]
-    [Migration("20261213205748_Change orderState on orderStatus")]
-    partial class ChangeorderStateonorderStatus
+    [Migration("20261221235343_Init")]
+    partial class Init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
