@@ -71,6 +71,7 @@ export class GoodieService {
     return this._httpClient.get<CarrouselGoodieItem[]>(
       environment.apiUrl + `api/Goodie/Carrousel`,
     );
+  }
 
     update(goodie: GoodieUpdate, id: number) {
     const formData: FormData = new FormData();
@@ -101,5 +102,5 @@ export class GoodieService {
       formData,
     );
   }
-  }
 }
+
