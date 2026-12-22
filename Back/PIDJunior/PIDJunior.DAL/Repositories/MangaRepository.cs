@@ -53,18 +53,24 @@ namespace PIDJunior.DAL.Repositories
         public List<Manga> GetAll(int page,int limit ,string? author,string?isbn, string? genre,string?series,string?volume , bool active)
         {
             IQueryable<Manga> query = _set.AsQueryable();
+
             if (!string.IsNullOrWhiteSpace(author))
                 query = query.Where(m =>
                     m.Authors.Any(a => a.Name.ToUpper().Contains(author.ToUpper())));
+
             if (!string.IsNullOrWhiteSpace(genre))
                 query = query.Where(m =>
                     m.Genres.Any(g => g.Name.ToUpper().Contains(genre.ToUpper())));
+
             if (!string.IsNullOrWhiteSpace(series))
                 query = query.Where(m =>m.Series.Name.ToUpper().Contains(series.ToUpper()));
+
             if (!string.IsNullOrWhiteSpace(volume))
                 query = query.Where(m => m.Volume.Contains(volume));
+
             if (!string.IsNullOrWhiteSpace(isbn))
                 query = query.Where(m => m.ISBN.ToUpper().Contains(isbn.ToUpper()));
+
             return query
                 .Include(m => m.Authors)
                 .Include(m => m.Genres)
@@ -81,16 +87,21 @@ namespace PIDJunior.DAL.Repositories
             IQueryable<Manga> query = _set.AsQueryable();
             if (!string.IsNullOrWhiteSpace(series))
                 query = query.Where(g => g.Series.Name.ToUpper().Contains(series.ToUpper()));
+
             if (!string.IsNullOrWhiteSpace(isbn))
                 query = query.Where(g => g.ISBN.ToUpper().Contains(isbn.ToUpper()));
+
             if (!string.IsNullOrWhiteSpace(author))
                 query = query.Where(m =>
                     m.Authors.Any(a => a.Name.ToUpper().Contains(author.ToUpper())));
+
             if (!string.IsNullOrWhiteSpace(genre))
                 query = query.Where(m =>
                     m.Genres.Any(g => g.Name.ToUpper().Contains(genre.ToUpper())));
+
             if (!string.IsNullOrWhiteSpace(volume))
                 query = query.Where(g => g.Volume.ToUpper().Contains(volume.ToUpper()));
+
             query = query.Where(g => g.Active == active);
             return query.Count();
         }
@@ -99,12 +110,43 @@ namespace PIDJunior.DAL.Repositories
             IQueryable<Manga> query = _set.AsQueryable();
             if (!string.IsNullOrWhiteSpace(name))
                 query = query.Where(g => g.Series.Name.ToUpper().Contains(name.ToUpper()));
+
             if (!string.IsNullOrWhiteSpace(isbn))
                 query = query.Where(g => g.ISBN.ToUpper().Contains(isbn.ToUpper()));
+
             if (!string.IsNullOrWhiteSpace(volume))
                 query = query.Where(g => g.Volume.ToUpper().Contains(volume.ToUpper()));
+
             query = query.Where(g => g.Active == active);
             return query.Count();
         }
+        public List<Manga> GetMangaCarrousel()
+        {
+            DateOnly dateLimit = DateOnly.FromDateTime(DateTime.Now.AddDays(-30));
+
+            IQueryable<Manga> query = _set
+                .Where(m => m.Active);
+
+            var newManga = query
+                .Where(m => m.ReleaseDate >= dateLimit)
+                .OrderByDescending(m => m.ReleaseDate);
+
+            if (newManga.Take(5).Count() < 5)
+            {
+                return query
+                    .OrderByDescending(m => m.ReleaseDate)
+                    .Take(5)
+                    .Include(m => m.Series)
+                    .Include(m => m.Authors)
+                    .Include(m => m.Genres)
+                    .ToList();
+            }
+            return newManga
+                .Include(m => m.Series)
+                .Include(m => m.Authors)
+                .Include(m => m.Genres)
+                .ToList();
+        }
     }
+
 }

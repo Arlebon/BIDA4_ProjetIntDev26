@@ -102,5 +102,18 @@ namespace PIDJunior.API.Mappers
             
             return goodie;
         }
+
+        public static GoodieCarrouselDTO ToGoodieCarrousel(this Goodie goodie)
+        {
+            return new GoodieCarrouselDTO
+            {
+                id = goodie.Id,
+                titre = goodie.Name,
+                description = goodie.Description,
+                price = goodie.PriceVAT,
+                imagePath = goodie.ImagePath,
+                goodietype = goodie.Type.ToGoodieTypeDetailsDTO(),
+            };
+        }
     }
 }

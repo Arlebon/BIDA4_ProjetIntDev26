@@ -75,6 +75,13 @@ namespace PIDJunior.API.Controllers
 
             return Ok(list);
         }
+        [HttpGet("Carrousel")]
+        public ActionResult GetCarrousel()
+        {
+            List<MangaCarrouselDTO> mangas = _mangaService.GetMangaCarrousel().Select(g => g.ToMangaCarrouselDTO()).ToList();
+
+            return Ok(mangas);
+        }
         [HttpPut("Change-Active-Status/{id}")]
         public ActionResult ChangeActiveStatus([FromRoute] int id)
         {

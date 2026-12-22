@@ -3,6 +3,7 @@ import { inject, Service } from '@angular/core';
 import { environment } from '@env/environment';
 import { GoodieCreate, GoodieDetailsAdmin, GoodieListAdmin, GoodieUpdate } from '@models/admin';
 import { PaginatedList } from '@models/common';
+import { CarrouselGoodieItem } from '@models/goodie';
 
 @Service()
 export class GoodieService {
@@ -66,8 +67,12 @@ export class GoodieService {
 
     return this._httpClient.post<GoodieCreate>(environment.apiUrl + 'api/Goodie/Add', formData);
   }
+    getCarrouselitem() {
+    return this._httpClient.get<CarrouselGoodieItem[]>(
+      environment.apiUrl + `api/Goodie/Carrousel`,
+    );
 
-  update(goodie: GoodieUpdate, id: number) {
+    update(goodie: GoodieUpdate, id: number) {
     const formData: FormData = new FormData();
 
     formData.append('Name', goodie.name);
@@ -95,5 +100,6 @@ export class GoodieService {
       environment.apiUrl + 'api/Goodie/Update/' + id,
       formData,
     );
+  }
   }
 }

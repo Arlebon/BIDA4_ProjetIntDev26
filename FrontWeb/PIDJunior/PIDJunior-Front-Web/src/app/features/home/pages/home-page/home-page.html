@@ -1,18 +1,18 @@
-<div class="container mx-auto p-6">
-  <h1 class="text-3xl font-bold mb-8 text-center">
-    Nouveauté
+<div class=" mx-auto">
+  <<h1 class ="text-center">
+    Nouveauté Manga
   </h1>
-  <app-carrousel
+ <app-carrousel-manga
     titreSection="Nos actualités"
-    [items]="actualites"
+    [items]="mangaCarrousel()"
   />
-
- <!-- <app-carrousel
+  <h1 class ="text-center">
+    Nouveauté Goodies
+  </h1>
+ <app-carrousel-goodie
     titreSection="Nos services"
-    [items]="services">
-  </app-carrousel>
-
-  <app-carrousel
+    [items]="goodieCarrousel()"/>
+<!-- <app-carrousel
     titreSection="Nos projets"
     [items]="projets">
   </app-carrousel>
