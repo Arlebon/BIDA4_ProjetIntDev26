@@ -12,6 +12,7 @@ import { GoodieTypeService } from '@services/goodie-type-service';
 import { GoodieTypeList } from '@models/goodie-type';
 import { GoodieService } from '@services/goodie-service';
 import { Router } from '@angular/router';
+import { MessageDialog } from '@components/index';
 
 @Component({
   imports: [
@@ -24,6 +25,7 @@ import { Router } from '@angular/router';
     DatePickerModule,
     AutoCompleteModule,
     FileUploadModule,
+    MessageDialog,
   ],
   selector: 'app-goodie-create-page',
   styleUrl: './goodie-create-page.scss',
@@ -62,6 +64,10 @@ export class GoodieCreatePage {
     goodieType: this.goodieType,
     image: this.image,
   });
+
+  dialogTitle = signal<string>('Ajout réussi');
+  dialogMessage = signal<string>('Le goodie a bien été ajouté');
+  dialogVisible = signal<boolean>(false);
 
   constructor() {
     this.discountValue.disable();
@@ -131,9 +137,14 @@ export class GoodieCreatePage {
         })
         .subscribe({
           next: () => {
-            this._router.navigate(['/admin/goodie']);
+            this.dialogVisible.set(true);
           },
         });
     }
+  }
+
+  onDialogClose() {
+    this.dialogVisible.set(false);
+    this._router.navigate(['/admin/goodie']);
   }
 }

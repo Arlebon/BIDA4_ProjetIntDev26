@@ -14,6 +14,7 @@ import { GoodieService } from '@services/goodie-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { GoodieDetailsAdmin } from '@models/admin';
 import { getImageUrl } from '@core/utils';
+import { MessageDialog } from '@components/index';
 
 @Component({
   imports: [
@@ -26,6 +27,7 @@ import { getImageUrl } from '@core/utils';
     DatePickerModule,
     AutoCompleteModule,
     FileUploadModule,
+    MessageDialog,
   ],
   selector: 'app-goodie-update-page',
   styleUrl: './goodie-update-page.scss',
@@ -71,6 +73,10 @@ export class GoodieUpdatePage implements OnInit {
     goodieType: this.goodieType,
     image: this.image,
   });
+
+  dialogTitle = signal<string>('Modification réussie');
+  dialogMessage = signal<string>('Le goodie a bien été modifié');
+  dialogVisible = signal<boolean>(false);
 
   constructor() {
     this.discountValueEnabled.valueChanges.subscribe((enabled) => {
@@ -181,9 +187,14 @@ export class GoodieUpdatePage implements OnInit {
         )
         .subscribe({
           next: () => {
-            this._router.navigate(['/admin/goodie']);
+            this.dialogVisible.set(true);
           },
         });
     }
+  }
+
+  onDialogClose() {
+    this.dialogVisible.set(false);
+    this._router.navigate(['/admin/goodie']);
   }
 }
