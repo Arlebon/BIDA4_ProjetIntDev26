@@ -30,5 +30,13 @@ namespace PIDJunior.DAL.Repositories
         {
             return _set.FirstOrDefault(u => u.Username == login ||  u.Email == login);
         }
+
+        public List<User> GetAll(int page, int limit)
+        {
+            return _set.OrderBy(u => u.Username)
+                .Skip((page - 1) * limit)
+                .Take(limit)
+                .ToList();
+        }
     }
 }

@@ -50,7 +50,7 @@ export class GoodieService {
     formData.append('PriceVAT', String(goodie.priceVat));
     formData.append('Quantity', String(goodie.quantity));
 
-    if (goodie.stockAlert) {
+    if (goodie.stockAlert !== null) {
       formData.append('StockAlert', String(goodie.stockAlert));
     }
 
@@ -67,13 +67,11 @@ export class GoodieService {
 
     return this._httpClient.post<GoodieCreate>(environment.apiUrl + 'api/Goodie/Add', formData);
   }
-    getCarrouselitem() {
-    return this._httpClient.get<CarrouselGoodieItem[]>(
-      environment.apiUrl + `api/Goodie/Carrousel`,
-    );
+  getCarrouselitem() {
+    return this._httpClient.get<CarrouselGoodieItem[]>(environment.apiUrl + `api/Goodie/Carrousel`);
   }
 
-    update(goodie: GoodieUpdate, id: number) {
+  update(goodie: GoodieUpdate, id: number) {
     const formData: FormData = new FormData();
 
     formData.append('Name', goodie.name);
@@ -82,7 +80,7 @@ export class GoodieService {
     formData.append('PriceVAT', String(goodie.priceVat));
     formData.append('Quantity', String(goodie.quantity));
 
-    if (goodie.stockAlert) {
+    if (goodie.stockAlert !== null) {
       formData.append('StockAlert', String(goodie.stockAlert));
     }
 
@@ -103,4 +101,3 @@ export class GoodieService {
     );
   }
 }
-

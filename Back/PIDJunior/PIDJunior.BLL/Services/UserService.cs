@@ -38,5 +38,15 @@ namespace PIDJunior.BLL.Services
 
             return user;
         }
+
+        public List<User> GetAll(int page, int limit)
+        {
+            return _userRepository.GetAll(page, limit);
+        }
+
+        public int GetCount()
+        {
+            return _userRepository.GetCount();
+        }
     }
 }

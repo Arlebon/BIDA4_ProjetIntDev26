@@ -1,5 +1,4 @@
 import { Component, inject, signal } from '@angular/core';
-import { ListingTable } from '../../../../../components/common/listing-table/listing-table';
 import { TableList } from '@models/common';
 import { TableLazyLoadEvent } from 'primeng/table';
 import { getFilterValue } from '@core/utils';
@@ -10,6 +9,7 @@ import { FormsModule } from '@angular/forms';
 import { ButtonDirective } from 'primeng/button';
 import { GoodieListAdmin } from '@models/admin';
 import { RouterLink } from '@angular/router';
+import { ListingTable } from '@components/common/listing-table/listing-table';
 
 @Component({
   imports: [ListingTable, CardModule, CheckboxModule, FormsModule, ButtonDirective, RouterLink],

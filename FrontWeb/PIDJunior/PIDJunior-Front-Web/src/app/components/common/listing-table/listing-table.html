@@ -47,6 +47,9 @@ pcRowPerPageDropdown: { root: { class: 'surface-700' }, overlay: { class: 'surfa
                             @case ('list') {
                                 {{ row[col.field].join(', ') }}
                             }
+                            @case ('bool') {
+                                {{ row[col.field] ? 'Oui' : 'Non'}}
+                            }
                             @default {
                                 {{ row[col.field] }}
                             }

@@ -15,5 +15,14 @@ namespace PIDJunior.API.Mappers
                 IsAdmin = false,
             };
         }
+
+        public static UserListAdminDTO ToUserListAdmin(this User user)
+        {
+            return new UserListAdminDTO
+            {
+                Username = user.Username,
+                IsAdmin = user.IsAdmin,
+            };
+        }
     }
 }

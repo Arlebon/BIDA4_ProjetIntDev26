@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using PIDJunior.API.DTOs.GenericDTO;
 using PIDJunior.API.DTOs.UserDTO;
 using PIDJunior.API.Mappers;
 using PIDJunior.API.Services;
@@ -44,6 +45,23 @@ namespace PIDJunior.API.Controllers
             string token = _authService.GenerateToken(user);
 
             return Ok(new { token });
+        }
+
+        [HttpGet("Admin/List-Users")]
+        public ActionResult GetAllForAdmin([FromQuery] int page = 1, int limit = 20)
+        {
+            List<UserListAdminDTO> users = _userService.GetAll(page, limit).Select(u => u.ToUserListAdmin()).ToList();
+            int totalItems = _userService.GetCount();
+
+            PaginatedListDTO<UserListAdminDTO> list = new PaginatedListDTO<UserListAdminDTO>
+            {
+                Items = users,
+                CurrentPage = page,
+                TotalItems = totalItems,
+                TotalPages = (int)Math.Ceiling((double)totalItems / 20),
+            };
+
+            return Ok(list);
         }
 
         [HttpGet("test")]
