@@ -1,1 +1,348 @@
-<p>manga-create-page works!</p>
+<form [formGroup]="mangaForm" (ngSubmit)="onSubmit()">
+  <div class="mt-6 flex flex-column gap-4 justify-content-center align-items-center">
+
+    <!-- Série et ISBN -->
+    <div class="flex w-full gap-3">
+      <div class="w-full">
+        <p-float-label class="mt-2 w-full" variant="in">
+          <p-auto-complete
+            class="w-full"
+            inputStyleClass="w-full surface-500 border-primary text-primary"
+            [formControl]="series"
+            (completeMethod)="SerieFilter($event)"
+            [forceSelection]="false"
+            [completeOnFocus]="true"
+            [suggestions]="seriesChoice()"
+            optionLabel="name"
+            delay="400"
+          />
+          <label class="text-primary" for="series">Choisir une série</label>
+        </p-float-label>
+      </div>
+
+      <div class="w-full">
+        <p-float-label class="mt-2 w-full" variant="in">
+          <input
+            pInputText
+            class="w-full surface-500 border-primary text-primary"
+            id="ean"
+            type="text"
+            autocomplete="off"
+            maxlength="255"
+            [formControl]="isbn"
+          >
+          <label class="text-primary" for="ean">ISBN</label>
+        </p-float-label>
+
+        @if (isbn.touched && isbn.getError('required')) {
+          <p class="ml-2 mt-2 text-primary">ISBN requis</p>
+        }
+
+        @if (isbn.touched && isbn.getError('pattern')) {
+          <p class="ml-2 mt-2 text-primary">
+            ISBN doit contenir exactement 13 chiffres
+          </p>
+        }
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="flex flex-column w-full">
+      <p-float-label class="mt-2 w-full" variant="in">
+        <input
+          pInputText
+          class="w-full surface-500 border-primary text-primary"
+          id="description"
+          type="text"
+          autocomplete="off"
+          maxlength="255"
+          [formControl]="summary"
+        >
+        <label class="text-primary" for="description">Description</label>
+      </p-float-label>
+
+      @if (summary.touched && summary.getError('required')) {
+        <p class="ml-2 mt-2 text-primary">Description requise</p>
+      }
+    </div>
+
+    <!-- Prix et quantité -->
+    <div class="flex w-full gap-3">
+      <div class="w-full">
+        <p-float-label class="mt-2 w-full" variant="in">
+          <p-inputnumber
+            class="w-full"
+            inputStyleClass="w-full surface-500 border-primary text-primary"
+            inputId="priceVat"
+            [formControl]="priceVat"
+            [min]="0"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="2"
+            mode="currency"
+            currency="EUR"
+            locale="fr-BE"
+          />
+          <label class="text-primary" for="priceVat">Prix TTC</label>
+        </p-float-label>
+
+        @if (priceVat.touched && priceVat.getError('required')) {
+          <p class="ml-2 mt-2 text-primary">Prix requis</p>
+        }
+      </div>
+
+      <div class="w-full">
+        <p-float-label class="mt-2 w-full" variant="in">
+          <p-inputnumber
+            class="w-full"
+            inputStyleClass="w-full surface-500 border-primary text-primary"
+            inputId="quantity"
+            [formControl]="quantity"
+            [min]="0"
+          />
+          <label class="text-primary" for="quantity">Quantité</label>
+        </p-float-label>
+
+        @if (quantity.touched && quantity.getError('required')) {
+          <p class="ml-2 mt-2 text-primary">Quantité requise</p>
+        }
+      </div>
+    </div>
+
+    <!-- Date de sortie et volume -->
+    <div class="flex w-full gap-3">
+      <div class="w-full">
+        <p-float-label class="mt-2 w-full" variant="in">
+          <p-datepicker
+            class="w-full"
+            inputId="releaseDate"
+            inputStyleClass="w-full surface-500 border-primary text-primary"
+            dateFormat="dd-mm-yy"
+            [formControl]="releaseDate"
+          />
+          <label class="text-primary" for="releaseDate">Date de sortie</label>
+        </p-float-label>
+      </div>
+
+      <div class="w-full">
+        <p-float-label class="mt-2 w-full" variant="in">
+          <p-inputnumber
+            class="w-full"
+            inputStyleClass="w-full surface-500 border-primary text-primary"
+            inputId="volumeId"
+            [formControl]="volume"
+            [min]="1"
+          />
+          <label class="text-primary" for="volumeId">Numéro du tome</label>
+        </p-float-label>
+
+        @if (volume.touched && volume.getError('required')) {
+          <p class="ml-2 mt-2 text-primary">Numéro du tome requis</p>
+        }
+      </div>
+    </div>
+
+    <!-- Genres et auteurs -->
+    <div class="flex w-full gap-3">
+
+      <!-- Genres -->
+      <div class="w-full">
+        <p-float-label class="mt-2 w-full" variant="in">
+          <p-auto-complete
+            class="w-full"
+            inputStyleClass="w-full surface-500 border-primary text-primary"
+            [formControl]="genreInput"
+            [suggestions]="genreList()"
+            (completeMethod)="onFilterGenre($event)"
+            (onSelect)="onSelectedGenre($event.value)"
+            (keydown.enter)="onEnterGenre($event)"
+            [forceSelection]="false"
+            [completeOnFocus]="true"
+            optionLabel="name"
+            delay="400"
+          />
+          <label class="text-primary" for="genre">
+            Choisir un ou des genres
+          </label>
+        </p-float-label>
+
+        <div class="flex flex-wrap gap-2 mt-3">
+          @for (genre of genresList.value; track genre.name) {
+            <div class="flex align-items-center gap-2 surface-500 border-1 border-primary border-round px-3 py-2">
+              <span class="text-primary">{{ genre.name }}</span>
+
+              <button
+                type="button"
+                class="p-0 border-none bg-transparent cursor-pointer text-primary"
+                (click)="removeGenre(genre)"
+                aria-label="Supprimer le genre"
+              >
+                <i class="pi pi-times text-sm"></i>
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Auteurs -->
+      <div class="w-full">
+        <p-float-label class="mt-2 w-full" variant="in">
+          <p-auto-complete
+            class="w-full"
+            inputStyleClass="w-full surface-500 border-primary text-primary"
+            [formControl]="authorInput"
+            [suggestions]="authorList()"
+            (completeMethod)="onFilterAuthors($event)"
+            (onSelect)="onSelectAuthor($event.value)"
+            (keydown.enter)="onEnterAuthor($event)"
+            [forceSelection]="false"
+            [completeOnFocus]="true"
+            optionLabel="name"
+            delay="400"
+          />
+          <label class="text-primary" for="author">
+            Choisir un ou plusieurs auteurs
+          </label>
+        </p-float-label>
+
+        <div class="flex flex-wrap gap-2 mt-3">
+          @for (author of authorsList.value; track author.name) {
+            <div class="flex align-items-center gap-2 surface-500 border-1 border-primary border-round px-3 py-2">
+              <span class="text-primary">{{ author.name }}</span>
+
+              <button
+                type="button"
+                class="p-0 border-none bg-transparent cursor-pointer text-primary"
+                (click)="removeAuthor(author)"
+                aria-label="Supprimer l'auteur"
+              >
+                <i class="pi pi-times text-sm"></i>
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Promotion et alerte de stock -->
+    <div class="flex w-full gap-3">
+      <div class="w-full">
+        <div class="flex align-items-center gap-2 mt-3">
+          <p-checkbox
+            [formControl]="discountValueEnabled"
+            [binary]="true"
+            inputId="discountValueEnabled"
+          />
+          <label for="discountValueEnabled">Activer une promotion</label>
+        </div>
+
+        <p-float-label class="mt-2 w-full" variant="in">
+          <p-inputnumber
+            class="w-full"
+            inputStyleClass="w-full surface-500 border-primary text-primary"
+            inputId="discountValue"
+            [formControl]="discountValue"
+            [min]="0"
+            [class.opacity-20]="discountValue.disabled"
+            [class.cursor-not-allowed]="discountValue.disabled"
+          />
+          <label class="text-primary" for="discountValue">
+            Promotion (en %)
+          </label>
+        </p-float-label>
+
+        @if (discountValue.touched && discountValue.getError('required')) {
+          <p class="ml-2 mt-2 text-primary">Promotion requise en %</p>
+        }
+      </div>
+
+      <div class="w-full">
+        <div class="flex align-items-center gap-2 mt-3">
+          <p-checkbox
+            [formControl]="stockAlertEnabled"
+            [binary]="true"
+            inputId="stockAlertEnabled"
+          />
+          <label for="stockAlertEnabled">Activer une alerte sur le stock</label>
+        </div>
+
+        <p-float-label class="mt-2 w-full" variant="in">
+          <p-inputnumber
+            class="w-full"
+            inputStyleClass="w-full surface-500 border-primary text-primary"
+            inputId="stockAlert"
+            [formControl]="stockAlert"
+            [min]="0"
+            [class.opacity-20]="stockAlert.disabled"
+            [class.cursor-not-allowed]="stockAlert.disabled"
+          />
+          <label class="text-primary" for="stockAlert">
+            Alerte sur le stock
+          </label>
+        </p-float-label>
+
+        @if (stockAlert.touched && stockAlert.getError('required')) {
+          <p class="ml-2 mt-2 text-primary">Alerte sur le stock requise</p>
+        }
+      </div>
+    </div>
+
+    <!-- Image -->
+    <div class="w-full">
+      <p-fileupload
+        #fileUpload
+        mode="advanced"
+        chooseLabel="Parcourir"
+        cancelLabel="Annuler"
+        [multiple]="false"
+        accept=".jpg,.jpeg,.png,.webp"
+        [maxFileSize]="5000000"
+        [showUploadButton]="false"
+        [showCancelButton]="true"
+        (onSelect)="onImageSelect($event)"
+        (onClear)="image.setValue(null)"
+        (onRemove)="image.setValue(null)"
+        [pt]="{ root: { class: 'surface-500 border-primary'}}"
+      >
+        <ng-template #empty>
+          <div
+            class="flex surface-500 flex-column align-items-center justify-content-center gap-3 p-5 border-2 border-dashed border-primary border-round cursor-pointer text-center"
+            (click)="fileUpload.choose()"
+          >
+            <i class="pi pi-cloud-upload text-4xl"></i>
+
+            <span class="font-bold">
+              Glissez votre image ici (optionnel)
+            </span>
+
+            <span class="text-sm">
+              ou cliquez pour parcourir vos fichiers
+            </span>
+
+            <span class="text-xs">
+              JPG, PNG ou WEBP — 5 Mo maximum
+            </span>
+          </div>
+        </ng-template>
+      </p-fileupload>
+    </div>
+
+    <!-- Bouton d'ajout -->
+    <button
+      class="w-auto mt-4 py-2 text-primary-50"
+      pButton
+      [disabled]="mangaForm.invalid"
+      [raised]="true"
+      type="submit"
+    >
+      Ajouter
+    </button>
+
+  </div>
+</form>
+
+<app-message-dialog
+  [title]="dialogTitle()"
+  [message]="dialogMessage()"
+  [visible]="dialogVisible()"
+  (close)="onDialogClose()"
+/>
