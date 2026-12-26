@@ -33,5 +33,13 @@ namespace PIDJunior.API.Controllers
             };
             return Ok(list);
         }
+
+        [HttpPatch("Change-Active-Status/{id}")]
+        public ActionResult ChangeActiveStatus([FromRoute] int id)
+        {
+            _productService.ChangeActiveStatus(id);
+
+            return Ok();
+        }
     }
 }

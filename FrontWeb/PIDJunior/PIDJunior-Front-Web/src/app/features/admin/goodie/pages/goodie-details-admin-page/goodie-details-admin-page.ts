@@ -33,8 +33,10 @@ export class GoodieDetailsAdminPage implements OnInit {
             this.goodieImagePath = getImageUrl(this.goodie()!.imagePath);
             if (this.goodie()!.discountValue) {
               this.goodieDiscountPriceVAT =
+                this.goodie()!.priceVAT -
                 (this.goodie()!.priceVAT * this.goodie()!.discountValue!) / 100;
               this.goodieDiscountPriceExVAT =
+                this.goodie()!.priceExVAT -
                 (this.goodie()!.priceExVAT * this.goodie()!.discountValue!) / 100;
             }
           },

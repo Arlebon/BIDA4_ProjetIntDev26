@@ -15,6 +15,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { GoodieDetailsAdmin } from '@models/admin';
 import { getImageUrl } from '@core/utils';
 import { MessageDialog } from '@components/index';
+import { CardModule } from 'primeng/card';
 
 @Component({
   imports: [
@@ -28,6 +29,7 @@ import { MessageDialog } from '@components/index';
     AutoCompleteModule,
     FileUploadModule,
     MessageDialog,
+    CardModule,
   ],
   selector: 'app-goodie-update-page',
   styleUrl: './goodie-update-page.scss',

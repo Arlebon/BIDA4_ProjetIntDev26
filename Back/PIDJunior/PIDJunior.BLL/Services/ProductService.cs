@@ -1,10 +1,12 @@
-﻿using System;
+﻿using PIDJunior.BLL.Enums;
+using PIDJunior.BLL.Exceptions.Goodie;
+using PIDJunior.BLL.Exceptions.Product;
+using PIDJunior.DAL.Repositories;
+using PIDJunior.DL.Entities;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
-using PIDJunior.BLL.Enums;
-using PIDJunior.DAL.Repositories;
-using PIDJunior.DL.Entities;
 
 namespace PIDJunior.BLL.Services
 {
@@ -66,6 +68,18 @@ namespace PIDJunior.BLL.Services
             if(name != null)
             name = Regex.Replace(name.Trim(), @"\s+", " ");
             return _mangaService.GetCountAdmin(name, ean, active) + _goodieService.GetCount(name , ean, active);
+        }
+
+        public void ChangeActiveStatus(int id)
+        {
+            Product? product = _productRepository.GetOne(id);
+
+            if (product == null)
+                throw new ProductNotFoundException();
+
+            product.Active = !product.Active;
+
+            _productRepository.Update(product);
         }
     }
 }

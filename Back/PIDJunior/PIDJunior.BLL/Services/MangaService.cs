@@ -77,14 +77,7 @@ namespace PIDJunior.BLL.Services
             var (series, volume) = ExtractSeriesAndVolume(name);
             return _mangaRepository.GetCount( author , isbn , genre,series,volume , active);
         }
-        public void ChangeActiveStatus(int id)
-        {
-            Manga? manga = _mangaRepository.GetOne(id);
-            if (manga == null)
-                throw new MangaNotFoundException();
-            manga.Active = !manga.Active;
-            _mangaRepository.Update(manga);
-        }
+
         //Est utiliser par ProductService dans le cas de count pour goodies et manga
         public int GetCountAdmin(string? name, string? isbn , bool active)
         {

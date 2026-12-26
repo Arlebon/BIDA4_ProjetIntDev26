@@ -82,12 +82,5 @@ namespace PIDJunior.API.Controllers
 
             return Ok(mangas);
         }
-        [HttpPut("Change-Active-Status/{id}")]
-        public ActionResult ChangeActiveStatus([FromRoute] int id)
-        {
-            _mangaService.ChangeActiveStatus(id);
-
-            return Ok();
-        }
     }
 }

@@ -10,15 +10,32 @@ import { ButtonDirective } from 'primeng/button';
 import { GoodieListAdmin } from '@models/admin';
 import { RouterLink } from '@angular/router';
 import { ListingTable } from '@components/common/listing-table/listing-table';
+import { ProductService } from '@services/product-service';
+import { ConfirmDialog } from '@components/index';
 
 @Component({
-  imports: [ListingTable, CardModule, CheckboxModule, FormsModule, ButtonDirective, RouterLink],
+  imports: [
+    ListingTable,
+    CardModule,
+    CheckboxModule,
+    FormsModule,
+    ButtonDirective,
+    RouterLink,
+    ConfirmDialog,
+  ],
   selector: 'app-goodie-list-admin-page',
   styleUrl: './goodie-list-admin-page.scss',
   templateUrl: './goodie-list-admin-page.html',
 })
 export class GoodieListAdminPage {
   private readonly _goodieService = inject(GoodieService);
+  private readonly _productService = inject(ProductService);
+
+  private pendingAction: (() => void) | null = null;
+
+  confirmDialogTitle = signal<string>('');
+  confirmDialogMessage = signal<string>('');
+  confirmDialogVisible = signal<boolean>(false);
 
   private lastTableEvent: TableLazyLoadEvent = {
     first: 0,
@@ -40,13 +57,13 @@ export class GoodieListAdminPage {
       { field: 'name', placeholder: 'Rechercher par nom', type: 'text', matchMode: 'contains' },
       { field: 'ean', placeholder: 'Rechercher par code EAN', type: 'text', matchMode: 'contains' },
     ],
-    actions: [{ name: 'test', label: 'TEST' }],
+    actions: [{ name: 'changeStatut', label: 'Changer statut' }],
     clickable: true,
     detailsRoute: (row) => ['/admin/goodie/details', row.id],
   });
 
   actions = {
-    test: this.test,
+    changeStatut: (id: number) => this.changeStatut(id),
   };
 
   loadGoodies(event: TableLazyLoadEvent) {
@@ -75,7 +92,27 @@ export class GoodieListAdminPage {
     this.actions[actionName as keyof typeof this.actions](id);
   }
 
-  test(id: number) {
-    console.log(`GG ${id}`);
+  changeStatut(id: number) {
+    this.confirmDialogTitle.set('Confirmation');
+    this.confirmDialogMessage.set('Êtes-vous sûr de vouloir changer de statut ?');
+    this.confirmDialogVisible.set(true);
+
+    this.pendingAction = () =>
+      this._productService.changeStatut(id).subscribe({
+        next: () => {
+          this.loadGoodies(this.lastTableEvent);
+        },
+      });
+  }
+
+  onConfirmDialogChoice(choice: boolean) {
+    this.confirmDialogVisible.set(false);
+
+    const action = this.pendingAction;
+    this.pendingAction = null;
+
+    if (choice && action !== null) {
+      action();
+    }
   }
 }

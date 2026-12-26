@@ -18,4 +18,8 @@ export class UserService {
       },
     );
   }
+
+  promote(id: number) {
+    return this._httpClient.patch<void>(environment.apiUrl + `api/User/Promote/${id}`, null);
+  }
 }

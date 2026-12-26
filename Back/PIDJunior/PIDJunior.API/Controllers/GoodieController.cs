@@ -88,13 +88,6 @@ namespace PIDJunior.API.Controllers
 
             return Ok(goodies);
         }
-        [HttpPatch("Change-Active-Status/{id}")]
-        public ActionResult ChangeActiveStatus([FromRoute] int id)
-        {
-            _goodieService.ChangeActiveStatus(id);
-
-            return Ok();
-        }
 
         [HttpPatch("Update/{id}")]
         public ActionResult Update([FromRoute] int id, [FromForm] GoodieUpdateDTO form)

@@ -64,11 +64,13 @@ namespace PIDJunior.API.Controllers
             return Ok(list);
         }
 
-        [HttpGet("test")]
+        [HttpPatch("Promote/{id}")]
         [Authorize(Roles = "Admin")]
-        public ActionResult Test()
+        public ActionResult PromoteToAdmin([FromRoute] int id)
         {
-            return Ok("Test");
+            _userService.Promote(id);
+
+            return Ok();
         }
     }
 }

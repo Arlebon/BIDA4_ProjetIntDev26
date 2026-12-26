@@ -48,5 +48,20 @@ namespace PIDJunior.BLL.Services
         {
             return _userRepository.GetCount();
         }
+
+        public void Promote(int id)
+        {
+            User? user = _userRepository.GetOne(id);
+
+            if (user == null)
+                throw new UserNotFoundException();
+
+            if (user.IsAdmin)
+                throw new UserAlreadyAdminException();
+
+            user.IsAdmin = true;
+
+            _userRepository.Update(user);
+        }
     }
 }

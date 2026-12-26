@@ -10,15 +10,32 @@ import { TableList } from '@models/common';
 import { getFilterValue } from '@core/utils';
 import { MangaListAdmin } from '@models/admin/manga/manga-list-admin-model';
 import { RouterLink } from '@angular/router';
+import { ProductService } from '@services/product-service';
+import { ConfirmDialog } from '@components/index';
 
 @Component({
-  imports: [ListingTable, CardModule, CheckboxModule, FormsModule, ButtonDirective, RouterLink],
+  imports: [
+    ListingTable,
+    CardModule,
+    CheckboxModule,
+    FormsModule,
+    ButtonDirective,
+    RouterLink,
+    ConfirmDialog,
+  ],
   selector: 'app-manga-list-admin-page',
   styleUrl: './manga-list-admin-page.scss',
   templateUrl: './manga-list-admin-page.html',
 })
 export class MangaListAdminPage {
   private readonly _mangaService = inject(MangaService);
+  private readonly _productService = inject(ProductService);
+
+  private pendingAction: (() => void) | null = null;
+
+  confirmDialogTitle = signal<string>('');
+  confirmDialogMessage = signal<string>('');
+  confirmDialogVisible = signal<boolean>(false);
 
   private lastTableEvent: TableLazyLoadEvent = {
     first: 0,
@@ -54,12 +71,12 @@ export class MangaListAdminPage {
       },
       { field: 'genre', placeholder: 'Rechercher par genre', type: 'text', matchMode: 'contains' },
     ],
-    actions: [{ name: 'test', label: 'TEST' }],
+    actions: [{ name: 'changeStatut', label: 'Changer statut' }],
     clickable: true,
     detailsRoute: (row) => ['/admin/manga/details', row.id],
   });
   actions = {
-    test: this.test,
+    changeStatut: (id: number) => this.changeStatut(id),
   };
 
   loadMangas(event: TableLazyLoadEvent) {
@@ -76,10 +93,10 @@ export class MangaListAdminPage {
         next: (response) => {
           this.items.set({
             ...this.items(),
-            elements: response.items.map(manga => ({
+            elements: response.items.map((manga) => ({
               ...manga,
-              author: manga.authors.map(author => author.name).join(', '),
-              genre: manga.genres.map(genre => genre.name).join(', ')
+              author: manga.authors.map((author) => author.name).join(', '),
+              genre: manga.genres.map((genre) => genre.name).join(', '),
             })),
             totalItems: response.totalItems,
           });
@@ -93,7 +110,27 @@ export class MangaListAdminPage {
     this.actions[actionName as keyof typeof this.actions](id);
   }
 
-  test(id: number) {
-    console.log(`GG ${id}`);
+  changeStatut(id: number) {
+    this.confirmDialogTitle.set('Confirmation');
+    this.confirmDialogMessage.set('Êtes-vous sûr de vouloir changer de statut ?');
+    this.confirmDialogVisible.set(true);
+
+    this.pendingAction = () =>
+      this._productService.changeStatut(id).subscribe({
+        next: () => {
+          this.loadMangas(this.lastTableEvent);
+        },
+      });
+  }
+
+  onConfirmDialogChoice(choice: boolean) {
+    this.confirmDialogVisible.set(false);
+
+    const action = this.pendingAction;
+    this.pendingAction = null;
+
+    if (choice && action !== null) {
+      action();
+    }
   }
 }

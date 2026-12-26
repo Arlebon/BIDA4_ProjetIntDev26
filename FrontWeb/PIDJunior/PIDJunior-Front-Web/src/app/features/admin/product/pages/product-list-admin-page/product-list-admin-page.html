@@ -7,5 +7,6 @@
         <p-checkbox class="mt-1 ml-1" [(ngModel)]="checked" (onChange)="onCheckChange()" [binary]="true" [pt]="{ box: { class: 'checked:bg-primary'}}"/>
       </div>
     </div>
-    <app-listing-table [items]="items()" (loadItems)="loadProducts($event)" />
+    <app-listing-table [items]="items()" (loadItems)="loadProducts($event)" (clickAction)="onClickAction($event[0], $event[1])" />
 </p-card>
+<app-confirm-dialog [title]="confirmDialogTitle()" [message]="confirmDialogMessage()" [visible]="confirmDialogVisible()" (choice)="onConfirmDialogChoice($event)"/>

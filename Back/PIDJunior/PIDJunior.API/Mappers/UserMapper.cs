@@ -20,6 +20,7 @@ namespace PIDJunior.API.Mappers
         {
             return new UserListAdminDTO
             {
+                Id = user.Id,
                 Username = user.Username,
                 IsAdmin = user.IsAdmin,
             };

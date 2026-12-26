@@ -78,18 +78,6 @@ namespace PIDJunior.BLL.Services
             return _goodieRepository.GetCount(filter, ean, active);
         }
 
-        public void ChangeActiveStatus(int id)
-        {
-            Goodie? goodie = _goodieRepository.GetOne(id);
-
-            if (goodie == null)
-                throw new GoodieNotFoundException();
-
-            goodie.Active = !goodie.Active;
-
-            _goodieRepository.Update(goodie);
-        }
-
         public void Update(Goodie goodie, int idType, IFormFile? image)
         {
             if (goodie.Type.Id != idType)

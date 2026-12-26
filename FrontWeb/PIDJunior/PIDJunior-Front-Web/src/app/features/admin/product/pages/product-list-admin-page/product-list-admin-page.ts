@@ -4,21 +4,28 @@ import { ProductListAdmin } from '@models/admin';
 import { TableList } from '@models/common';
 import { ProductService } from '@services/product-service';
 import { CardModule } from 'primeng/card';
-import { AutoComplete, AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
+import { AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
 import { ListingTable } from '../../../../../components/common/listing-table/listing-table';
 import { TableLazyLoadEvent } from 'primeng/table';
 import { getFilterValue } from '@core/utils';
 import { FormsModule } from '@angular/forms';
 import { Checkbox } from 'primeng/checkbox';
+import { ConfirmDialog } from '@components/index';
 
 @Component({
-  imports: [CardModule, AutoCompleteModule, FormsModule, ListingTable, Checkbox],
+  imports: [CardModule, AutoCompleteModule, FormsModule, ListingTable, Checkbox, ConfirmDialog],
   selector: 'app-product-list-admin-page',
   styleUrl: './product-list-admin-page.scss',
   templateUrl: './product-list-admin-page.html',
 })
 export class ProductListAdminPage {
   private readonly _productService = inject(ProductService);
+
+  private pendingAction: (() => void) | null = null;
+
+  confirmDialogTitle = signal<string>('');
+  confirmDialogMessage = signal<string>('');
+  confirmDialogVisible = signal<boolean>(false);
 
   private lastTableEvent: TableLazyLoadEvent = {
     first: 0,
@@ -45,10 +52,14 @@ export class ProductListAdminPage {
       { field: 'name', placeholder: 'Rechercher par nom', type: 'text', matchMode: 'contains' },
       { field: 'ean', placeholder: 'Rechercher par EAN', type: 'text', matchMode: 'contains' },
     ],
-    actions: [],
+    actions: [{ name: 'changeStatut', label: 'Changer statut' }],
     clickable: true,
     detailsRoute: (row) => this.getProductDetailsRoute(row),
   });
+
+  actions = {
+    changeStatut: (id: number) => this.changeStatut(id),
+  };
 
   loadProducts(event: TableLazyLoadEvent) {
     this.lastTableEvent = event;
@@ -96,5 +107,33 @@ export class ProductListAdminPage {
   }
   onCheckChange() {
     this.loadProducts(this.lastTableEvent);
+  }
+
+  onClickAction(id: number, actionName: any) {
+    this.actions[actionName as keyof typeof this.actions](id);
+  }
+
+  changeStatut(id: number) {
+    this.confirmDialogTitle.set('Confirmation');
+    this.confirmDialogMessage.set('Êtes-vous sûr de vouloir changer de statut ?');
+    this.confirmDialogVisible.set(true);
+
+    this.pendingAction = () =>
+      this._productService.changeStatut(id).subscribe({
+        next: () => {
+          this.loadProducts(this.lastTableEvent);
+        },
+      });
+  }
+
+  onConfirmDialogChoice(choice: boolean) {
+    this.confirmDialogVisible.set(false);
+
+    const action = this.pendingAction;
+    this.pendingAction = null;
+
+    if (choice && action !== null) {
+      action();
+    }
   }
 }
