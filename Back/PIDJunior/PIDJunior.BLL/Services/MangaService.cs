@@ -1,13 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
+using System.Linq;
+using System.Net;
 using System.Text.RegularExpressions;
-using System.Xml.Linq;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using PIDJunior.BLL.Exceptions.Author;
-using PIDJunior.BLL.Exceptions.Genre;
+using Microsoft.AspNetCore.Http;
 using PIDJunior.BLL.Exceptions.Manga;
-using PIDJunior.BLL.Exceptions.Series;
 using PIDJunior.DAL.Repositories;
 using PIDJunior.DL.Entities;
 
@@ -19,39 +15,50 @@ namespace PIDJunior.BLL.Services
         private readonly SeriesRepository _seriesRepository;
         private readonly GenreRepository _genreRepository;
         private readonly AuthorRepository _authorRepository;
+        private readonly ImageService _imageService;
 
-        public MangaService(MangaRepository mangaRepository, SeriesRepository seriesRepository, GenreRepository genreRepository, AuthorRepository authorRepository)
+        public MangaService(MangaRepository mangaRepository, SeriesRepository seriesRepository, GenreRepository genreRepository, AuthorRepository authorRepository , ImageService imageService)
         {
             _mangaRepository = mangaRepository;
             _authorRepository = authorRepository;
             _seriesRepository = seriesRepository;
             _genreRepository = genreRepository;
+            _imageService = imageService;
         }
 
-        public void Add(Manga m, int seriesId, List<int> authorsId, List<int> genresId)
+        public void Add(Manga m, IFormFile? image)
         {
-            Series? series = _seriesRepository.GetOne(seriesId) ?? throw new SeriesNotFoundException();
-            List<Author> authors = authorsId.Select(x => _authorRepository.GetOne(x)!).ToList();
+            Series series = _seriesRepository.Resolve(m.Series);
 
-            if (authors.Count == 0 || authors.Any(a => a == null))
-                throw new AuthorNotFoundException();
+            List<Author> authors = m.Authors
+                .Select(a => _authorRepository.Resolve(a))
+                .ToList();
 
-            List<Genre> genres = genresId.Select(x => _genreRepository.GetOne(x)!).ToList();
-            if (genres.Count == 0 || genres.Any(g => g == null))
-                throw new GenreNotFoundException();
+            List<Genre> genres = m.Genres
+                .Select(a=> _genreRepository.Resolve(a))
+                .ToList();
 
-            if (!Regex.IsMatch(m.ISBN, $"^\\d{13}$"))
-                throw new ArgumentException();
+            if (!Regex.IsMatch(m.ISBN, @"^\d{13}$"))
+                throw new ArgumentException("ISBN invalide.");
 
             if (_mangaRepository.ExistByISBN(m))
                 throw new MangaAlreadyExistsException();
 
-            m.Authors = authors;
             m.Series = series;
+            m.Authors = authors;
             m.Genres = genres;
+            if (image != null)
+            {
+                m.ImagePath = _imageService.Save(image, "manga", m.ISBN);
+            }
+            else
+            {
+             m.ImagePath = _imageService.CoverExistOpenLibrary(m.ISBN);  
+            }
 
             _mangaRepository.Add(m);
         }
+
         public Manga GetOne(int id)
         {
             Manga? manga = _mangaRepository?.GetOne(id);

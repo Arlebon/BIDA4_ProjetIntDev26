@@ -23,9 +23,9 @@ namespace PIDJunior.BLL.Services
             _authorRepository.Add(author);
         }
 
-        public List<Author> GetAll()
+        public List<Author> GetAll(string? filter)
         {
-            return _authorRepository.GetAll().ToList();
+            return _authorRepository.GetAll(filter).ToList();
         }
     }
 }

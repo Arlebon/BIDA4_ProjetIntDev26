@@ -29,9 +29,9 @@ namespace PIDJunior.API.Controllers
 
         [HttpGet("List-Series")]
 
-        public ActionResult GetAll()
+        public ActionResult GetAll([FromQuery] string? filter)
         {
-            return Ok(_seriesService.GetAll().Select(x => x.ToSeriesListDTO()));
+            return Ok(_seriesService.GetAll(filter).Select(x => x.ToSeriesListDTO()));
         }
     }
 }

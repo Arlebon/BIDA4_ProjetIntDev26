@@ -4,6 +4,7 @@ namespace PIDJunior.API.DTOs.GenreDTO
 {
     public class GenreAddFormDTO
     {
+        public int? Id { get; set; }
 
         [Required]
         [MaxLength(50)]

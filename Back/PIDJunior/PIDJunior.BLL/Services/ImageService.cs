@@ -10,9 +10,12 @@ namespace PIDJunior.BLL.Services
     {
         private readonly IWebHostEnvironment _webHostEnvironment;
 
-        public ImageService(IWebHostEnvironment webHostEnvironment)
+        private readonly HttpClient _httpClient;
+
+        public ImageService(IWebHostEnvironment webHostEnvironment , HttpClient httpClient)
         {
             _webHostEnvironment = webHostEnvironment;
+            _httpClient = httpClient;
         }
 
         private static readonly List<string> AllowExtensions = new List<string>()
@@ -60,6 +63,16 @@ namespace PIDJunior.BLL.Services
                 if(File.Exists(filePath))
                     File.Delete(filePath);
             }
+        }
+        public string CoverExistOpenLibrary(string isbn)
+        {
+            string url = $"https://covers.openlibrary.org/b/isbn/{isbn}-L.jpg?default=false";
+
+            using var request = new HttpRequestMessage(HttpMethod.Get, url);
+
+            using var response = _httpClient.Send(request);
+
+            return response.IsSuccessStatusCode ? url : "";
         }
     }
 }

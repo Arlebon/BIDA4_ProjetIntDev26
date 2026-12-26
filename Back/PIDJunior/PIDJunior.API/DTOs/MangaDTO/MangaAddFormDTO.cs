@@ -1,4 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using PIDJunior.API.DTOs.AuthorDTO;
+using PIDJunior.API.DTOs.GenreDTO;
+using PIDJunior.API.DTOs.SeriesDTO;
 
 namespace PIDJunior.API.DTOs.MangaDTO
 {
@@ -6,23 +9,16 @@ namespace PIDJunior.API.DTOs.MangaDTO
     {
 
         [Required]
-        [Range(0 , Double.MaxValue)]
-        public decimal PriceExVAT { get; set; }
-        [Required]
         [Range(0, Double.MaxValue)]
         public decimal PriceVAT { get; set; }
         [Required]
         [Range(0, Int32.MaxValue)]
         public int Quantity { get; set; }
-        [Required]
         [Range(0, Int32.MaxValue)]
-        public int StockAlert { get; set; }
-        [Required]
+        public int? StockAlert { get; set; }
         [Range(0, 100)]
-        public int DiscountValue { get; set; }
-        [Required]
-        [MaxLength(255)]
-        public string ImagePath { get; set; } = null!;
+        public int? DiscountValue { get; set; }
+
         [Required]
         [Length(13,13)]
         public string ISBN { get; set; } = null!;
@@ -33,12 +29,12 @@ namespace PIDJunior.API.DTOs.MangaDTO
         [MaxLength(3)]
         public string Volume { get; set; } = null!;
         [Required]
-        public bool SeriesFinished { get; set; }
+        public SeriesAddFormDTO Series { get; set; } = null!;
         [Required]
-        public int SeriesId { get; set; }
+        public List<GenreAddFormDTO> Genres { get; set; } = null!;
         [Required]
-        public List<int> GenresId { get; set; } = null!;
-        [Required]
-        public List<int> AuthorsId { get; set; } = null!;
+        public List<AuthorAddFormDTO> Authors { get; set; } = null!;
+
+        public IFormFile? Image { get; set; } = null!;
     }
 }

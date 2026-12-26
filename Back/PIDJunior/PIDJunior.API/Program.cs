@@ -67,6 +67,7 @@ namespace PIDJunior.API
             #endregion
 
             #region Services
+            builder.Services.AddHttpClient();
             builder.Services.AddScoped<AuthService>();
             builder.Services.AddScoped<UserService>();
             builder.Services.AddScoped<GenreService>();

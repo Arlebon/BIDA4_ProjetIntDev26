@@ -30,9 +30,9 @@ namespace PIDJunior.API.Controllers
 
         [HttpGet("List-Genres")]
 
-        public ActionResult GetAll()
+        public ActionResult GetAll([FromQuery] string? filter)
         {
-            return Ok(_genreService.GetAll().Select(x => x.ToGenreListDTO() ));
+            return Ok(_genreService.GetAll(filter).Select(x => x.ToGenreListDTO() ));
         }
 
     }

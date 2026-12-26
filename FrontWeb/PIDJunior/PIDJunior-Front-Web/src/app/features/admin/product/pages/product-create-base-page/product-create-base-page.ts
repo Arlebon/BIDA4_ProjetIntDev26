@@ -1,5 +1,5 @@
 import { NgComponentOutlet } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, Type } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProductType } from '@core/enums';
@@ -27,7 +27,7 @@ export class ProductCreateBasePage implements OnInit {
     [ProductType.Goodie]: GoodieCreatePage,
   };
 
-  selectedComponent = MangaCreatePage;
+  selectedComponent : Type<unknown>  =MangaCreatePage;
 
   ngOnInit(): void {
     this._activatedRoute.paramMap.subscribe({

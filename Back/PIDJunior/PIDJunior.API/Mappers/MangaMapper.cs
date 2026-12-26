@@ -10,17 +10,20 @@ namespace PIDJunior.API.Mappers
         {
             return new Manga
             {
-                PriceExVAT = form.PriceExVAT,
+                PriceExVAT = Math.Round(form.PriceVAT / 1.21m, 2),
                 PriceVAT = form.PriceVAT,
                 Quantity = form.Quantity,
                 StockAlert = form.StockAlert,
                 DiscountValue = form.DiscountValue < 1 ? null : form.DiscountValue,
-                ImagePath = form.ImagePath,
+                ImagePath = "",
                 ISBN = form.ISBN,
                 Summary = form.Summary,
                 Volume = form.Volume,
-                SeriesFinished = form.SeriesFinished,
+                SeriesFinished = false,
                 Active = true,
+                Series = form.Series.ToSeries(),
+                Authors = form.Authors.Select(x => x.ToAuthor()).ToList(),
+                Genres = form.Genres.Select(x => x.ToGenre()).ToList(),
             };
         }
 
