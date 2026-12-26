@@ -56,11 +56,9 @@ export class MangaService {
   create(manga: MangaCreate) {
     const formData = new FormData();
 
-    // Série
     formData.append('series.id', manga.series.id.toString());
     formData.append('series.name', manga.series.name);
 
-    // Informations générales
     formData.append('summary', manga.summary);
     formData.append('isbn', manga.isbn);
     formData.append('priceVat', manga.priceVat.toString());
@@ -68,38 +66,23 @@ export class MangaService {
     formData.append('volume', manga.volume);
     formData.append('releaseDate', manga.releaseDate);
 
-    // Valeurs optionnelles
     formData.append('discountValue', manga.discountValue?.toString() ?? '');
     formData.append('stockAlert', manga.stockAlert?.toString() ?? '');
 
-    // Genres
     manga.genres.forEach((genre, index) => {
       formData.append(`genres[${index}].id`, genre.id.toString());
       formData.append(`genres[${index}].name`, genre.name);
     });
 
-    // Authors
     manga.authors.forEach((author, index) => {
       formData.append(`authors[${index}].id`, author.id.toString());
       formData.append(`authors[${index}].name`, author.name);
     });
 
-    // Image
     if (manga.image) {
       formData.append('image', manga.image);
     }
 
-    const debugData: any = {};
-    // Vérification
-    formData.forEach((value, key) => {
-      debugData[key] = value instanceof File ? {
-        name: value.name,
-        size: value.size,
-        type: value.type
-      }
-      :value;
-    });
-    console.log('FormData : ', debugData);
     return this._httpClient.post(
       environment.apiUrl + 'api/Manga/Add',
       formData

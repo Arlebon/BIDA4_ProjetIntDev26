@@ -24,6 +24,26 @@ namespace PIDJunior.DAL.Repositories
 
             return query.OrderBy(gt => gt.Name).Take(10).ToList();
         }
+
+        public Series Resolve(Series series)
+        {
+            if( series.Id >0 )
+            {
+                var exist = GetOne(series.Id);
+                if (exist != null)
+                    return exist;
+            }
+            var existByName = GetByName(series.Name);
+                if (existByName != null)
+                return existByName;
+            Add(series);
+            return series;
+        }
+
+        private Series? GetByName(string name)
+        {
+            return _set.FirstOrDefault(s => s.Name == name);
+        }
     }
 }
 

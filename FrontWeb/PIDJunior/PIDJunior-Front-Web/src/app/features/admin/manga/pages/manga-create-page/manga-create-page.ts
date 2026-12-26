@@ -89,7 +89,7 @@ export class MangaCreatePage {
   });
 
   dialogTitle = signal<string>('Ajout réussi');
-  dialogMessage = signal<string>('Le goodie a bien été ajouté');
+  dialogMessage = signal<string>('Le Manga a bien été ajouté');
   dialogVisible = signal<boolean>(false);
 
   constructor() {

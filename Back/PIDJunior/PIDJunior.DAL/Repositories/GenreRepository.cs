@@ -24,5 +24,25 @@ namespace PIDJunior.DAL.Repositories
 
             return query.OrderBy(gt => gt.Name).Take(10).ToList();
         }
+
+        public Genre Resolve(Genre genre)
+        {
+            if (genre.Id > 0)
+            {
+                var exist = GetOne(genre.Id);
+                if (exist != null)
+                    return exist;
+            }
+            var existByName = GetByName(genre.Name);
+            if (existByName != null)
+                return existByName;
+            Add(genre);
+            return genre;
+        }
+
+        private Genre? GetByName(string name)
+        {
+            return _set.FirstOrDefault(s => s.Name == name);
+        }
     }
 }

@@ -25,7 +25,8 @@ namespace PIDJunior.API.Controllers
             {
                 return BadRequest();
             }
-            _mangaService.Add(form.ToManga() , form.SeriesId , form.AuthorsId , form.GenresId);
+            
+            _mangaService.Add(form.ToManga() , form.Image);
             return Created();
         }
         
