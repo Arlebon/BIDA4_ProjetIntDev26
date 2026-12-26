@@ -13,10 +13,11 @@ import { Router } from '@angular/router';
 import { MangaService } from '@services/manga-service';
 import { GenreService } from '@services/genre-service';
 import { AuthorService } from '@services/author-service';
-import { SeriesService } from '@services/Series-service';
+import { SeriesService } from '@services/series-service';
 import { GenreAdminDetails } from '@models/admin/manga/genre';
 import { AuthorAdminDetails } from '@models/admin/manga/author';
 import { SeriesAdminDetails } from '@models/admin/manga/series';
+
 
 @Component({
   imports: [
@@ -42,7 +43,9 @@ export class MangaCreatePage {
   private readonly _authorService = inject(AuthorService);
   private readonly _genreService = inject(GenreService);
   private readonly _seriesService = inject(SeriesService);
+  private objectUrl : string |null = null;
 
+  previewImage = signal<string | null>(null);
   seriesChoice = signal<SeriesAdminDetails[]>([]);
   authorList = signal<AuthorAdminDetails[]>([]);
   genreList = signal<GenreAdminDetails[]>([]);
@@ -108,6 +111,14 @@ export class MangaCreatePage {
         this.stockAlert.disable();
       }
     });
+
+    this.isbn.valueChanges.subscribe((isbn) => {
+      if (isbn && /^\d{13}$/.test(isbn)) {
+        this.checkOpenLibraryCover(isbn);
+      } else if (!this.image.value) {
+        this.previewImage.set(null);
+      }
+    });
   }
   formatDateOnly(date: Date): string {
     const year = date.getFullYear();
@@ -142,20 +153,51 @@ export class MangaCreatePage {
   }
 
   protected SerieFilter(event: AutoCompleteCompleteEvent): void {
-    const query = event.query.toLowerCase().trim();
+    if (event.query) {
+      this._seriesService.getAll(event.query.toLowerCase()).subscribe({
+        next: (response) => {
+          this.seriesChoice.set(response);
+        },
+      });
+    } else {
+      this._seriesService.getAll(null).subscribe({
+        next: (response) => {
+          this.seriesChoice.set(response);
+        },
+      });
+    }
+  }
 
-    // Filtrage temporaire des séries déjà chargées
-    this.seriesChoice.set(
-      this.seriesChoice().filter((serie) => serie.name.toLowerCase().includes(query)),
-    );
+  protected onEnterSeries(event : Event): void{
+    event.preventDefault();
+
+    const input = event.target as HTMLInputElement;
+    const name = input.value.trim();
+
+    if(!name) return;
+
+    this.series.setValue({
+      id:0,
+      name: name
+    });
+
+    this.series.markAsTouched();
   }
 
   protected onFilterGenre(event: AutoCompleteCompleteEvent): void {
-    const query = event.query.toLowerCase().trim();
-
-    this.genreList.set(
-      this.genreList().filter((genre) => genre.name.toLowerCase().includes(query)),
-    );
+    if (event.query) {
+      this._genreService.getAll(event.query.toLowerCase()).subscribe({
+        next: (response) => {
+          this.genreList.set(response);
+        },
+      });
+    } else {
+      this._genreService.getAll(null).subscribe({
+        next: (response) => {
+          this.genreList.set(response);
+        },
+      });
+    }
   }
 
   protected onSelectedGenre(value: GenreAdminDetails): void {
@@ -176,13 +218,12 @@ export class MangaCreatePage {
     event.preventDefault();
     const input = event.target as HTMLInputElement;
     const name = input.value.trim();
-    if (!name)
-      return;
+    if (!name) return;
     const exists = this.genresList.value.some(
       (genre) => genre.name.toLowerCase() === name.toLowerCase(),
     );
     if (!exists) {
-     this.genresList.setValue([...this.genresList.value, { id: 0, name }]);
+      this.genresList.setValue([...this.genresList.value, { id: 0, name }]);
     }
 
     this.genreInput.reset();
@@ -195,11 +236,19 @@ export class MangaCreatePage {
   }
 
   protected onFilterAuthors(event: AutoCompleteCompleteEvent): void {
-    const query = event.query.toLowerCase().trim();
-
-    this.authorList.set(
-      this.authorList().filter((author) => author.name.toLowerCase().includes(query)),
-    );
+    if (event.query) {
+      this._authorService.getAll(event.query.toLowerCase()).subscribe({
+        next: (response) => {
+          this.authorList.set(response);
+        },
+      });
+    } else {
+      this._authorService.getAll(null).subscribe({
+        next: (response) => {
+          this.authorList.set(response);
+        },
+      });
+    }
   }
 
   protected onSelectAuthor(value: AuthorAdminDetails): void {
@@ -241,8 +290,61 @@ export class MangaCreatePage {
     );
   }
 
-  protected onImageSelect($event: FileSelectEvent) {}
+  protected onImageSelect(event: FileSelectEvent): void {
+    const file = event.files[0];
 
-  protected onDialogClose() {}
+    if (!file) return;
+
+    this.image.setValue(file);
+    this.image.markAsTouched();
+
+    if (this.objectUrl) {
+      URL.revokeObjectURL(this.objectUrl);
+    }
+
+    this.objectUrl = URL.createObjectURL(file);
+    this.previewImage.set(this.objectUrl);
+  }
+  protected onImageClear(): void {
+    this.image.setValue(null);
+
+    if (this.objectUrl) {
+      URL.revokeObjectURL(this.objectUrl);
+      this.objectUrl = null;
+    }
+
+    const isbn = this.isbn.value;
+
+    if (isbn && /^\d{13}$/.test(isbn)) {
+      this.checkOpenLibraryCover(isbn);
+    } else {
+      this.previewImage.set(null);
+    }
+  }
+
+  protected onDialogClose() {
+    this.dialogVisible.set(false);
+    this._router.navigate(['/admin/manga']);
+  }
+
+  private checkOpenLibraryCover(isbn: string): void {
+    const url = `https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg?default=false`;
+
+    const img = new Image();
+
+    img.onload = () => {
+      if (!this.image.value) {
+        this.previewImage.set(url);
+      }
+    };
+
+    img.onerror = () => {
+      if (!this.image.value) {
+        this.previewImage.set(null);
+      }
+    };
+
+    img.src = url;
+  }
 }
 

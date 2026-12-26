@@ -10,6 +10,7 @@
             inputStyleClass="w-full surface-500 border-primary text-primary"
             [formControl]="series"
             (completeMethod)="SerieFilter($event)"
+            (keydown.enter)="onEnterSeries($event)"
             [forceSelection]="false"
             [completeOnFocus]="true"
             [suggestions]="seriesChoice()"
@@ -285,7 +286,6 @@
         }
       </div>
     </div>
-
     <!-- Image -->
     <div class="w-full">
       <p-fileupload
@@ -299,8 +299,8 @@
         [showUploadButton]="false"
         [showCancelButton]="true"
         (onSelect)="onImageSelect($event)"
-        (onClear)="image.setValue(null)"
-        (onRemove)="image.setValue(null)"
+        (onClear)="onImageClear()"
+        (onRemove)="onImageClear()"
         [pt]="{ root: { class: 'surface-500 border-primary'}}"
       >
         <ng-template #empty>
@@ -308,19 +308,35 @@
             class="flex surface-500 flex-column align-items-center justify-content-center gap-3 p-5 border-2 border-dashed border-primary border-round cursor-pointer text-center"
             (click)="fileUpload.choose()"
           >
-            <i class="pi pi-cloud-upload text-4xl"></i>
+            @if (previewImage()) {
+              <img
+                [src]="previewImage()"
+                alt="Aperçu de la couverture"
+                class="max-h-20rem max-w-full object-contain border-round"
+              />
 
-            <span class="font-bold">
-              Glissez votre image ici (optionnel)
-            </span>
+              <span class="text-sm text-primary">
+            @if (image.value) {
+              Image personnelle sélectionnée
+            } @else {
+              Couverture trouvée sur Open Library
+            }
+          </span>
+            } @else {
+              <i class="pi pi-cloud-upload text-4xl"></i>
 
-            <span class="text-sm">
-              ou cliquez pour parcourir vos fichiers
-            </span>
+              <span class="font-bold">
+            Glissez votre image ici (optionnel)
+          </span>
 
-            <span class="text-xs">
-              JPG, PNG ou WEBP — 5 Mo maximum
-            </span>
+              <span class="text-sm">
+            ou cliquez pour parcourir vos fichiers
+          </span>
+
+              <span class="text-xs">
+            JPG, PNG ou WEBP — 5 Mo maximum
+          </span>
+            }
           </div>
         </ng-template>
       </p-fileupload>

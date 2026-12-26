@@ -19,7 +19,7 @@ namespace PIDJunior.API.Controllers
         }
         [HttpPost("Add")]
 
-        public ActionResult Add([FromBody] MangaAddFormDTO form)
+        public ActionResult Add([FromForm] MangaAddFormDTO form)
         {
             if (!ModelState.IsValid)
             {

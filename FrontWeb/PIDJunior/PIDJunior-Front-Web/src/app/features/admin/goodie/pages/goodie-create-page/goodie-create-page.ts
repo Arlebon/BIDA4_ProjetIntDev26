@@ -108,7 +108,6 @@ export class GoodieCreatePage {
 
   onImageSelect(event: FileSelectEvent) {
     this.image.setValue(event.files[0]);
-    console.log(this.goodieForm);
     this.image.markAsTouched();
   }
 

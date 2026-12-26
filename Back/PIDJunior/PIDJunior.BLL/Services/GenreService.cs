@@ -23,9 +23,9 @@ namespace PIDJunior.BLL.Services
             _genreRepository.Add(genre);
         }
 
-        public List<Genre> GetAll()
+        public List<Genre> GetAll(string? filter)
         {
-            return _genreRepository.GetAll().ToList();
+            return _genreRepository.GetAll(filter).ToList();
         }
     }
 }

@@ -13,5 +13,15 @@ namespace PIDJunior.DAL.Repositories
 
         public bool ExistByName(Author author)
         { return _set.Any(x => x.Name == author.Name); }
+
+        public List<Author> GetAll(string? filter)
+        {
+            IQueryable<Author> query = _set.AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(filter))
+                query = query.Where(gt => gt.Name.ToUpper().Contains(filter.ToUpper()));
+
+            return query.OrderBy(gt => gt.Name).Take(10).ToList();
+        }
     }
 }

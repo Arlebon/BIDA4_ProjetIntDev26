@@ -29,11 +29,11 @@ namespace PIDJunior.API.Controllers
         }
 
 
-        [HttpGet("List-Authors")]
+        [HttpGet("List-Author")]
 
-        public ActionResult GetAll()
+        public ActionResult GetAll([FromQuery] string?filter)
         {
-            return Ok(_authorService.GetAll().Select(x => x.ToAuthorListDTO()));
+           return Ok(_authorService.GetAll(filter).Select(x => x.ToAuthorListDTO()));
         }
     }
 }
